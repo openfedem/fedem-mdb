@@ -27,7 +27,6 @@ class FmCtrlInputElementBase;
 class FmCtrlLine;
 class FmcInput;
 class FmcOutput;
-class FmExternalCtrlSys;
 class FmJointBase;
 class FmRigidJoint;
 class FmRevJoint;
@@ -180,7 +179,6 @@ namespace FmDB
 
   void getAllSensors(std::vector<FmSensorBase*>& toFill);
   void getAllEngines(std::vector<FmEngine*>& engines);
-  void getAllExternalCtrlSys(std::vector<FmExternalCtrlSys*>& toFill);
   void getAllRefPlanes(std::vector<FmRefPlane*>& toFill);
   void getAllStickers(std::vector<FmSticker*>& toFill);
 

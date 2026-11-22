@@ -105,10 +105,6 @@ set ( COMPONENT_FILE_LIST  Fm1DMaster FmAnalysis FmAnimation FmArcSegmentMaster
                            FmFileSys FmModelLoader FmSolverInput FmThreshold
                            FmModelExpOptions
 )
-if ( USE_EXT_CTRLSYS )
-  string ( APPEND CMAKE_CXX_FLAGS " -DFT_HAS_EXTCTRL" )
-  list ( APPEND COMPONENT_FILE_LIST FmExternalCtrlSys )
-endif ( USE_EXT_CTRLSYS )
 
 ## Pure header files, i.e., header files without a corresponding source file
 set ( HPP_FILE_LIST FmAllControlHeaders FmAllFunctionHeaders

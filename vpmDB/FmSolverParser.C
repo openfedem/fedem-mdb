@@ -42,9 +42,6 @@
 #include "vpmDB/FmTurbine.H"
 #include "vpmDB/FmBeamProperty.H"
 #include "vpmDB/FmGenericDBObject.H"
-#ifdef FT_HAS_EXTCTRL
-#include "vpmDB/FmExternalCtrlSys.H"
-#endif
 #include "vpmDB/FmControlAdmin.H"
 #include "vpmDB/FmfSpline.H"
 #include "vpmDB/FmfDeviceFunction.H"
@@ -152,9 +149,6 @@ int FmSolverParser::writeFullFile()
   err += writeAllOfType(FmDofMotion::getClassTypeID());
   err += writeAdditionalMasses();
   err += FmControlAdmin::printControl(myFile,nextBaseId);
-#ifdef FT_HAS_EXTCTRL
-  err += writeAllOfType(FmExternalCtrlSys::getClassTypeID());
-#endif
   err += writeSensors();
   err += writeAllOfType(FmEngine::getClassTypeID());
   err += writeAllOfType(FmParamObjectBase::getClassTypeID());
