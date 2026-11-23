@@ -18,6 +18,10 @@
 class FmCurveSet;
 
 
+/*!
+  \brief Base class for all objects which can have results that can be plotted.
+*/
+
 class FmIsPlottedBase : public FmIsRenderedBase
 {
   //! \cond DO_NOT_DOCUMENT
@@ -31,7 +35,7 @@ protected:
   // From FmBase
   bool cloneLocal(FmBase* obj, int depth) override;
 
-  //! \copybrief FFaFieldContainer::eraseOptions()
+  //! \copybrief FmModelMemberBase::eraseOptions()
   bool eraseOptions() override;
 
   //! \brief Returns a set of on/off toggles for activation of result output.

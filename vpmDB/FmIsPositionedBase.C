@@ -5,6 +5,11 @@
 // This file is part of FEDEM - https://openfedem.org
 ////////////////////////////////////////////////////////////////////////////////
 
+/*!
+  \file FmIsPositionedBase.C
+  \brief Base class for positioned model data objects.
+*/
+
 #include "vpmDB/FmIsPositionedBase.H"
 #include "vpmDB/FmAssemblyBase.H"
 #include "vpmDB/FmSticker.H"
@@ -12,7 +17,9 @@
 #include "FFaLib/FFaDefinitions/FFaMsg.H"
 
 
+//! \cond DO_NOT_DOCUMENT
 Fmd_DB_SOURCE_INIT(FcIS_POSITIONED_BASE, FmIsPositionedBase, FmIsPlottedBase);
+//! \endcond
 
 
 FmIsPositionedBase::FmIsPositionedBase(bool noFields)
@@ -42,7 +49,10 @@ FmIsPositionedBase::~FmIsPositionedBase()
   while (this->hasReferringObjs(load,"myAttachedLinks"))
     load->erase();
 
-  this->removeAllStickers();
+  Stickers stickers;
+  this->getMyStickers(stickers);
+  for (FmSticker* sticker : stickers)
+    sticker->erase();
 }
 
 
@@ -140,47 +150,21 @@ void FmIsPositionedBase::getMyStickers(Stickers& stickers) const
 }
 
 
+void FmIsPositionedBase::addSticker(const FaVec3& pos)
+{
+  FmSticker* sticker = new FmSticker(pos);
+  sticker->setParentAssembly(this->getParentAssembly());
+  sticker->connect(this);
+  sticker->draw();
+}
+
+
 bool FmIsPositionedBase::hasStickers() const
 {
   // Calling virtual method to catch stickers on triads on links
   Stickers stickers;
   this->getStickers(stickers);
   return !stickers.empty();
-}
-
-
-bool FmIsPositionedBase::removeSticker(FmSticker* sticker)
-{
-  if (sticker->getStuckObject() == this)
-    return sticker->erase();
-  else
-    return false;
-}
-
-
-bool FmIsPositionedBase::addSticker(FmSticker* sticker)
-{
-  sticker->disconnect();
-  return sticker->connect(this);
-}
-
-
-bool FmIsPositionedBase::addStickers(const Stickers& stickers)
-{
-  bool ret = true;
-  for (FmSticker* sticker : stickers)
-    ret &= this->addSticker(sticker);
-
-  return ret;
-}
-
-
-void FmIsPositionedBase::removeAllStickers()
-{
-  Stickers stickers;
-  this->getMyStickers(stickers);
-  for (FmSticker* sticker : stickers)
-    sticker->erase();
 }
 
 
@@ -219,7 +203,11 @@ bool FmIsPositionedBase::cloneLocal(FmBase* obj, int depth)
 
     Stickers stickers;
     copyObj->getMyStickers(stickers);
-    this->addStickers(stickers);
+    for (FmSticker* sticker : stickers)
+    {
+      sticker->disconnect();
+      sticker->connect(this);
+    }
   }
 
   return true;
@@ -286,10 +274,10 @@ void FmIsPositionedBase::setLocation(const FFa3DLocation& loc)
 
 
 /*!
-  Updates the FFa3DLocation value from the position matrix and the
-  reference coordinate systems.
-  If updateReferringObjs is true, the objects using this as a
-  CS reference are also updated.
+  This method updates the #myLocation value from the position matrix
+  and the reference coordinate systems.
+  If \a updateReferringObjs is \e true, the objects using this as a
+  coordinate system reference are updated as well.
 */
 
 void FmIsPositionedBase::updateLocation(bool updateReferringObjs)
@@ -319,5 +307,4 @@ void FmIsPositionedBase::updateLocation(bool updateReferringObjs)
             << this->getIdString() << this->getGlobalCS();
   myLocation.getValue().print(std::cout,true) << std::endl;
 #endif
-
 }
