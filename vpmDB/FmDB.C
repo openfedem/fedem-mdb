@@ -27,9 +27,6 @@
 #include "vpmDB/FmCylJoint.H"
 #include "vpmDB/FmElementGroupProxy.H"
 #include "vpmDB/FmEngine.H"
-#ifdef FT_HAS_EXTCTRL
-#include "vpmDB/FmExternalCtrlSys.H"
-#endif
 #include "vpmDB/FmFileReference.H"
 #include "vpmDB/FmFreeJoint.H"
 #include "vpmDB/FmGear.H"
@@ -382,9 +379,6 @@ void FmDB::initHeadMap(FmHeadMap& headMap, FmFuncTree*& funcTree)
   headMap[FmcPlimIlimD::getClassTypeID()] = new FmRingStart("P+lim I+lim D controllers", ctrlPlimIlimD_xpm);
   headMap[FmcRealPole::getClassTypeID()] = new FmRingStart("Real poles", ctrlRealPole_xpm);
   headMap[FmCtrlLine::getClassTypeID()] = new FmRingStart("Control Lines");
-#ifdef FT_HAS_EXTCTRL
-  headMap[FmExternalCtrlSys::getClassTypeID()] = new FmRingStart("External control systems", control_xpm);
-#endif
   headMap[FmUserDefinedElement::getClassTypeID()] = new FmRingStart("User-defined elements", NULL, true);
 
   headMap[FmAnimation::getClassTypeID()] = new FmRingStart("Animations", NULL, true);
@@ -1067,15 +1061,6 @@ void FmDB::getAllSensors(std::vector<FmSensorBase*>& sens)
 }
 
 
-#ifdef FT_HAS_EXTCTRL
-void FmDB::getAllExternalCtrlSys(std::vector<FmExternalCtrlSys*>& ext)
-{
-  ext.clear();
-  FmdFill_Vec(ext,&ourHeadMap);
-}
-#endif
-
-
 void FmDB::getAllEngines(std::vector<FmEngine*>& engines)
 {
   engines.clear();
@@ -1343,13 +1328,6 @@ void FmDB::getAllPaths(std::vector<FFaField<std::string>*>& allPathNames,
   FmDB::getAllOfType(allObjs,FmRoad::getClassTypeID(),subAss);
   for (FmModelMemberBase* obj : allObjs)
     allPathNames.push_back(&(static_cast<FmRoad*>(obj)->roadDataFileName));
-
-#ifdef FT_HAS_EXTCTRL
-  // External control system files
-  FmDB::getAllOfType(allObjs,FmExternalCtrlSys::getClassTypeID(),subAss);
-  for (FmModelMemberBase* obj : allObjs)
-    allPathNames.push_back(&(static_cast<FmExternalCtrlSys*>(obj)->myFilePath));
-#endif
 
   // External function files
   FmDB::getAllOfType(allObjs,FmfDeviceFunction::getClassTypeID(),subAss);
@@ -2251,16 +2229,6 @@ bool FmDB::readAll(const std::string& name, char ignoreFileVersion)
   allCB = FFaDynCB1S(FmDB::initAfterResolveObject,FmBase*);
   FmDB::forAllInDB(headCB,allCB);
 
-#ifdef FT_HAS_EXTCTRL
-  // External ctrl systems need to read simulink file to give warnings
-  // if the simulink file has changed or stuff
-  std::vector<FmExternalCtrlSys*> allExtCtrlSys;
-  FmDB::getAllExternalCtrlSys(allExtCtrlSys);
-  for (FmExternalCtrlSys* ctrl : allExtCtrlSys)
-    if (!ctrl->completeAfterParse())
-      FFaMsg::dialog(ctrl->getErrorString());
-#endif
-
   // Resolve functions
   FmMathFuncBase::resolveAfterRead();
 
@@ -2418,9 +2386,6 @@ int FmDB::readFMF(std::istream& fs)
 	    case EIGENMODE: FmdPARSE_AND_BUILD_LOG(FmModesOptions); break;
 	    case ELEMENT_GROUP: FmdPARSE_AND_BUILD_LOG(FmElementGroupProxy); break;
 	    case ENGINE: FmdPARSE_AND_BUILD_LOG(FmEngine); break;
-#ifdef FT_HAS_EXTCTRL
-	    case EXTERNAL_CTRL_SYSTEM: FmdPARSE_AND_BUILD_LOG(FmExternalCtrlSys); break;
-#endif
 	    case FREE_JOINT: FmdPARSE_AND_BUILD_LOG(FmFreeJoint); break;
 	    case FUNC_COMPL_SINUS: FmdPARSE_AND_BUILD_LOG(FmfComplSinus); break;
 	    case FUNC_CONSTANT: FmdPARSE_AND_BUILD_LOG(FmfConstant); break;

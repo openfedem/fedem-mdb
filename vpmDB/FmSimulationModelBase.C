@@ -32,9 +32,6 @@
 #include "vpmDB/FmDofMotion.H"
 #include "vpmDB/FmElementGroupProxy.H"
 #include "vpmDB/FmEngine.H"
-#ifdef FT_HAS_EXTCTRL
-#include "vpmDB/FmExternalCtrlSys.H"
-#endif
 #include "vpmDB/FmFileReference.H"
 #include "vpmDB/FmFppOptions.H"
 #include "vpmDB/FmFreeJoint.H"
@@ -230,10 +227,6 @@ FmSimulationModelBase* FmSimulationModelBase::copy(int cloneDepth) const
     newObj = new FmElementGroupProxy();
   else if (this->isOfType(FmEngine::getClassTypeID()))
     newObj = new FmEngine();
-#ifdef FT_HAS_EXTCTRL
-  else if (this->isOfType(FmExternalCtrlSys::getClassTypeID()))
-    newObj = new FmExternalCtrlSys();
-#endif
   else if (this->isOfType(FmFileReference::getClassTypeID()))
     newObj = new FmFileReference();
   else if (this->isOfType(FmFppOptions::getClassTypeID()))

@@ -32,7 +32,6 @@
 #include "vpmDB/FmLoad.H"
 #include "vpmDB/FmRelativeSensor.H"
 #include "vpmDB/FmSimpleSensor.H"
-#include "vpmDB/FmSticker.H"
 #include "vpmDB/FmDB.H"
 #include "vpmDB/FmGlobalViewSettings.H"
 #include "vpmDB/FmElementGroupProxy.H"
@@ -122,12 +121,12 @@ namespace
   }
 
 
-  void createSMJoint(FmSMJointBase* joint,
-                     const FaVec3& createPoint, const FaVec3* zAxisDir = NULL)
+  FmJointBase* createSMJoint(FmSMJointBase* joint,
+                             const FaVec3& createPoint,
+                             const FaVec3* zAxisDir = NULL)
   {
     ListUI <<"Creating "<< joint->getUITypeName() <<".\n";
 
-    FmSticker* sticker = new FmSticker(createPoint);
     FmTriad* triad1 = new FmTriad();
     FmTriad* triad2 = new FmTriad();
 
@@ -141,7 +140,7 @@ namespace
     joint->setAsSlaveTriad(triad2);
     joint->updateLocation();
 
-    triad1->addSticker(sticker);
+    triad1->addSticker(createPoint);
 
     triad1->connect();
     triad2->connect();
@@ -149,8 +148,9 @@ namespace
 
     triad1->draw();
     triad2->draw();
-    sticker->draw();
     joint->draw();
+
+    return joint;
   }
 
 
@@ -232,17 +232,14 @@ FmTriad* Fedem::createTriad(const FaVec3& createPos, FmBase* onObject)
 }
 
 
-void Fedem::createFreeJoint(const FaVec3& posJnt, const FaVec3& posDep,
-                            const FaVec3* zAxisDir)
+FmJointBase* Fedem::createFreeJoint(const FaVec3& posJnt, const FaVec3& posDep,
+                                    const FaVec3* zAxisDir)
 {
   FFaMsg::list("Creating Free joint.\n");
 
   FmTriad*    triad1 = new FmTriad();
   FmTriad*    triad2 = new FmTriad();
   FmFreeJoint* joint = new FmFreeJoint();
-
-  FmSticker* sticker1 = new FmSticker(posJnt);
-  FmSticker* sticker2 = new FmSticker(posDep);
 
   if (zAxisDir)
   {
@@ -256,8 +253,8 @@ void Fedem::createFreeJoint(const FaVec3& posJnt, const FaVec3& posDep,
     triad2->setLocalCS(FaMat34(posDep));
   }
 
-  triad1->addSticker(sticker1);
-  triad2->addSticker(sticker2);
+  triad1->addSticker(posJnt);
+  triad2->addSticker(posDep);
 
   joint->setAsMasterTriad(triad1);
   joint->setAsSlaveTriad(triad2);
@@ -269,9 +266,9 @@ void Fedem::createFreeJoint(const FaVec3& posJnt, const FaVec3& posDep,
 
   triad1->draw();
   triad2->draw();
-  sticker1->draw();
-  sticker2->draw();
   joint->draw();
+
+  return joint;
 }
 
 
@@ -301,10 +298,12 @@ FmAxialSpring* Fedem::createAxialSpring(FmTriad* first, FmTriad* second,
 }
 
 
-void Fedem::createAxialSpring(const FaVec3& firstPt, const FaVec3& secondPt,
-                              FmBase* first, FmBase* second)
+FmModelMemberBase* Fedem::createAxialSpring(const FaVec3& firstPt,
+                                            const FaVec3& secondPt,
+                                            FmBase* first, FmBase* second)
 {
-  createAxialSpring(getTriadOn(first,firstPt), getTriadOn(second,secondPt));
+  return createAxialSpring(getTriadOn(first,firstPt),
+                           getTriadOn(second,secondPt));
 }
 
 
@@ -334,10 +333,12 @@ FmAxialDamper* Fedem::createAxialDamper(FmTriad* first, FmTriad* second,
 }
 
 
-void Fedem::createAxialDamper(const FaVec3& firstPt, const FaVec3& secondPt,
-                              FmBase* first, FmBase* second)
+FmModelMemberBase* Fedem::createAxialDamper(const FaVec3& firstPt,
+                                            const FaVec3& secondPt,
+                                            FmBase* first, FmBase* second)
 {
-  createAxialDamper(getTriadOn(first,firstPt), getTriadOn(second,secondPt));
+  return createAxialDamper(getTriadOn(first,firstPt),
+                           getTriadOn(second,secondPt));
 }
 
 
@@ -376,15 +377,12 @@ FmLoad* Fedem::createLoad(int lType, const FaVec3& createPos, FaVec3 globalDir,
 
 void Fedem::createSticker(FmBase* object, const FaVec3& createPoint)
 {
-  if (!object)
+  if (!object || !object->isOfType(FmIsPositionedBase::getClassTypeID()))
     return;
 
   FFaMsg::list("Creating Sticker.\n");
 
-  FmSticker* sticker = new FmSticker(createPoint);
-  sticker->setParentAssembly(object->getParentAssembly());
-  sticker->connect(object);
-  sticker->draw();
+  static_cast<FmIsPositionedBase*>(object)->addSticker(createPoint);
 }
 
 
@@ -398,12 +396,12 @@ void Fedem::createSticker(const FaVec3& createPoint, FmBase* onObject)
   else if (onObject->isOfType(FmSMJointBase::getClassTypeID()))
     createSticker(static_cast<FmSMJointBase*>(onObject)->getSlaveTriad(),
                   createPoint);
-  else if (onObject->isOfType(FmIsPositionedBase::getClassTypeID()))
+  else
     createSticker(onObject,createPoint);
 }
 
 
-void Fedem::createGear(FmBase* first, FmBase* second)
+FmModelMemberBase* Fedem::createGear(FmBase* first, FmBase* second)
 {
   FmRevJoint* inputJoint = dynamic_cast<FmRevJoint*>(first);
   FmRevJoint* outputJoint = dynamic_cast<FmRevJoint*>(second);
@@ -423,13 +421,14 @@ void Fedem::createGear(FmBase* first, FmBase* second)
     tmpGear->setParentAssembly(inputJoint->getCommonAncestor(outputJoint));
     tmpGear->connect(inputJoint,outputJoint);
     tmpGear->draw();
-    return;
+    return tmpGear;
   }
   FFaMsg::list("       Could not create Gear.\n");
+  return NULL;
 }
 
 
-void Fedem::createRackPinion(FmBase* first, FmBase* second)
+FmModelMemberBase* Fedem::createRackPinion(FmBase* first, FmBase* second)
 {
   FmRevJoint* inputJoint = dynamic_cast<FmRevJoint*>(first);
   FmPrismJoint* outputJoint = dynamic_cast<FmPrismJoint*>(second);
@@ -447,9 +446,10 @@ void Fedem::createRackPinion(FmBase* first, FmBase* second)
     tmpRP->setParentAssembly(inputJoint->getCommonAncestor(outputJoint));
     tmpRP->connect(inputJoint,outputJoint);
     tmpRP->draw();
-    return;
+    return tmpRP;
   }
   FFaMsg::list("       Could not create Rack and pinion.\n");
+  return NULL;
 }
 
 
@@ -537,10 +537,10 @@ FmSensorBase* Fedem::createSensor(FmIsMeasuredBase* first,
 }
 
 
-void Fedem::createTire(FmRevJoint* joint)
+FmModelMemberBase* Fedem::createTire(FmRevJoint* joint)
 {
   if (!joint)
-    return;
+    return NULL;
 
   ListUI <<"Creating Tire on "<< joint->getIdString() <<".\n";
 
@@ -549,6 +549,8 @@ void Fedem::createTire(FmRevJoint* joint)
   tire->bearingJoint = joint;
   tire->connect();
   tire->draw();
+
+  return tire;
 }
 
 
@@ -583,28 +585,29 @@ FmCamJoint* Fedem::createCamJoint(FmTriad* follower, FmBase* subAssembly)
   and the "up" direction of the joint is in negative g-direction.
 */
 
-void Fedem::createRevJoint(const FaVec3& createPos, const FaVec3& zAxisDir)
+FmJointBase* Fedem::createRevJoint(const FaVec3& createPos,
+                                   const FaVec3& zAxisDir)
 {
-  createSMJoint(new FmRevJoint, createPos, &zAxisDir);
+  return createSMJoint(new FmRevJoint, createPos, &zAxisDir);
 }
 
 
-void Fedem::createBallJoint(const FaVec3& createPos)
+FmJointBase* Fedem::createBallJoint(const FaVec3& createPos)
 {
-  createSMJoint(new FmBallJoint, createPos);
+  return createSMJoint(new FmBallJoint, createPos);
 }
 
 
-void Fedem::createRigidJoint(const FaVec3& createPos)
+FmJointBase* Fedem::createRigidJoint(const FaVec3& createPos)
 {
-  createSMJoint(new FmRigidJoint, createPos);
+  return createSMJoint(new FmRigidJoint, createPos);
 }
 
 
-void Fedem::createJoint(int jType,
-                        const FaVec3& firstPt,
-                        const FaVec3& lastPt,
-                        const FaVec3& yAxisDir)
+FmJointBase* Fedem::createJoint(int jType,
+                                const FaVec3& firstPt,
+                                const FaVec3& lastPt,
+                                const FaVec3& yAxisDir)
 {
   FmMMJointBase* joint = NULL;
   FaVec3 zAxis(lastPt - firstPt);
@@ -618,23 +621,20 @@ void Fedem::createJoint(int jType,
   if (joint)
     ListUI <<"Creating "<< joint->getUITypeName() <<".\n";
   else
-    return;
+    return joint;
 
   Fm1DMaster* line = new FmStraightMaster();
   FmTriad* firstTriad = new FmTriad();
   FmTriad* lastTriad = new FmTriad();
   FmTriad* depTriad = new FmTriad();
 
-  FmSticker* firstSticker = new FmSticker(firstPt);
-  FmSticker* lastSticker = new FmSticker(lastPt);
-
   FaMat34 orientationMatrix(getCreationMX(zAxis,&yAxisDir),firstPt);
   firstTriad->setLocalCS(orientationMatrix);
-  firstTriad->addSticker(firstSticker);
+  firstTriad->addSticker(firstPt);
 
   lastTriad->setLocalCS(orientationMatrix);
   lastTriad->setTranslation(lastPt);
-  lastTriad->addSticker(lastSticker);
+  lastTriad->addSticker(lastPt);
 
   depTriad->setLocalCS(orientationMatrix);
   depTriad->setTranslation(0.5*(firstPt+lastPt));
@@ -654,9 +654,9 @@ void Fedem::createJoint(int jType,
   firstTriad->draw();
   lastTriad->draw();
   depTriad->draw();
-  firstSticker->draw();
-  lastSticker->draw();
   joint->draw();
+
+  return joint;
 }
 
 

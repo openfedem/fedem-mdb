@@ -23,7 +23,6 @@ public:
   using FmSensorBase::connect;
   bool connect(FmIsMeasuredBase* obj);
 
-  virtual bool isExternalCtrlSys() const;
   virtual bool isControlOutput() const;
   virtual bool isDrawable() const;
   virtual bool isListable() const;

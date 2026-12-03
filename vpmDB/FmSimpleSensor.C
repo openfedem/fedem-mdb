@@ -13,9 +13,6 @@
 #include "vpmDB/FmAxialDamper.H"
 #include "vpmDB/FmcOutput.H"
 #include "vpmDB/FmCtrlLine.H"
-#ifdef FT_HAS_EXTCTRL
-#include "vpmDB/FmExternalCtrlSys.H"
-#endif
 #include "vpmDB/FmStrainRosette.H"
 #include "FFaLib/FFaString/FFaParse.H"
 #include "FFaLib/FFaDefinitions/FFaMsg.H"
@@ -67,19 +64,6 @@ std::string FmSimpleSensor::getInfoString() const
 }
 
 
-bool FmSimpleSensor::isExternalCtrlSys() const
-{
-  if (itsMeasuredPt.isNull())
-    return false;
-
-#ifdef FT_HAS_EXTCTRL
-  return itsMeasuredPt->isOfType(FmExternalCtrlSys::getClassTypeID());
-#else
-  return false;
-#endif
-}
-
-
 bool FmSimpleSensor::isControlOutput() const
 {
   if (itsMeasuredPt.isNull())
@@ -108,9 +92,6 @@ bool FmSimpleSensor::isListable() const
     return true;
 
   return !(itsMeasuredPt->isOfType(FmcOutput::getClassTypeID()) ||
-#ifdef FT_HAS_EXTCTRL
-	   itsMeasuredPt->isOfType(FmExternalCtrlSys::getClassTypeID()) ||
-#endif
 	   itsMeasuredPt->isOfType(FmEngine::getClassTypeID()));
 }
 
@@ -124,9 +105,6 @@ bool FmSimpleSensor::hasEntityChoice() const
 	  itsMeasuredPt->isOfType(FmJointBase::getClassTypeID()) ||
 	  itsMeasuredPt->isOfType(FmAxialSpring::getClassTypeID()) ||
 	  itsMeasuredPt->isOfType(FmAxialDamper::getClassTypeID()) ||
-#ifdef FT_HAS_EXTCTRL
-	  itsMeasuredPt->isOfType(FmExternalCtrlSys::getClassTypeID()) ||
-#endif
 	  itsMeasuredPt->isOfType(FmStrainRosette::getClassTypeID()));
 }
 
@@ -238,7 +216,7 @@ bool FmSimpleSensor::readAndConnect(std::istream& is, std::ostream&)
       // Skip sensors on obsolete TIME object (R4.1.1 and earlier)
       if (strcmp(keyWord,"MEASURED") ||
           activeStatement.str().find("FcTIME") == std::string::npos)
-        parentParse(keyWord, activeStatement, obj);
+        FmSimpleSensor::parentParse(keyWord, activeStatement, obj);
   }
 
   obj->connect();
@@ -285,16 +263,6 @@ int FmSimpleSensor::printSolverData(FILE* fp, FmEngine* engine, int iarg) const
     fprintf(fp,"  type = 'CONTROL'\n");
     fprintf(fp,"  ctrlVarId = %d\n", ctrlOut->getLine(1)->getControlVarNo());
   }
-
-#ifdef FT_HAS_EXTCTRL
-  else if (itsMeasuredPt->isOfType(FmExternalCtrlSys::getClassTypeID()))
-  {
-    fprintf(fp, "  type = 'MATLAB_WS'\n");
-    fprintf(fp, "  extCtrlSysId = %d\n", itsMeasuredPt->getBaseID());
-    fprintf(fp, "  match = '%s'\n", engine->getEntityName(iarg).c_str());
-  }
-#endif
-
   else if (itsMeasuredPt->isOfType(FmTriad::getClassTypeID()))
   {
     int dof = engine->getDof(iarg) + 1;
