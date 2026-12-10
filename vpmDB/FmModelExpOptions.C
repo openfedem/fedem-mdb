@@ -5,8 +5,17 @@
 // This file is part of FEDEM - https://openfedem.org
 ////////////////////////////////////////////////////////////////////////////////
 
+/*!
+  \file FmModelExpOptions.C
+  \brief Class holding model export options.
+*/
+
 #include "FFaLib/FFaString/FFaParse.H"
 #include "vpmDB/FmModelExpOptions.H"
+
+//! \cond DO_NOT_DOCUMENT
+Fmd_DB_SOURCE_INIT(FcMODELEXPORTOPTIONS, FmModelExpOptions, FmModelMemberBase);
+//! \endcond
 
 
 /**********************************************************************
@@ -15,13 +24,10 @@
  *
  **********************************************************************/
 
-Fmd_DB_SOURCE_INIT(FcMODELEXPORTOPTIONS, FmModelExpOptions, FmModelMemberBase);
-
 FmModelExpOptions::FmModelExpOptions()
 {
   Fmd_CONSTRUCTOR_INIT(FmModelExpOptions);
 
-  //Stream app
   FFA_FIELD_DEFAULT_INIT(streamFilename, "STREAM_APP_FILENAME");
   FFA_FIELD_DEFAULT_INIT(streamInputIndGroup, "STREAM_INPUT_INDICATOR_GROUP");
   FFA_FIELD_DEFAULT_INIT(streamOutputIndGroup, "STREAM_OUTPUT_INDICATOR_GROUP");
@@ -29,7 +35,6 @@ FmModelExpOptions::FmModelExpOptions()
   FFA_FIELD_INIT(streamTransferState, false, "STREAM_TRANSFER_STATE");
   FFA_FIELD_INIT(streamAppExport, false, "STREAM_APP_EXPORT");
   
-  //Batch app
   FFA_FIELD_DEFAULT_INIT(batchFilename, "BATCH_APP_FILENAME");
   FFA_FIELD_DEFAULT_INIT(batchInputIndGroup, "BATCH_INPUT_INDICATOR_GROUP");
   FFA_FIELD_INIT(batchSurfaceOnly, true, "BATCH_SURFACE_ONLY");
@@ -37,9 +42,10 @@ FmModelExpOptions::FmModelExpOptions()
   FFA_FIELD_INIT(batchAllFEParts, false, "BATCH_ALL_FE_PARTS");
   FFA_FIELD_INIT(batchAppExport, false, "BATCH_APP_EXPORT");
 
-  //FMU
   FFA_FIELD_DEFAULT_INIT(fmuFilename, "FMU_FILENAME");
+  FFA_FIELD_INIT(fmiVersion, "2.0", "FMI_VERSION");
   FFA_FIELD_INIT(inclExtFuncFile, false, "INCLUDE_EXT_FUNC_FILE");
+  FFA_FIELD_INIT(inclSolverBinary, false, "INCLUDE_SOLVER_BINARIES");
   FFA_FIELD_INIT(fmuExport, false, "FMU_APP_EXPORT");
 }
 
