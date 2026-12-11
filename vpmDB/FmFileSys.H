@@ -40,13 +40,17 @@ namespace FmFileSys //! File system utilities
 
   //! \brief Deletes the file \a filename from disk.
   bool deleteFile(const std::string& filename);
-  //! \brief Rename the file named \a from to \a to.
+  //! \brief Renames the file named \a from to \a to.
   bool renameFile(const std::string& from, const std::string& to);
   //! \brief Copies the file named \a from to \a to.
   bool copyFile(const std::string& from, const std::string& to);
   //! \brief Copies the file \a filename in directory \a from to \a to.
   bool copyFile(const std::string& filename,
                 const std::string& from, const std::string& to);
+  //! \brief Copies the file \a filename in directory \a from to \a to.
+  bool copyFile(const std::string& filename,
+                const std::string& from, const std::string& to,
+                const std::string& newName);
 
   //! \brief Check that the directory \a dirName exists - if not create it.
   bool verifyDirectory(const std::string& dirName, bool create = true);
