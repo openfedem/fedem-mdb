@@ -1,11 +1,11 @@
 <map id="FmIsPositionedBase" name="FmIsPositionedBase">
-<area shape="rect" id="node1" title=" " alt="" coords="567,528,722,555"/>
+<area shape="rect" id="node1" title="Base class for positioned model data objects." alt="" coords="567,528,722,555"/>
 <area shape="rect" id="node11" href="$classFmHasDOFsBase.html" title=" " alt="" coords="413,603,548,629"/>
 <area shape="rect" id="node23" href="$classFmLink.html" title=" " alt="" coords="609,603,680,629"/>
 <area shape="rect" id="node27" href="$classFmRefPlane.html" title=" " alt="" coords="705,603,806,629"/>
-<area shape="rect" id="node2" href="$classFmIsPlottedBase.html" title=" " alt="" coords="579,453,711,480"/>
-<area shape="rect" id="node3" href="$classFmIsRenderedBase.html" title=" " alt="" coords="571,379,719,405"/>
-<area shape="rect" id="node4" href="$classFmIsMeasuredBase.html" title=" " alt="" coords="569,304,720,331"/>
+<area shape="rect" id="node2" href="$classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="579,453,711,480"/>
+<area shape="rect" id="node3" href="$classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="571,379,719,405"/>
+<area shape="rect" id="node4" href="$classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="569,304,720,331"/>
 <area shape="rect" id="node5" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="552,229,737,256"/>
 <area shape="rect" id="node6" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="560,155,729,181"/>
 <area shape="rect" id="node7" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="545,80,619,107"/>

@@ -132,11 +132,11 @@ This graph shows which files directly or indirectly include this file:</div>
 <area shape="rect" href="FmTurbine_8H.html" title=" " alt="" coords="7807,423,7963,449"/>
 <area shape="rect" href="FmBladeProperty_8C.html" title=" " alt="" coords="8662,497,8861,524"/>
 <area shape="rect" href="FmModelLoader_8C.html" title="Global functions for managing the parsing of FEDEM model files." alt="" coords="7519,497,7710,524"/>
-<area shape="rect" href="FmTriad_8C.html" title=" " alt="" coords="8499,497,8637,524"/>
+<area shape="rect" href="FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="8499,497,8637,524"/>
 <area shape="rect" href="FmCurveSet_8C.html" title=" " alt="" coords="618,497,785,524"/>
 <area shape="rect" href="FmEngine_8C.html" title=" " alt="" coords="1701,497,1853,524"/>
 <area shape="rect" href="FmGraph_8C.html" title=" " alt="" coords="5,497,152,524"/>
-<area shape="rect" href="FmIsPlottedBase_8C.html" title=" " alt="" coords="176,497,373,524"/>
+<area shape="rect" href="FmIsPlottedBase_8C.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="176,497,373,524"/>
 <area shape="rect" href="FmMathFuncBase_8C.html" title=" " alt="" coords="1015,497,1217,524"/>
 <area shape="rect" href="FmStrainRosette_8C.html" title=" " alt="" coords="398,497,594,524"/>
 <area shape="rect" href="FmDofMotion_8C.html" title=" " alt="" coords="3860,497,4036,524"/>
@@ -158,7 +158,7 @@ This graph shows which files directly or indirectly include this file:</div>
 <area shape="rect" href="FmRefPlane_8C.html" title=" " alt="" coords="9085,423,9251,449"/>
 <area shape="rect" href="FmUserDefinedElement_8H.html" title=" " alt="" coords="5765,423,6008,449"/>
 <area shape="rect" href="FmAssemblyBase_8C.html" title=" " alt="" coords="9430,497,9634,524"/>
-<area shape="rect" href="FmIsPositionedBase_8C.html" title=" " alt="" coords="9659,497,9877,524"/>
+<area shape="rect" href="FmIsPositionedBase_8C.html" title="Base class for positioned model data objects." alt="" coords="9659,497,9877,524"/>
 <area shape="rect" href="FmLoad_8C.html" title=" " alt="" coords="8336,497,8475,524"/>
 <area shape="rect" href="FmRevJoint_8C.html" title=" " alt="" coords="5411,497,5573,524"/>
 <area shape="rect" href="FmfLinVar_8H.html" title=" " alt="" coords="1130,348,1283,375"/>
@@ -201,7 +201,7 @@ This graph shows which files directly or indirectly include this file:</div>
 <area shape="rect" href="FmThreshold_8C.html" title=" " alt="" coords="5625,273,5797,300"/>
 <area shape="rect" href="FmModesOptions_8H.html" title=" " alt="" coords="4855,423,5057,449"/>
 <area shape="rect" href="FmAssemblyBase_8H.html" title=" " alt="" coords="9357,348,9563,375"/>
-<area shape="rect" href="FmIsPositionedBase_8H.html" title=" " alt="" coords="7611,191,7831,218"/>
+<area shape="rect" href="FmIsPositionedBase_8H.html" title="Base class for positioned model data objects." alt="" coords="7611,191,7831,218"/>
 <area shape="rect" href="FFa3DLocation_8C.html" title="Representation of object locations in 3D space." alt="" coords="8074,184,8329,225"/>
 </map>
 </div>
@@ -216,9 +216,9 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:abdee71b051865681f58dcca8e4cd28fa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="FFaEnum_8H.html#abdee71b051865681f58dcca8e4cd28fa">FFaEnumMapping</a>(EnumType)</td></tr>
-<tr class="memdesc:abdee71b051865681f58dcca8e4cd28fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the start of an enum mapping definition.  <a href="FFaEnum_8H.html#abdee71b051865681f58dcca8e4cd28fa">More...</a><br /></td></tr>
-<tr class="separator:abdee71b051865681f58dcca8e4cd28fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a535d807598ef6dc801fa73ed4f0be601"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="FFaEnum_8H.html#a535d807598ef6dc801fa73ed4f0be601">FFaEnumEntryBegin</a>(EnumType)</td></tr>
+<tr class="memdesc:a535d807598ef6dc801fa73ed4f0be601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the start of an enum mapping definition.  <a href="FFaEnum_8H.html#a535d807598ef6dc801fa73ed4f0be601">More...</a><br /></td></tr>
+<tr class="separator:a535d807598ef6dc801fa73ed4f0be601"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7c67709ee877452124922d8f7173e6f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="FFaEnum_8H.html#ae7c67709ee877452124922d8f7173e6f">FFaEnumEntry</a>(Value,  Text)&#160;&#160;&#160;enumMap.emplace_back(Value,Text);</td></tr>
 <tr class="memdesc:ae7c67709ee877452124922d8f7173e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one entry to the current enum mapping definition.  <a href="FFaEnum_8H.html#ae7c67709ee877452124922d8f7173e6f">More...</a><br /></td></tr>
 <tr class="separator:ae7c67709ee877452124922d8f7173e6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -270,30 +270,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a7aa90570d337afec5810b2a495076b27"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7aa90570d337afec5810b2a495076b27">&#9670;&nbsp;</a></span>FFaEnumEntryEnd</h2>
+<a id="a535d807598ef6dc801fa73ed4f0be601"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a535d807598ef6dc801fa73ed4f0be601">&#9670;&nbsp;</a></span>FFaEnumEntryBegin</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define FFaEnumEntryEnd&#160;&#160;&#160;} return enumMap; }</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Defines the end of an enum mapping definition. </p>
-
-</div>
-</div>
-<a id="abdee71b051865681f58dcca8e4cd28fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abdee71b051865681f58dcca8e4cd28fa">&#9670;&nbsp;</a></span>FFaEnumMapping</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define FFaEnumMapping</td>
+          <td class="memname">#define FFaEnumEntryBegin</td>
           <td>(</td>
           <td class="paramtype">&#160;</td>
           <td class="paramname">EnumType</td><td>)</td>
@@ -314,6 +298,22 @@ Functions</h2></td></tr>
 <div class="ttc" id="aclassFFaEnum_html"><div class="ttname"><a href="classFFaEnum.html">FFaEnum</a></div><div class="ttdoc">Class to be used as a enum variable with text representations.</div><div class="ttdef"><b>Definition:</b> FFaEnum.H:87</div></div>
 </div><!-- fragment -->
 <p>Defines the start of an enum mapping definition. </p>
+
+</div>
+</div>
+<a id="a7aa90570d337afec5810b2a495076b27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7aa90570d337afec5810b2a495076b27">&#9670;&nbsp;</a></span>FFaEnumEntryEnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FFaEnumEntryEnd&#160;&#160;&#160;} return enumMap; }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Defines the end of an enum mapping definition. </p>
 
 </div>
 </div>
@@ -385,7 +385,7 @@ template&lt;class EnumType , class ETMapping &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:34 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:11 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

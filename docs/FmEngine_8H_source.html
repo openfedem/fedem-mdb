@@ -183,7 +183,7 @@ $(function() {
 <div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160; </div>
 <div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;<span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aFFaReferenceList_8H_html"><div class="ttname"><a href="FFaReferenceList_8H.html">FFaReferenceList.H</a></div><div class="ttdoc">Classes representing lists of guarded pointers.</div></div>
-<div class="ttc" id="aFmIsPlottedBase_8H_html"><div class="ttname"><a href="FmIsPlottedBase_8H.html">FmIsPlottedBase.H</a></div></div>
+<div class="ttc" id="aFmIsPlottedBase_8H_html"><div class="ttname"><a href="FmIsPlottedBase_8H.html">FmIsPlottedBase.H</a></div><div class="ttdoc">Base class for all objects which can have results that can be plotted.</div></div>
 <div class="ttc" id="aFmJointBase_8C_html_ac0bc757ba008c711f3f629c4b586ac69"><div class="ttname"><a href="FmJointBase_8C.html#ac0bc757ba008c711f3f629c4b586ac69">dof</a></div><div class="ttdeci">static std::array&lt; std::string, 6 &gt; dof</div><div class="ttdef"><b>Definition:</b> FmJointBase.C:111</div></div>
 <div class="ttc" id="aFmMathFuncBase_8H_html"><div class="ttname"><a href="FmMathFuncBase_8H.html">FmMathFuncBase.H</a></div></div>
 <div class="ttc" id="aFmSensorBase_8H_html"><div class="ttname"><a href="FmSensorBase_8H.html">FmSensorBase.H</a></div></div>
@@ -195,7 +195,7 @@ $(function() {
 <div class="ttc" id="aclassFFaReferenceList_html"><div class="ttname"><a href="classFFaReferenceList.html">FFaReferenceList&lt; FmSensorBase &gt;</a></div></div>
 <div class="ttc" id="aclassFFaReference_html"><div class="ttname"><a href="classFFaReference.html">FFaReference&lt; FmMathFuncBase &gt;</a></div></div>
 <div class="ttc" id="aclassFFaReference_html_a83a1f2fac8eb0e1c362b146030699a5f"><div class="ttname"><a href="classFFaReference.html#a83a1f2fac8eb0e1c362b146030699a5f">FFaReference::getPointer</a></div><div class="ttdeci">Type * getPointer() const</div><div class="ttdoc">Returns the type-casted pointer this reference points to.</div><div class="ttdef"><b>Definition:</b> FFaReference.H:234</div></div>
-<div class="ttc" id="aclassFmBase_html"><div class="ttname"><a href="classFmBase.html">FmBase</a></div><div class="ttdoc">Base parent class for the model data structure entries.</div><div class="ttdef"><b>Definition:</b> FmBase.H:37</div></div>
+<div class="ttc" id="aclassFmBase_html"><div class="ttname"><a href="classFmBase.html">FmBase</a></div><div class="ttdoc">Base parent class for the model data structure entries.</div><div class="ttdef"><b>Definition:</b> FmBase.H:40</div></div>
 <div class="ttc" id="aclassFmEngine_html"><div class="ttname"><a href="classFmEngine.html">FmEngine</a></div><div class="ttdef"><b>Definition:</b> FmEngine.H:28</div></div>
 <div class="ttc" id="aclassFmEngine_html_a031ece969a386085a6ee4d1ca7b10a8d"><div class="ttname"><a href="classFmEngine.html#a031ece969a386085a6ee4d1ca7b10a8d">FmEngine::translateJointSensorEntity</a></div><div class="ttdeci">void translateJointSensorEntity()</div><div class="ttdef"><b>Definition:</b> FmEngine.C:704</div></div>
 <div class="ttc" id="aclassFmEngine_html_a06994fca25e6c8fb531342fded2384b9"><div class="ttname"><a href="classFmEngine.html#a06994fca25e6c8fb531342fded2384b9">FmEngine::initGetValue</a></div><div class="ttdeci">bool initGetValue() const</div><div class="ttdef"><b>Definition:</b> FmEngine.C:334</div></div>
@@ -250,15 +250,15 @@ $(function() {
 <div class="ttc" id="aclassFmEngine_html_af60c60c4ca7b828e69e897a7354ae1bb"><div class="ttname"><a href="classFmEngine.html#af60c60c4ca7b828e69e897a7354ae1bb">FmEngine::getNoArgs</a></div><div class="ttdeci">size_t getNoArgs() const</div><div class="ttdef"><b>Definition:</b> FmEngine.C:378</div></div>
 <div class="ttc" id="aclassFmEngine_html_afa08ee4014ccf27ceb642a85597ba446"><div class="ttname"><a href="classFmEngine.html#afa08ee4014ccf27ceb642a85597ba446">FmEngine::getDof</a></div><div class="ttdeci">int getDof(size_t i=0) const</div><div class="ttdef"><b>Definition:</b> FmEngine.C:484</div></div>
 <div class="ttc" id="aclassFmEngine_html_afff5f1b3a71e19b286fcc71b252c81f2"><div class="ttname"><a href="classFmEngine.html#afff5f1b3a71e19b286fcc71b252c81f2">FmEngine::isExternalFunc</a></div><div class="ttdeci">bool isExternalFunc() const</div><div class="ttdef"><b>Definition:</b> FmEngine.C:193</div></div>
-<div class="ttc" id="aclassFmIsMeasuredBase_html"><div class="ttname"><a href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></div><div class="ttdef"><b>Definition:</b> FmIsMeasuredBase.H:19</div></div>
-<div class="ttc" id="aclassFmIsPlottedBase_html"><div class="ttname"><a href="classFmIsPlottedBase.html">FmIsPlottedBase</a></div><div class="ttdef"><b>Definition:</b> FmIsPlottedBase.H:17</div></div>
+<div class="ttc" id="aclassFmIsMeasuredBase_html"><div class="ttname"><a href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></div><div class="ttdoc">Base class for all objects with measurable response quantities.</div><div class="ttdef"><b>Definition:</b> FmIsMeasuredBase.H:32</div></div>
+<div class="ttc" id="aclassFmIsPlottedBase_html"><div class="ttname"><a href="classFmIsPlottedBase.html">FmIsPlottedBase</a></div><div class="ttdoc">Base class for all objects which can have results that can be plotted.</div><div class="ttdef"><b>Definition:</b> FmIsPlottedBase.H:26</div></div>
 <div class="ttc" id="aclassFmMathFuncBase_html"><div class="ttname"><a href="classFmMathFuncBase.html">FmMathFuncBase</a></div><div class="ttdef"><b>Definition:</b> FmMathFuncBase.H:22</div></div>
 <div class="ttc" id="aclassFmSensorBase_html"><div class="ttname"><a href="classFmSensorBase.html">FmSensorBase</a></div><div class="ttdef"><b>Definition:</b> FmSensorBase.H:18</div></div>
-<div class="ttc" id="aclassFmSimulationModelBase_html_a9cdb3ea4432b5f5425f824f6611ce715"><div class="ttname"><a href="classFmSimulationModelBase.html#a9cdb3ea4432b5f5425f824f6611ce715">FmSimulationModelBase::clone</a></div><div class="ttdeci">virtual bool clone(FmBase *, int)</div><div class="ttdoc">Copies the fields of another object into *this.</div><div class="ttdef"><b>Definition:</b> FmBase.H:109</div></div>
+<div class="ttc" id="aclassFmSimulationModelBase_html_a9cdb3ea4432b5f5425f824f6611ce715"><div class="ttname"><a href="classFmSimulationModelBase.html#a9cdb3ea4432b5f5425f824f6611ce715">FmSimulationModelBase::clone</a></div><div class="ttdeci">virtual bool clone(FmBase *, int)</div><div class="ttdoc">Copies the fields of another object into *this.</div><div class="ttdef"><b>Definition:</b> FmBase.H:112</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:34 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:11 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

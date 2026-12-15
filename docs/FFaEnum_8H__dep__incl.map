@@ -28,11 +28,11 @@
 <area shape="rect" id="node15" href="$FmTurbine_8H.html" title=" " alt="" coords="7807,423,7963,449"/>
 <area shape="rect" id="node16" href="$FmBladeProperty_8C.html" title=" " alt="" coords="8662,497,8861,524"/>
 <area shape="rect" id="node17" href="$FmModelLoader_8C.html" title="Global functions for managing the parsing of FEDEM model files." alt="" coords="7519,497,7710,524"/>
-<area shape="rect" id="node18" href="$FmTriad_8C.html" title=" " alt="" coords="8499,497,8637,524"/>
+<area shape="rect" id="node18" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="8499,497,8637,524"/>
 <area shape="rect" id="node20" href="$FmCurveSet_8C.html" title=" " alt="" coords="618,497,785,524"/>
 <area shape="rect" id="node21" href="$FmEngine_8C.html" title=" " alt="" coords="1701,497,1853,524"/>
 <area shape="rect" id="node22" href="$FmGraph_8C.html" title=" " alt="" coords="5,497,152,524"/>
-<area shape="rect" id="node23" href="$FmIsPlottedBase_8C.html" title=" " alt="" coords="176,497,373,524"/>
+<area shape="rect" id="node23" href="$FmIsPlottedBase_8C.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="176,497,373,524"/>
 <area shape="rect" id="node24" href="$FmMathFuncBase_8C.html" title=" " alt="" coords="1015,497,1217,524"/>
 <area shape="rect" id="node25" href="$FmStrainRosette_8C.html" title=" " alt="" coords="398,497,594,524"/>
 <area shape="rect" id="node27" href="$FmDofMotion_8C.html" title=" " alt="" coords="3860,497,4036,524"/>
@@ -54,7 +54,7 @@
 <area shape="rect" id="node45" href="$FmRefPlane_8C.html" title=" " alt="" coords="9085,423,9251,449"/>
 <area shape="rect" id="node46" href="$FmUserDefinedElement_8H.html" title=" " alt="" coords="5765,423,6008,449"/>
 <area shape="rect" id="node36" href="$FmAssemblyBase_8C.html" title=" " alt="" coords="9430,497,9634,524"/>
-<area shape="rect" id="node41" href="$FmIsPositionedBase_8C.html" title=" " alt="" coords="9659,497,9877,524"/>
+<area shape="rect" id="node41" href="$FmIsPositionedBase_8C.html" title="Base class for positioned model data objects." alt="" coords="9659,497,9877,524"/>
 <area shape="rect" id="node42" href="$FmLoad_8C.html" title=" " alt="" coords="8336,497,8475,524"/>
 <area shape="rect" id="node49" href="$FmRevJoint_8C.html" title=" " alt="" coords="5411,497,5573,524"/>
 <area shape="rect" id="node51" href="$FmfLinVar_8H.html" title=" " alt="" coords="1130,348,1283,375"/>
@@ -97,6 +97,6 @@
 <area shape="rect" id="node94" href="$FmThreshold_8C.html" title=" " alt="" coords="5625,273,5797,300"/>
 <area shape="rect" id="node96" href="$FmModesOptions_8H.html" title=" " alt="" coords="4855,423,5057,449"/>
 <area shape="rect" id="node98" href="$FmAssemblyBase_8H.html" title=" " alt="" coords="9357,348,9563,375"/>
-<area shape="rect" id="node99" href="$FmIsPositionedBase_8H.html" title=" " alt="" coords="7611,191,7831,218"/>
+<area shape="rect" id="node99" href="$FmIsPositionedBase_8H.html" title="Base class for positioned model data objects." alt="" coords="7611,191,7831,218"/>
 <area shape="rect" id="node100" href="$FFa3DLocation_8C.html" title="Representation of object locations in 3D space." alt="" coords="8074,184,8329,225"/>
 </map>

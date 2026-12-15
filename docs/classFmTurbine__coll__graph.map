@@ -3,7 +3,7 @@
 <area shape="rect" id="node2" href="$classFmAssemblyBase.html" title=" " alt="" coords="3213,387,3352,413"/>
 <area shape="rect" id="node3" href="$classFmSubAssembly.html" title="Base class for all sub&#45;assembly objects." alt="" coords="2785,387,2916,413"/>
 <area shape="rect" id="node4" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="1785,437,1955,464"/>
-<area shape="rect" id="node18" href="$classFmRingStart.html" title=" " alt="" coords="2136,387,2239,413"/>
+<area shape="rect" id="node18" href="$classFmRingStart.html" title="Class representing the start (and end) of a linked list of objects." alt="" coords="2136,387,2239,413"/>
 <area shape="rect" id="node5" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="1475,437,1550,464"/>
 <area shape="rect" id="node6" href="$classFFaFieldContainer.html" title="Base class for the FEDEM model database structure." alt="" coords="5,136,144,163"/>
 <area shape="rect" id="node11" href="$classFFaReferenceBase.html" title="Base class for the template class FFaReference for guarded pointers." alt="" coords="564,89,707,116"/>

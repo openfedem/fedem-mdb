@@ -8,7 +8,7 @@
 <area shape="rect" id="node4" href="$FmBeam_8C.html" title=" " alt="" coords="5,199,152,225"/>
 <area shape="rect" id="node5" href="$FmPart_8C.html" title=" " alt="" coords="176,199,309,225"/>
 <area shape="rect" id="node6" href="$FmStrainRosette_8C.html" title=" " alt="" coords="334,199,530,225"/>
-<area shape="rect" id="node7" href="$FmTriad_8C.html" title=" " alt="" coords="555,199,693,225"/>
+<area shape="rect" id="node7" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="555,199,693,225"/>
 <area shape="rect" id="node8" href="$test__FmPart_8C.html" title="Unit testing for the class FmPart." alt="" coords="718,199,861,225"/>
 <area shape="rect" id="node9" href="$FFlLinkHandler_8C.html" title="Container class for finite element models." alt="" coords="885,191,1064,233"/>
 <area shape="rect" id="node10" href="$FFlUtils_8C.html" title=" " alt="" coords="1088,191,1251,233"/>

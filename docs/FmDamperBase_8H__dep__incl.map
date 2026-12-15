@@ -11,7 +11,7 @@
 <area shape="rect" id="node7" href="$FmSimpleSensor_8C.html" title=" " alt="" coords="697,379,893,405"/>
 <area shape="rect" id="node8" href="$FmSimulationModelBase_8C.html" title="Base class for all objects that affect the simulation model." alt="" coords="3738,379,3989,405"/>
 <area shape="rect" id="node9" href="$FmSolverParser_8C.html" title="Class managing writing the FEDEM dynamics solver input file." alt="" coords="2855,379,3043,405"/>
-<area shape="rect" id="node10" href="$FmTriad_8C.html" title=" " alt="" coords="1286,379,1425,405"/>
+<area shape="rect" id="node10" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="1286,379,1425,405"/>
 <area shape="rect" id="node13" href="$FmJointBase_8C.html" title=" " alt="" coords="3544,379,3713,405"/>
 <area shape="rect" id="node14" href="$FmJointBase_8H.html" title=" " alt="" coords="3290,155,3461,181"/>
 <area shape="rect" id="node23" href="$FmJointDamper_8C.html" title=" " alt="" coords="3964,229,4152,256"/>

@@ -1,8 +1,8 @@
 <map id="FmSeaState" name="FmSeaState">
 <area shape="rect" id="node1" title=" " alt="" coords="3545,1078,3647,1104"/>
-<area shape="rect" id="node2" href="$classFmIsRenderedBase.html" title=" " alt="" coords="3082,711,3230,738"/>
-<area shape="rect" id="node21" href="$classFmIsPlottedBase.html" title=" " alt="" coords="3530,774,3662,800"/>
-<area shape="rect" id="node3" href="$classFmIsMeasuredBase.html" title=" " alt="" coords="2629,696,2780,723"/>
+<area shape="rect" id="node2" href="$classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="3082,711,3230,738"/>
+<area shape="rect" id="node21" href="$classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="3530,774,3662,800"/>
+<area shape="rect" id="node3" href="$classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="2629,696,2780,723"/>
 <area shape="rect" id="node4" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="2187,686,2373,712"/>
 <area shape="rect" id="node5" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="1767,686,1936,712"/>
 <area shape="rect" id="node6" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="1441,683,1516,710"/>
@@ -12,7 +12,7 @@
 <area shape="rect" id="node8" href="$classFFaField.html" title=" " alt="" coords="912,516,1148,543"/>
 <area shape="rect" id="node18" href="$classFmTriad.html" title=" " alt="" coords="4428,508,4503,535"/>
 <area shape="rect" id="node19" href="$classFmHasDOFsBase.html" title=" " alt="" coords="4244,1250,4379,1276"/>
-<area shape="rect" id="node20" href="$classFmIsPositionedBase.html" title=" " alt="" coords="3958,804,4113,831"/>
+<area shape="rect" id="node20" href="$classFmIsPositionedBase.html" title="Base class for positioned model data objects." alt="" coords="3958,804,4113,831"/>
 <area shape="rect" id="node9" href="$classFFaFieldBase.html" title="Base class for all model database fields." alt="" coords="289,898,396,924"/>
 <area shape="rect" id="node10" href="$classFFaField.html" title=" " alt="" coords="945,746,1115,772"/>
 <area shape="rect" id="node15" href="$classFFaField.html" title=" " alt="" coords="574,263,697,290"/>

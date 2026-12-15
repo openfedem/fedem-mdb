@@ -35,7 +35,7 @@
 <area shape="rect" id="node23" href="$FedemDB_8C.html" title="Exported global functions for accessing the FEDEM mechanism model." alt="" coords="1666,304,1765,331"/>
 <area shape="rect" id="node24" href="$FmCamJoint_8C.html" title=" " alt="" coords="507,304,673,331"/>
 <area shape="rect" id="node26" href="$FmPipeStringDataExporter_8H.html" title=" " alt="" coords="223,304,483,331"/>
-<area shape="rect" id="node28" href="$FmTriad_8C.html" title=" " alt="" coords="2405,304,2543,331"/>
+<area shape="rect" id="node28" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="2405,304,2543,331"/>
 <area shape="rect" id="node27" href="$FmPipeStringDataExporter_8C.html" title=" " alt="" coords="223,379,482,405"/>
 <area shape="rect" id="node30" href="$FmCylJoint_8C.html" title=" " alt="" coords="749,304,908,331"/>
 <area shape="rect" id="node36" href="$FmPrismJoint_8C.html" title=" " alt="" coords="1229,304,1404,331"/>

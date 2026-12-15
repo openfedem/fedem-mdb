@@ -1,5 +1,5 @@
 <map id="FmModelExpOptions" name="FmModelExpOptions">
-<area shape="rect" id="node1" title=" " alt="" coords="68,229,225,256"/>
+<area shape="rect" id="node1" title="Class holding model export options." alt="" coords="68,229,225,256"/>
 <area shape="rect" id="node2" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="62,155,231,181"/>
 <area shape="rect" id="node3" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="47,80,121,107"/>
 <area shape="rect" id="node4" href="$classFFaFieldContainer.html" title="Base class for the FEDEM model database structure." alt="" coords="5,5,144,32"/>

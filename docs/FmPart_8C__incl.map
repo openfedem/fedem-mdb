@@ -85,8 +85,8 @@
 <area shape="rect" id="node75" href="$FFaCheckSum_8H.html" title="CheckSum calculation." alt="" coords="4468,512,4673,553"/>
 <area shape="rect" id="node64" href="$FFaUnitCalculator_8H.html" title="Conversion of units for physical property parameters." alt="" coords="2781,512,2973,553"/>
 <area shape="rect" id="node65" href="$FmColor_8H.html" title=" " alt="" coords="3049,519,3191,546"/>
-<area shape="rect" id="node68" href="$FmIsPlottedBase_8H.html" title=" " alt="" coords="3955,341,4154,367"/>
-<area shape="rect" id="node69" href="$FmIsRenderedBase_8H.html" title=" " alt="" coords="3811,430,4026,457"/>
+<area shape="rect" id="node68" href="$FmIsPlottedBase_8H.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="3955,341,4154,367"/>
+<area shape="rect" id="node69" href="$FmIsRenderedBase_8H.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="3811,430,4026,457"/>
 <area shape="rect" id="node71" href="$FFaReference_8H.html" title="Classes representing guarded pointers." alt="" coords="4137,423,4295,464"/>
 <area shape="rect" id="node72" href="$FFaField_8H.html" title="Template class for field representation in the FEDEM model database." alt="" coords="3765,512,3923,553"/>
 <area shape="rect" id="node74" href="$FmSimulationModelBase_8H.html" title="Base class for all objects that affect the simulation model." alt="" coords="4712,341,4963,367"/>

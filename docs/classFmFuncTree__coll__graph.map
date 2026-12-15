@@ -1,6 +1,6 @@
 <map id="FmFuncTree" name="FmFuncTree">
 <area shape="rect" id="node1" title=" " alt="" coords="602,621,702,648"/>
-<area shape="rect" id="node2" href="$classFmRingStart.html" title=" " alt="" coords="601,532,703,559"/>
+<area shape="rect" id="node2" href="$classFmRingStart.html" title="Class representing the start (and end) of a linked list of objects." alt="" coords="601,532,703,559"/>
 <area shape="rect" id="node3" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="567,456,737,483"/>
 <area shape="rect" id="node4" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="307,379,381,405"/>
 <area shape="rect" id="node5" href="$classFFaFieldContainer.html" title="Base class for the FEDEM model database structure." alt="" coords="5,5,144,32"/>

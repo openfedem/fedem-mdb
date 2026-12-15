@@ -104,8 +104,6 @@ Collaboration diagram for FFlPLOAD:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a65bf2861d24652b7aab6ce8d81c74897"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlPLOAD.html#a65bf2861d24652b7aab6ce8d81c74897">~FFlPLOAD</a> ()</td></tr>
-<tr class="separator:a65bf2861d24652b7aab6ce8d81c74897"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a356e24ea91c6e9b3b26ce8e5afe384de"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlPLOAD.html#a356e24ea91c6e9b3b26ce8e5afe384de">setValue</a> (const <a class="el" href="classFFlPLOAD.html#a356e2a019dbce9ba43d8df7e51a901c8">DoubleVec</a> &amp;p)</td></tr>
 <tr class="separator:a356e24ea91c6e9b3b26ce8e5afe384de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d17303fe3ceb66b28b08ee7176ae51c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlPLOAD.html#a8d17303fe3ceb66b28b08ee7176ae51c">setValue</a> (const <a class="el" href="classFaVec3.html">FaVec3</a> &amp;)</td></tr>
@@ -194,6 +192,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="separator:ad399d02af424c778b7faa2c181d4cdae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af67d67dc390ff3eff600a31117cb0fc7"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classFFlElementBase.html">FFlElementBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlPLOAD.html#af67d67dc390ff3eff600a31117cb0fc7">getTarget</a> (int &amp;face) const =0</td></tr>
 <tr class="separator:af67d67dc390ff3eff600a31117cb0fc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a507911406edf233995b321976439ddfa"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlPLOAD.html#a507911406edf233995b321976439ddfa">getTarget</a> (int &amp;eid, int &amp;face) const=0</td></tr>
+<tr class="separator:a507911406edf233995b321976439ddfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classFFlLoadBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classFFlLoadBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classFFlLoadBase.html">FFlLoadBase</a></td></tr>
 <tr class="memitem:a97a199d17f2dc7753f5dd7d5f9e23311 inherit pro_methods_classFFlLoadBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFlLoadBase.html#a97a199d17f2dc7753f5dd7d5f9e23311">FFlLoadBase</a> (int ID)</td></tr>
 <tr class="separator:a97a199d17f2dc7753f5dd7d5f9e23311 inherit pro_methods_classFFlLoadBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -314,31 +314,6 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a65bf2861d24652b7aab6ce8d81c74897"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65bf2861d24652b7aab6ce8d81c74897">&#9670;&nbsp;</a></span>~FFlPLOAD()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual FFlPLOAD::~FFlPLOAD </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae7e5ff5df40c4c1ae1a88da067e4d612"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae7e5ff5df40c4c1ae1a88da067e4d612">&#9670;&nbsp;</a></span>convertUnits()</h2>
@@ -407,8 +382,30 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a507911406edf233995b321976439ddfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a507911406edf233995b321976439ddfa">&#9670;&nbsp;</a></span>getTarget() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool FFlLoadBase::getTarget</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af67d67dc390ff3eff600a31117cb0fc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af67d67dc390ff3eff600a31117cb0fc7">&#9670;&nbsp;</a></span>getTarget()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af67d67dc390ff3eff600a31117cb0fc7">&#9670;&nbsp;</a></span>getTarget() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -547,7 +544,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:35 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:12 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

@@ -29,13 +29,13 @@
 <area shape="rect" id="node23" href="$FmMechanism_8C.html" title=" " alt="" coords="567,191,749,218"/>
 <area shape="rect" id="node24" href="$FmMMJointBase_8C.html" title=" " alt="" coords="773,191,967,218"/>
 <area shape="rect" id="node25" href="$FmModelLoader_8C.html" title="Global functions for managing the parsing of FEDEM model files." alt="" coords="1303,273,1493,300"/>
-<area shape="rect" id="node26" href="$FmRingStart_8C.html" title=" " alt="" coords="1042,191,1210,218"/>
+<area shape="rect" id="node26" href="$FmRingStart_8C.html" title="Class representing the start (and end) of a linked list of objects." alt="" coords="1042,191,1210,218"/>
 <area shape="rect" id="node27" href="$FmSMJointBase_8C.html" title=" " alt="" coords="1234,191,1423,218"/>
 <area shape="rect" id="node28" href="$FmSolverInput_8C.html" title="Global functions for managing creation of solver input files." alt="" coords="1448,191,1631,218"/>
 <area shape="rect" id="node29" href="$FmSolverParser_8C.html" title="Class managing writing the FEDEM dynamics solver input file." alt="" coords="1909,273,2097,300"/>
 <area shape="rect" id="node30" href="$FmStraightMaster_8C.html" title=" " alt="" coords="1655,191,1858,218"/>
 <area shape="rect" id="node31" href="$FmStrainRosette_8H.html" title=" " alt="" coords="2906,191,3103,218"/>
-<area shape="rect" id="node36" href="$FmTriad_8C.html" title=" " alt="" coords="1882,191,2021,218"/>
+<area shape="rect" id="node36" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="1882,191,2021,218"/>
 <area shape="rect" id="node37" href="$test__FmPart_8C.html" title="Unit testing for the class FmPart." alt="" coords="2045,191,2188,218"/>
 <area shape="rect" id="node6" href="$FmAnimation_8C.html" title=" " alt="" coords="3711,273,3885,300"/>
 <area shape="rect" id="node8" href="$FmResultBase_8C.html" title="Base class for all objects that postprocess the simulation results." alt="" coords="3505,273,3686,300"/>

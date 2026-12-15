@@ -545,9 +545,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a16e3ddaf1ca8931f6ba0ee8aed5540df inherit pub_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a16e3ddaf1ca8931f6ba0ee8aed5540df">cloneOrConnect</a> ()</td></tr>
 <tr class="memdesc:a16e3ddaf1ca8931f6ba0ee8aed5540df inherit pub_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts or copies this object into the model database.  <a href="classFmBase.html#a16e3ddaf1ca8931f6ba0ee8aed5540df">More...</a><br /></td></tr>
 <tr class="separator:a16e3ddaf1ca8931f6ba0ee8aed5540df inherit pub_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0d4c754ab862e996f1265d8cd2244060 inherit pub_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a0d4c754ab862e996f1265d8cd2244060">drawObject</a> ()</td></tr>
-<tr class="memdesc:a0d4c754ab862e996f1265d8cd2244060 inherit pub_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visualization interface for objects that can be rendered.  <a href="classFmBase.html#a0d4c754ab862e996f1265d8cd2244060">More...</a><br /></td></tr>
-<tr class="separator:a0d4c754ab862e996f1265d8cd2244060 inherit pub_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bdddf3d4e61bf4e076ad8f2b020bafd inherit pub_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a1bdddf3d4e61bf4e076ad8f2b020bafd">draw</a> (bool=false)</td></tr>
+<tr class="memdesc:a1bdddf3d4e61bf4e076ad8f2b020bafd inherit pub_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visualization interface for objects that can be rendered.  <a href="classFmBase.html#a1bdddf3d4e61bf4e076ad8f2b020bafd">More...</a><br /></td></tr>
+<tr class="separator:a1bdddf3d4e61bf4e076ad8f2b020bafd inherit pub_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4bf8eff54d5051f792d9b2945f2115af inherit pub_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a4bf8eff54d5051f792d9b2945f2115af">isPartOf</a> (const <a class="el" href="classFmSubAssembly.html">FmSubAssembly</a> *subAss) const</td></tr>
 <tr class="memdesc:a4bf8eff54d5051f792d9b2945f2115af inherit pub_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if <em>*this</em> is part of the specified sub-assembly.  <a href="classFmBase.html#a4bf8eff54d5051f792d9b2945f2115af">More...</a><br /></td></tr>
 <tr class="separator:a4bf8eff54d5051f792d9b2945f2115af inherit pub_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -733,7 +733,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a4ef5825571db523a07ec7cd8ebc8a767 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conditionally inserts this object into the model database.  <a href="classFmBase.html#a4ef5825571db523a07ec7cd8ebc8a767">More...</a><br /></td></tr>
 <tr class="separator:a4ef5825571db523a07ec7cd8ebc8a767 inherit pro_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">mainConnect</a> (bool allowNonUniqueIDs=false)</td></tr>
-<tr class="memdesc:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts this object into the model database, unless aready present.  <a href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">More...</a><br /></td></tr>
+<tr class="memdesc:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts this object into the model database unless already present.  <a href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">More...</a><br /></td></tr>
 <tr class="separator:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac003f569597276b72166002fc77586fa inherit pro_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#ac003f569597276b72166002fc77586fa">mainDisconnect</a> ()</td></tr>
 <tr class="memdesc:ac003f569597276b72166002fc77586fa inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this object from the model database, if present.  <a href="classFmBase.html#ac003f569597276b72166002fc77586fa">More...</a><br /></td></tr>
@@ -863,12 +863,6 @@ Protected Attributes</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a85fd9ff3419dd063deb3067d1fb431c9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmCurveSet.html#a85fd9ff3419dd063deb3067d1fb431c9">Fmd_DB_HEADER_INIT</a> ()</td></tr>
 <tr class="separator:a85fd9ff3419dd063deb3067d1fb431c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60a7666f172174788a8e101084c41802"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmCurveSet.html#a60a7666f172174788a8e101084c41802">FFaEnumMapping</a> (<a class="el" href="classFmCurveSet.html#aa923c2d79424956e6c998abef8f2d9e1">InputMode</a>)</td></tr>
-<tr class="separator:a60a7666f172174788a8e101084c41802"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1975c10c677fe8ee7fa947de3c3a0140"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmCurveSet.html#a1975c10c677fe8ee7fa947de3c3a0140">FFaEnumMapping</a> (<a class="el" href="classFmCurveSet.html#a366e5e406e276d569a4beec23fb495a3">Analysis</a>)</td></tr>
-<tr class="separator:a1975c10c677fe8ee7fa947de3c3a0140"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9c63d50f64e1b11e59b65cbfa8adfccf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmCurveSet.html#a9c63d50f64e1b11e59b65cbfa8adfccf">FFaEnumMapping</a> (<a class="el" href="classFmCurveSet.html#a572238a66ecae28f2a87e047bb1752cb">LifeUnit</a>)</td></tr>
-<tr class="separator:a9c63d50f64e1b11e59b65cbfa8adfccf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -1351,84 +1345,6 @@ Additional Inherited Members</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1975c10c677fe8ee7fa947de3c3a0140"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1975c10c677fe8ee7fa947de3c3a0140">&#9670;&nbsp;</a></span>FFaEnumMapping() <span class="overload">[1/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">FmCurveSet::FFaEnumMapping </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classFmCurveSet.html#a366e5e406e276d569a4beec23fb495a3">Analysis</a>&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a60a7666f172174788a8e101084c41802"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60a7666f172174788a8e101084c41802">&#9670;&nbsp;</a></span>FFaEnumMapping() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">FmCurveSet::FFaEnumMapping </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classFmCurveSet.html#aa923c2d79424956e6c998abef8f2d9e1">InputMode</a>&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9c63d50f64e1b11e59b65cbfa8adfccf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c63d50f64e1b11e59b65cbfa8adfccf">&#9670;&nbsp;</a></span>FFaEnumMapping() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">FmCurveSet::FFaEnumMapping </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classFmCurveSet.html#a572238a66ecae28f2a87e047bb1752cb">LifeUnit</a>&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -5009,7 +4925,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:35 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:12 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

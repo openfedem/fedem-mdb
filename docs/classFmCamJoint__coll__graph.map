@@ -4,11 +4,11 @@
 <area shape="rect" id="node3" href="$classFmJointBase.html" title=" " alt="" coords="2017,562,2121,588"/>
 <area shape="rect" id="node4" href="$classFmHasDOFsBase.html" title=" " alt="" coords="1546,843,1681,870"/>
 <area shape="rect" id="node23" href="$classFmTriad.html" title=" " alt="" coords="2031,1184,2106,1211"/>
-<area shape="rect" id="node5" href="$classFmIsPositionedBase.html" title=" " alt="" coords="4231,1803,4385,1830"/>
-<area shape="rect" id="node6" href="$classFmIsPlottedBase.html" title=" " alt="" coords="3901,1950,4033,1976"/>
-<area shape="rect" id="node7" href="$classFmIsRenderedBase.html" title=" " alt="" coords="3572,1379,3720,1406"/>
+<area shape="rect" id="node5" href="$classFmIsPositionedBase.html" title="Base class for positioned model data objects." alt="" coords="4231,1803,4385,1830"/>
+<area shape="rect" id="node6" href="$classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="3901,1950,4033,1976"/>
+<area shape="rect" id="node7" href="$classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="3572,1379,3720,1406"/>
 <area shape="rect" id="node55" href="$classFm1DMaster.html" title=" " alt="" coords="3914,870,4021,896"/>
-<area shape="rect" id="node8" href="$classFmIsMeasuredBase.html" title=" " alt="" coords="3213,1420,3364,1447"/>
+<area shape="rect" id="node8" href="$classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="3213,1420,3364,1447"/>
 <area shape="rect" id="node9" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="2780,1464,2965,1491"/>
 <area shape="rect" id="node10" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="2405,1582,2575,1608"/>
 <area shape="rect" id="node11" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="2031,1696,2106,1723"/>

@@ -74,36 +74,40 @@ $(function() {
 <div class="title">FmIsMeasuredBase.H File Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>Base class for all objects with measurable response quantities.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="FmSimulationModelBase_8H_source.html">vpmDB/FmSimulationModelBase.H</a>&quot;</code><br />
+<code>#include &lt;array&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for FmIsMeasuredBase.H:</div>
 <div class="dyncontent">
 <div class="center"><img src="FmIsMeasuredBase_8H__incl.png" border="0" usemap="#avpmDB_2FmIsMeasuredBase_8H" alt=""/></div>
 <map name="avpmDB_2FmIsMeasuredBase_8H" id="avpmDB_2FmIsMeasuredBase_8H">
-<area shape="rect" title=" " alt="" coords="388,5,604,32"/>
-<area shape="rect" href="FmSimulationModelBase_8H.html" title="Base class for all objects that affect the simulation model." alt="" coords="370,80,621,107"/>
-<area shape="rect" href="FmModelMemberBase_8H.html" title="Base class for all model data objects." alt="" coords="378,155,613,181"/>
-<area shape="rect" title=" " alt="" coords="340,229,401,256"/>
-<area shape="rect" href="FmBase_8H.html" title="Base parent class for the model data structure entries." alt="" coords="425,229,566,256"/>
-<area shape="rect" href="FFaListViewItem_8H.html" title="Base class for list view items." alt="" coords="971,393,1130,435"/>
-<area shape="rect" href="FFaReference_8H.html" title="Classes representing guarded pointers." alt="" coords="328,304,487,345"/>
-<area shape="rect" href="FFaField_8H.html" title="Template class for field representation in the FEDEM model database." alt="" coords="210,393,368,435"/>
-<area shape="rect" href="FFaFieldContainer_8H.html" title="Base class for the FEDEM model database structure." alt="" coords="564,393,723,435"/>
-<area shape="rect" href="FmArray_8H.html" title=" " alt="" coords="32,311,175,338"/>
-<area shape="rect" href="FmTypeCheck_8H.html" title="Type checking control." alt="" coords="676,311,854,338"/>
-<area shape="rect" href="FFaDynCB_8H.html" title="Macros for definition of dynamic callback objects." alt="" coords="334,483,481,524"/>
-<area shape="rect" title=" " alt="" coords="268,490,310,517"/>
-<area shape="rect" title=" " alt="" coords="22,490,97,517"/>
-<area shape="rect" href="FFaFieldBase_8H.html" title="Base class for all model database fields." alt="" coords="122,490,243,517"/>
-<area shape="rect" title=" " alt="" coords="704,572,767,599"/>
-<area shape="rect" title=" " alt="" coords="792,572,850,599"/>
-<area shape="rect" title=" " alt="" coords="44,572,124,599"/>
-<area shape="rect" title=" " alt="" coords="1025,490,1076,517"/>
-<area shape="rect" title=" " alt="" coords="505,490,548,517"/>
-<area shape="rect" href="FFaSingelton_8H.html" title="Template for singleton classes." alt="" coords="572,483,715,524"/>
-<area shape="rect" href="FFaTypeCheck_8H.html" title="Type checking control." alt="" coords="842,483,1000,524"/>
-<area shape="rect" title=" " alt="" coords="76,401,132,427"/>
-<area shape="rect" href="FFaViewItem_8H.html" title="Abstract interface for list view items." alt="" coords="1100,483,1259,524"/>
+<area shape="rect" title="Base class for all objects with measurable response quantities." alt="" coords="930,5,1146,32"/>
+<area shape="rect" href="FmSimulationModelBase_8H.html" title="Base class for all objects that affect the simulation model." alt="" coords="831,80,1082,107"/>
+<area shape="rect" title=" " alt="" coords="1317,401,1373,427"/>
+<area shape="rect" href="FmModelMemberBase_8H.html" title="Base class for all model data objects." alt="" coords="677,155,911,181"/>
+<area shape="rect" title=" " alt="" coords="701,229,762,256"/>
+<area shape="rect" href="FmBase_8H.html" title="Base parent class for the model data structure entries." alt="" coords="786,229,927,256"/>
+<area shape="rect" href="FFaListViewItem_8H.html" title="Base class for list view items." alt="" coords="135,393,293,435"/>
+<area shape="rect" href="FmArray_8H.html" title="Stream operators for integer arrays." alt="" coords="1164,311,1307,338"/>
+<area shape="rect" href="FmTypeCheck_8H.html" title="Type checking control." alt="" coords="434,311,613,338"/>
+<area shape="rect" href="FFaReference_8H.html" title="Classes representing guarded pointers." alt="" coords="777,304,936,345"/>
+<area shape="rect" href="FFaField_8H.html" title="Template class for field representation in the FEDEM model database." alt="" coords="896,393,1055,435"/>
+<area shape="rect" href="FFaFieldContainer_8H.html" title="Base class for the FEDEM model database structure." alt="" coords="616,393,775,435"/>
+<area shape="rect" title=" " alt="" coords="1190,572,1270,599"/>
+<area shape="rect" href="FFaTypeCheck_8H.html" title="Type checking control." alt="" coords="264,483,423,524"/>
+<area shape="rect" href="FFaDynCB_8H.html" title="Macros for definition of dynamic callback objects." alt="" coords="783,483,930,524"/>
+<area shape="rect" title=" " alt="" coords="954,490,997,517"/>
+<area shape="rect" title=" " alt="" coords="1021,490,1095,517"/>
+<area shape="rect" href="FFaFieldBase_8H.html" title="Base class for all model database fields." alt="" coords="1120,490,1241,517"/>
+<area shape="rect" title=" " alt="" coords="647,572,709,599"/>
+<area shape="rect" title=" " alt="" coords="734,572,793,599"/>
+<area shape="rect" title=" " alt="" coords="189,490,239,517"/>
+<area shape="rect" title=" " alt="" coords="447,490,490,517"/>
+<area shape="rect" href="FFaSingelton_8H.html" title="Template for singleton classes." alt="" coords="515,483,657,524"/>
+<area shape="rect" href="FFaViewItem_8H.html" title="Abstract interface for list view items." alt="" coords="5,483,164,524"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -111,106 +115,106 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="FmIsMeasuredBase_8H__dep__incl.png" border="0" usemap="#avpmDB_2FmIsMeasuredBase_8Hdep" alt=""/></div>
 <map name="avpmDB_2FmIsMeasuredBase_8Hdep" id="avpmDB_2FmIsMeasuredBase_8Hdep">
-<area shape="rect" title=" " alt="" coords="2759,5,2975,32"/>
-<area shape="rect" href="FmExternalCtrlSys_8H.html" title=" " alt="" coords="7309,326,7518,353"/>
-<area shape="rect" href="FmIsMeasuredBase_8C.html" title=" " alt="" coords="743,497,958,524"/>
-<area shape="rect" href="FmIsRenderedBase_8H.html" title=" " alt="" coords="3638,80,3853,107"/>
-<area shape="rect" href="FmRelativeSensor_8H.html" title=" " alt="" coords="94,415,301,442"/>
-<area shape="rect" href="FmSimpleSensor_8H.html" title=" " alt="" coords="2768,415,2965,442"/>
-<area shape="rect" href="FmExternalCtrlSys_8C.html" title=" " alt="" coords="7040,497,7248,524"/>
-<area shape="rect" href="Fm1DMaster_8H.html" title=" " alt="" coords="2085,155,2256,181"/>
-<area shape="rect" href="FmCtrlElementBase_8H.html" title=" " alt="" coords="8216,155,8435,181"/>
-<area shape="rect" href="FmHPBase_8H.html" title=" " alt="" coords="994,326,1153,353"/>
-<area shape="rect" href="FmIsPlottedBase_8H.html" title=" " alt="" coords="5794,155,5993,181"/>
-<area shape="rect" href="FmSeaState_8H.html" title=" " alt="" coords="5417,415,5583,442"/>
-<area shape="rect" href="FmSticker_8H.html" title=" " alt="" coords="4092,415,4244,442"/>
-<area shape="rect" href="FmIsRenderedBase_8C.html" title=" " alt="" coords="3495,155,3708,181"/>
-<area shape="rect" href="FmSensorBase_8H.html" title=" " alt="" coords="3854,155,4039,181"/>
-<area shape="rect" href="Fm1DMaster_8C.html" title=" " alt="" coords="1809,326,1980,353"/>
-<area shape="rect" href="FmArcSegmentMaster_8H.html" title=" " alt="" coords="2055,326,2287,353"/>
-<area shape="rect" href="FmMMJointBase_8H.html" title=" " alt="" coords="3175,237,3369,263"/>
-<area shape="rect" href="FmStraightMaster_8H.html" title=" " alt="" coords="1394,326,1598,353"/>
-<area shape="rect" href="FmArcSegmentMaster_8C.html" title=" " alt="" coords="2278,415,2509,442"/>
-<area shape="rect" href="FmCamJoint_8C.html" title=" " alt="" coords="2087,415,2254,442"/>
-<area shape="rect" href="FmMMJointBase_8C.html" title=" " alt="" coords="1642,415,1835,442"/>
-<area shape="rect" href="FmPipeSurface_8H.html" title=" " alt="" coords="1380,415,1567,442"/>
-<area shape="rect" href="FmSimulationModelBase_8C.html" title="Base class for all objects that affect the simulation model." alt="" coords="3192,497,3443,524"/>
-<area shape="rect" href="FmDB_8C.html" title=" " alt="" coords="3605,497,3731,524"/>
-<area shape="rect" href="FmBeam_8C.html" title=" " alt="" coords="4885,497,5032,524"/>
-<area shape="rect" href="FmCamJoint_8H.html" title=" " alt="" coords="2936,326,3104,353"/>
-<area shape="rect" href="FmCylJoint_8H.html" title=" " alt="" coords="2585,415,2743,442"/>
-<area shape="rect" href="FmDofLoad_8C.html" title=" " alt="" coords="4200,497,4363,524"/>
-<area shape="rect" href="FmDofMotion_8C.html" title=" " alt="" coords="6015,497,6191,524"/>
-<area shape="rect" href="FmLink_8C.html" title=" " alt="" coords="6423,497,6558,524"/>
-<area shape="rect" href="FmPart_8C.html" title=" " alt="" coords="5857,497,5991,524"/>
-<area shape="rect" href="FmPrismJoint_8H.html" title=" " alt="" coords="1130,415,1305,442"/>
-<area shape="rect" href="FmRefPlane_8C.html" title=" " alt="" coords="3129,326,3295,353"/>
-<area shape="rect" href="FedemDB_8C.html" title="Exported global functions for accessing the FEDEM mechanism model." alt="" coords="4763,497,4861,524"/>
-<area shape="rect" href="FmCreate_8C.html" title="Global functions for creating positioned mechanism objects." alt="" coords="982,497,1133,524"/>
-<area shape="rect" href="FmJointBase_8C.html" title=" " alt="" coords="386,497,555,524"/>
-<area shape="rect" href="FmPipeStringDataExporter_8H.html" title=" " alt="" coords="3294,415,3554,442"/>
-<area shape="rect" href="FmSolverParser_8C.html" title="Class managing writing the FEDEM dynamics solver input file." alt="" coords="4387,497,4575,524"/>
-<area shape="rect" href="FmTriad_8C.html" title=" " alt="" coords="4600,497,4739,524"/>
-<area shape="rect" href="FmRackPinion_8C.html" title=" " alt="" coords="1157,497,1337,524"/>
-<area shape="rect" href="FmStraightMaster_8C.html" title=" " alt="" coords="1860,415,2063,442"/>
-<area shape="rect" href="FmcOutput_8H.html" title=" " alt="" coords="8119,326,8279,353"/>
-<area shape="rect" href="FmCtrlElementBase_8C.html" title=" " alt="" coords="9159,415,9377,442"/>
-<area shape="rect" href="FmCtrlOutputElementBase_8H.html" title=" " alt="" coords="8325,229,8541,271"/>
-<area shape="rect" href="FmAllControlHeaders_8H.html" title=" " alt="" coords="7869,415,8096,442"/>
-<area shape="rect" href="FmcOutput_8C.html" title=" " alt="" coords="8354,415,8513,442"/>
-<area shape="rect" href="FmCtrlLine_8C.html" title=" " alt="" coords="8171,415,8330,442"/>
-<area shape="rect" href="FmSimpleSensor_8C.html" title=" " alt="" coords="8243,497,8439,524"/>
-<area shape="rect" href="FmControlAdmin_8C.html" title=" " alt="" coords="8640,497,8837,524"/>
-<area shape="rect" href="FmcInput_8H.html" title=" " alt="" coords="7803,326,7952,353"/>
-<area shape="rect" href="FmCtrlInputElementBase_8H.html" title=" " alt="" coords="8745,319,8951,360"/>
-<area shape="rect" href="FmCtrlLine_8H.html" title=" " alt="" coords="8354,326,8513,353"/>
-<area shape="rect" href="FmCtrlOutputElementBase_8C.html" title=" " alt="" coords="8588,408,8804,449"/>
-<area shape="rect" href="FmcInput_8C.html" title=" " alt="" coords="7697,415,7845,442"/>
-<area shape="rect" href="FmEngine_8C.html" title=" " alt="" coords="7272,497,7424,524"/>
-<area shape="rect" href="FmCtrlInputElementBase_8C.html" title=" " alt="" coords="8828,408,9033,449"/>
-<area shape="rect" href="FmGear_8H.html" title=" " alt="" coords="609,415,748,442"/>
-<area shape="rect" href="FmHPBase_8C.html" title=" " alt="" coords="325,415,483,442"/>
-<area shape="rect" href="FmRackPinion_8H.html" title=" " alt="" coords="873,415,1055,442"/>
-<area shape="rect" href="FmGear_8C.html" title=" " alt="" coords="580,497,719,524"/>
-<area shape="rect" href="FmCurveSet_8H.html" title=" " alt="" coords="7133,415,7301,442"/>
-<area shape="rect" href="FmIsPlottedBase_8C.html" title=" " alt="" coords="8949,497,9147,524"/>
-<area shape="rect" href="FmEngine_8H.html" title=" " alt="" coords="5817,237,5970,263"/>
-<area shape="rect" href="FmIsControlledBase_8H.html" title=" " alt="" coords="7015,326,7233,353"/>
-<area shape="rect" href="FmStrainRosette_8H.html" title=" " alt="" coords="5847,415,6044,442"/>
-<area shape="rect" href="FmTire_8H.html" title=" " alt="" coords="3831,415,3966,442"/>
-<area shape="rect" href="FmIsPositionedBase_8H.html" title=" " alt="" coords="4981,326,5201,353"/>
-<area shape="rect" href="FmMechanism_8H.html" title=" " alt="" coords="6068,415,6252,442"/>
-<area shape="rect" href="FmModelMemberBase_8C.html" title="Base class for all model data objects." alt="" coords="5995,237,6229,263"/>
-<area shape="rect" href="FmCurveSet_8C.html" title=" " alt="" coords="7449,497,7615,524"/>
-<area shape="rect" href="FmGraph_8C.html" title=" " alt="" coords="7640,497,7787,524"/>
-<area shape="rect" href="FmMathFuncBase_8C.html" title=" " alt="" coords="8016,497,8219,524"/>
-<area shape="rect" href="FmResultBase_8C.html" title="Base class for all objects that postprocess the simulation results." alt="" coords="7811,497,7992,524"/>
-<area shape="rect" href="FmStrainRosette_8C.html" title=" " alt="" coords="6582,497,6778,524"/>
-<area shape="rect" href="FmAnalysis_8H.html" title=" " alt="" coords="5607,415,5771,442"/>
-<area shape="rect" href="FmfConstant_8C.html" title=" " alt="" coords="6668,326,6839,353"/>
-<area shape="rect" href="FmfDeviceFunction_8C.html" title=" " alt="" coords="6803,497,7016,524"/>
-<area shape="rect" href="FmfExternalFunction_8C.html" title=" " alt="" coords="5782,326,6005,353"/>
-<area shape="rect" href="FmfMultiArgBase_8C.html" title=" " alt="" coords="6028,326,6228,353"/>
-<area shape="rect" href="FmJointDamper_8C.html" title=" " alt="" coords="6253,326,6441,353"/>
-<area shape="rect" href="FmJointSpring_8C.html" title=" " alt="" coords="6465,326,6644,353"/>
-<area shape="rect" href="FmPart_8H.html" title=" " alt="" coords="4655,326,4790,353"/>
-<area shape="rect" href="FmRoad_8H.html" title=" " alt="" coords="4814,326,4957,353"/>
-<area shape="rect" href="FmSensorBase_8C.html" title=" " alt="" coords="4244,326,4428,353"/>
-<area shape="rect" href="FmSpringChar_8H.html" title=" " alt="" coords="3091,415,3269,442"/>
-<area shape="rect" href="FmTimeSensor_8C.html" title=" " alt="" coords="4036,326,4220,353"/>
-<area shape="rect" href="FmVesselMotion_8H.html" title=" " alt="" coords="6479,415,6675,442"/>
-<area shape="rect" href="FmAnalysis_8C.html" title=" " alt="" coords="5671,497,5833,524"/>
-<area shape="rect" href="FmDamperBase_8H.html" title=" " alt="" coords="7377,415,7570,442"/>
-<area shape="rect" href="FmDofLoad_8H.html" title=" " alt="" coords="4369,415,4532,442"/>
-<area shape="rect" href="FmDofMotion_8H.html" title=" " alt="" coords="5215,415,5393,442"/>
-<area shape="rect" href="FmVesselMotion_8C.html" title=" " alt="" coords="5056,497,5251,524"/>
-<area shape="rect" href="FmfSinusoidal_8C.html" title=" " alt="" coords="5466,497,5646,524"/>
-<area shape="rect" href="FmfWaveSinus_8C.html" title=" " alt="" coords="6215,497,6399,524"/>
-<area shape="rect" href="FmSeaState_8C.html" title=" " alt="" coords="5275,497,5442,524"/>
-<area shape="rect" href="FmIsPositionedBase_8C.html" title=" " alt="" coords="3957,497,4176,524"/>
-<area shape="rect" href="FmSticker_8C.html" title=" " alt="" coords="3782,497,3933,524"/>
-<area shape="rect" href="FmTimeSensor_8H.html" title=" " alt="" coords="4035,237,4221,263"/>
-<area shape="rect" href="FmRelativeSensor_8C.html" title=" " alt="" coords="95,497,300,524"/>
+<area shape="rect" title="Base class for all objects with measurable response quantities." alt="" coords="5396,5,5612,32"/>
+<area shape="rect" href="FmIsMeasuredBase_8C.html" title="Base class for all objects with measurable response quantities." alt="" coords="4957,497,5171,524"/>
+<area shape="rect" href="FmIsRenderedBase_8H.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="4965,80,5179,107"/>
+<area shape="rect" href="FmRelativeSensor_8H.html" title=" " alt="" coords="9422,415,9629,442"/>
+<area shape="rect" href="FmSimpleSensor_8H.html" title=" " alt="" coords="5839,415,6036,442"/>
+<area shape="rect" href="Fm1DMaster_8H.html" title=" " alt="" coords="7571,155,7741,181"/>
+<area shape="rect" href="FmCtrlElementBase_8H.html" title=" " alt="" coords="6835,155,7053,181"/>
+<area shape="rect" href="FmHPBase_8H.html" title=" " alt="" coords="9757,326,9915,353"/>
+<area shape="rect" href="FmIsPlottedBase_8H.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="2197,155,2395,181"/>
+<area shape="rect" href="FmSeaState_8H.html" title=" " alt="" coords="2258,415,2425,442"/>
+<area shape="rect" href="FmSticker_8H.html" title=" " alt="" coords="2551,415,2703,442"/>
+<area shape="rect" href="FmIsRenderedBase_8C.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="4741,155,4955,181"/>
+<area shape="rect" href="FmSensorBase_8H.html" title=" " alt="" coords="4979,155,5165,181"/>
+<area shape="rect" href="Fm1DMaster_8C.html" title=" " alt="" coords="7571,326,7741,353"/>
+<area shape="rect" href="FmArcSegmentMaster_8H.html" title=" " alt="" coords="8551,326,8783,353"/>
+<area shape="rect" href="FmMMJointBase_8H.html" title=" " alt="" coords="6311,237,6505,263"/>
+<area shape="rect" href="FmStraightMaster_8H.html" title=" " alt="" coords="8995,326,9199,353"/>
+<area shape="rect" href="FmArcSegmentMaster_8C.html" title=" " alt="" coords="6111,415,6342,442"/>
+<area shape="rect" href="FmCamJoint_8C.html" title=" " alt="" coords="7662,415,7829,442"/>
+<area shape="rect" href="FmMMJointBase_8C.html" title=" " alt="" coords="9001,415,9194,442"/>
+<area shape="rect" href="FmPipeSurface_8H.html" title=" " alt="" coords="8387,415,8573,442"/>
+<area shape="rect" href="FmSimulationModelBase_8C.html" title="Base class for all objects that affect the simulation model." alt="" coords="5372,497,5623,524"/>
+<area shape="rect" href="FmDB_8C.html" title=" " alt="" coords="4629,497,4755,524"/>
+<area shape="rect" href="FmBeam_8C.html" title=" " alt="" coords="3023,497,3169,524"/>
+<area shape="rect" href="FmCamJoint_8H.html" title=" " alt="" coords="6228,326,6396,353"/>
+<area shape="rect" href="FmCylJoint_8H.html" title=" " alt="" coords="5063,415,5222,442"/>
+<area shape="rect" href="FmDofLoad_8C.html" title=" " alt="" coords="9735,497,9897,524"/>
+<area shape="rect" href="FmDofMotion_8C.html" title=" " alt="" coords="3857,497,4033,524"/>
+<area shape="rect" href="FmLink_8C.html" title=" " alt="" coords="3357,497,3491,524"/>
+<area shape="rect" href="FmPart_8C.html" title=" " alt="" coords="2447,497,2580,524"/>
+<area shape="rect" href="FmPrismJoint_8H.html" title=" " alt="" coords="8598,415,8773,442"/>
+<area shape="rect" href="FmRefPlane_8C.html" title=" " alt="" coords="6421,326,6587,353"/>
+<area shape="rect" href="FedemDB_8C.html" title="Exported global functions for accessing the FEDEM mechanism model." alt="" coords="3735,497,3833,524"/>
+<area shape="rect" href="FmCreate_8C.html" title="Global functions for creating positioned mechanism objects." alt="" coords="8799,497,8950,524"/>
+<area shape="rect" href="FmJointBase_8C.html" title=" " alt="" coords="9541,497,9710,524"/>
+<area shape="rect" href="FmPipeStringDataExporter_8H.html" title=" " alt="" coords="4729,415,4989,442"/>
+<area shape="rect" href="FmSolverParser_8C.html" title="Class managing writing the FEDEM dynamics solver input file." alt="" coords="4134,497,4322,524"/>
+<area shape="rect" href="FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="3193,497,3332,524"/>
+<area shape="rect" href="FmRackPinion_8C.html" title=" " alt="" coords="9039,497,9219,524"/>
+<area shape="rect" href="FmStraightMaster_8C.html" title=" " alt="" coords="7435,415,7637,442"/>
+<area shape="rect" href="FmcOutput_8H.html" title=" " alt="" coords="6765,326,6925,353"/>
+<area shape="rect" href="FmCtrlElementBase_8C.html" title=" " alt="" coords="8094,415,8311,442"/>
+<area shape="rect" href="FmCtrlOutputElementBase_8H.html" title=" " alt="" coords="6933,229,7149,271"/>
+<area shape="rect" href="FmAllControlHeaders_8H.html" title=" " alt="" coords="6904,415,7131,442"/>
+<area shape="rect" href="FmcOutput_8C.html" title=" " alt="" coords="6366,415,6525,442"/>
+<area shape="rect" href="FmCtrlLine_8C.html" title=" " alt="" coords="6549,415,6707,442"/>
+<area shape="rect" href="FmSimpleSensor_8C.html" title=" " alt="" coords="8579,497,8775,524"/>
+<area shape="rect" href="FmControlAdmin_8C.html" title=" " alt="" coords="10209,497,10407,524"/>
+<area shape="rect" href="FmcInput_8H.html" title=" " alt="" coords="6055,326,6204,353"/>
+<area shape="rect" href="FmCtrlInputElementBase_8H.html" title=" " alt="" coords="7189,319,7395,360"/>
+<area shape="rect" href="FmCtrlLine_8H.html" title=" " alt="" coords="6955,326,7114,353"/>
+<area shape="rect" href="FmCtrlOutputElementBase_8C.html" title=" " alt="" coords="7853,408,8069,449"/>
+<area shape="rect" href="FmcInput_8C.html" title=" " alt="" coords="6731,415,6879,442"/>
+<area shape="rect" href="FmEngine_8C.html" title=" " alt="" coords="1259,497,1411,524"/>
+<area shape="rect" href="FmCtrlInputElementBase_8C.html" title=" " alt="" coords="7205,408,7411,449"/>
+<area shape="rect" href="FmGear_8H.html" title=" " alt="" coords="9859,415,9997,442"/>
+<area shape="rect" href="FmHPBase_8C.html" title=" " alt="" coords="10073,415,10231,442"/>
+<area shape="rect" href="FmRackPinion_8H.html" title=" " alt="" coords="9653,415,9835,442"/>
+<area shape="rect" href="FmGear_8C.html" title=" " alt="" coords="9921,497,10060,524"/>
+<area shape="rect" href="FmCurveSet_8H.html" title=" " alt="" coords="720,415,888,442"/>
+<area shape="rect" href="FmIsPlottedBase_8C.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="5,497,203,524"/>
+<area shape="rect" href="FmEngine_8H.html" title=" " alt="" coords="3753,237,3906,263"/>
+<area shape="rect" href="FmIsControlledBase_8H.html" title=" " alt="" coords="2021,326,2240,353"/>
+<area shape="rect" href="FmStrainRosette_8H.html" title=" " alt="" coords="3321,415,3519,442"/>
+<area shape="rect" href="FmTire_8H.html" title=" " alt="" coords="4519,415,4654,442"/>
+<area shape="rect" href="FmIsPositionedBase_8H.html" title="Base class for positioned model data objects." alt="" coords="1726,326,1946,353"/>
+<area shape="rect" href="FmMechanism_8H.html" title=" " alt="" coords="1829,415,2013,442"/>
+<area shape="rect" href="FmModelMemberBase_8C.html" title="Base class for all model data objects." alt="" coords="2179,237,2413,263"/>
+<area shape="rect" href="FmCurveSet_8C.html" title=" " alt="" coords="603,497,770,524"/>
+<area shape="rect" href="FmGraph_8C.html" title=" " alt="" coords="432,497,579,524"/>
+<area shape="rect" href="FmMathFuncBase_8C.html" title=" " alt="" coords="795,497,997,524"/>
+<area shape="rect" href="FmResultBase_8C.html" title="Base class for all objects that postprocess the simulation results." alt="" coords="227,497,408,524"/>
+<area shape="rect" href="FmStrainRosette_8C.html" title=" " alt="" coords="1435,497,1631,524"/>
+<area shape="rect" href="FmAnalysis_8H.html" title=" " alt="" coords="2981,415,3145,442"/>
+<area shape="rect" href="FmfConstant_8C.html" title=" " alt="" coords="2669,326,2840,353"/>
+<area shape="rect" href="FmfDeviceFunction_8C.html" title=" " alt="" coords="1021,497,1235,524"/>
+<area shape="rect" href="FmfExternalFunction_8C.html" title=" " alt="" coords="2865,326,3087,353"/>
+<area shape="rect" href="FmfMultiArgBase_8C.html" title=" " alt="" coords="3111,326,3311,353"/>
+<area shape="rect" href="FmJointDamper_8C.html" title=" " alt="" coords="3335,326,3523,353"/>
+<area shape="rect" href="FmJointSpring_8C.html" title=" " alt="" coords="3548,326,3727,353"/>
+<area shape="rect" href="FmPart_8H.html" title=" " alt="" coords="3954,326,4089,353"/>
+<area shape="rect" href="FmRoad_8H.html" title=" " alt="" coords="4301,326,4443,353"/>
+<area shape="rect" href="FmSensorBase_8C.html" title=" " alt="" coords="4772,326,4956,353"/>
+<area shape="rect" href="FmSpringChar_8H.html" title=" " alt="" coords="5585,415,5764,442"/>
+<area shape="rect" href="FmTimeSensor_8C.html" title=" " alt="" coords="4980,326,5164,353"/>
+<area shape="rect" href="FmVesselMotion_8H.html" title=" " alt="" coords="2038,415,2234,442"/>
+<area shape="rect" href="FmAnalysis_8C.html" title=" " alt="" coords="2068,497,2231,524"/>
+<area shape="rect" href="FmDamperBase_8H.html" title=" " alt="" coords="963,415,1157,442"/>
+<area shape="rect" href="FmDofLoad_8H.html" title=" " alt="" coords="5247,415,5409,442"/>
+<area shape="rect" href="FmDofMotion_8H.html" title=" " alt="" coords="3861,415,4038,442"/>
+<area shape="rect" href="FmIsControlledBase_8C.html" title=" " alt="" coords="1333,415,1552,442"/>
+<area shape="rect" href="FmLoad_8H.html" title=" " alt="" coords="3594,415,3734,442"/>
+<area shape="rect" href="FmVesselMotion_8C.html" title=" " alt="" coords="3516,497,3711,524"/>
+<area shape="rect" href="FmIsPositionedBase_8C.html" title="Base class for positioned model data objects." alt="" coords="2604,497,2823,524"/>
+<area shape="rect" href="FmfSinusoidal_8C.html" title=" " alt="" coords="1655,497,1835,524"/>
+<area shape="rect" href="FmfWaveSinus_8C.html" title=" " alt="" coords="1860,497,2044,524"/>
+<area shape="rect" href="FmSeaState_8C.html" title=" " alt="" coords="2255,497,2422,524"/>
+<area shape="rect" href="FmSticker_8C.html" title=" " alt="" coords="2847,497,2998,524"/>
+<area shape="rect" href="FmTimeSensor_8H.html" title=" " alt="" coords="4979,237,5165,263"/>
+<area shape="rect" href="FmRelativeSensor_8C.html" title=" " alt="" coords="9311,497,9516,524"/>
 </map>
 </div>
 </div>
@@ -219,16 +223,21 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for all objects with measurable response quantities.  <a href="classFmIsMeasuredBase.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:a1408ad58cb318f832d0fb0b0fa5d785e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a> = std::pair&lt; unsigned short int, std::string &gt;</td></tr>
+<tr class="memdesc:a1408ad58cb318f832d0fb0b0fa5d785e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience type alias for named sensor quantities.  <a href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">More...</a><br /></td></tr>
 <tr class="separator:a1408ad58cb318f832d0fb0b0fa5d785e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4d34c9bc89c1f5c552c9cfba5c51bcd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="FmIsMeasuredBase_8H.html#ab4d34c9bc89c1f5c552c9cfba5c51bcd">FmSensorChoices</a> = std::vector&lt; <a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a> &gt;</td></tr>
+<tr class="memdesc:ab4d34c9bc89c1f5c552c9cfba5c51bcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience type alias for lists of named sensor quantities.  <a href="FmIsMeasuredBase_8H.html#ab4d34c9bc89c1f5c552c9cfba5c51bcd">More...</a><br /></td></tr>
 <tr class="separator:ab4d34c9bc89c1f5c552c9cfba5c51bcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Base class for all objects with measurable response quantities. </p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="a1408ad58cb318f832d0fb0b0fa5d785e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1408ad58cb318f832d0fb0b0fa5d785e">&#9670;&nbsp;</a></span>FmSensorChoice</h2>
 
@@ -240,6 +249,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Convenience type alias for named sensor quantities. </p>
 
 </div>
 </div>
@@ -255,12 +266,14 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Convenience type alias for lists of named sensor quantities. </p>
+
 </div>
 </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:34 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:11 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

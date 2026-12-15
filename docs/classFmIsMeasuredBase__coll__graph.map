@@ -1,5 +1,5 @@
 <map id="FmIsMeasuredBase" name="FmIsMeasuredBase">
-<area shape="rect" id="node1" title=" " alt="" coords="577,608,727,635"/>
+<area shape="rect" id="node1" title="Base class for all objects with measurable response quantities." alt="" coords="577,608,727,635"/>
 <area shape="rect" id="node2" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="559,532,745,559"/>
 <area shape="rect" id="node3" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="567,456,737,483"/>
 <area shape="rect" id="node4" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="307,379,381,405"/>

@@ -68,7 +68,6 @@ $(function() {
 <a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="#pri-types">Private Types</a> &#124;
-<a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classFmIsPositionedBase-members.html">List of all members</a>  </div>
   <div class="headertitle">
@@ -76,19 +75,22 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
+<p>Base class for positioned model data objects.  
+ <a href="classFmIsPositionedBase.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="FmIsPositionedBase_8H_source.html">FmIsPositionedBase.H</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for FmIsPositionedBase:</div>
 <div class="dyncontent">
 <div class="center"><img src="classFmIsPositionedBase__inherit__graph.png" border="0" usemap="#aFmIsPositionedBase_inherit__map" alt="Inheritance graph"/></div>
 <map name="aFmIsPositionedBase_inherit__map" id="aFmIsPositionedBase_inherit__map">
-<area shape="rect" title=" " alt="" coords="567,528,722,555"/>
+<area shape="rect" title="Base class for positioned model data objects." alt="" coords="567,528,722,555"/>
 <area shape="rect" href="classFmHasDOFsBase.html" title=" " alt="" coords="413,603,548,629"/>
 <area shape="rect" href="classFmLink.html" title=" " alt="" coords="609,603,680,629"/>
 <area shape="rect" href="classFmRefPlane.html" title=" " alt="" coords="705,603,806,629"/>
-<area shape="rect" href="classFmIsPlottedBase.html" title=" " alt="" coords="579,453,711,480"/>
-<area shape="rect" href="classFmIsRenderedBase.html" title=" " alt="" coords="571,379,719,405"/>
-<area shape="rect" href="classFmIsMeasuredBase.html" title=" " alt="" coords="569,304,720,331"/>
+<area shape="rect" href="classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="579,453,711,480"/>
+<area shape="rect" href="classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="571,379,719,405"/>
+<area shape="rect" href="classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="569,304,720,331"/>
 <area shape="rect" href="classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="552,229,737,256"/>
 <area shape="rect" href="classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="560,155,729,181"/>
 <area shape="rect" href="classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="545,80,619,107"/>
@@ -116,11 +118,11 @@ Collaboration diagram for FmIsPositionedBase:</div>
 <div class="dyncontent">
 <div class="center"><img src="classFmIsPositionedBase__coll__graph.png" border="0" usemap="#aFmIsPositionedBase_coll__map" alt="Collaboration graph"/></div>
 <map name="aFmIsPositionedBase_coll__map" id="aFmIsPositionedBase_coll__map">
-<area shape="rect" title=" " alt="" coords="1505,217,1660,244"/>
+<area shape="rect" title="Base class for positioned model data objects." alt="" coords="1505,217,1660,244"/>
 <area shape="rect" href="classFmHasDOFsBase.html" title=" " alt="" coords="1943,779,2078,805"/>
-<area shape="rect" href="classFmIsPlottedBase.html" title=" " alt="" coords="3195,113,3327,140"/>
-<area shape="rect" href="classFmIsRenderedBase.html" title=" " alt="" coords="2997,307,3145,333"/>
-<area shape="rect" href="classFmIsMeasuredBase.html" title=" " alt="" coords="2797,307,2948,333"/>
+<area shape="rect" href="classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="3195,113,3327,140"/>
+<area shape="rect" href="classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="2997,307,3145,333"/>
+<area shape="rect" href="classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="2797,307,2948,333"/>
 <area shape="rect" href="classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="2484,307,2669,333"/>
 <area shape="rect" href="classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="2188,307,2357,333"/>
 <area shape="rect" href="classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="1973,280,2048,307"/>
@@ -163,103 +165,130 @@ Collaboration diagram for FmIsPositionedBase:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9aabdabbb428f47730a9d08fda8aa26b"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classFaMat34.html">FaMat34</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a9aabdabbb428f47730a9d08fda8aa26b">getLocalCS</a> () const</td></tr>
+<tr class="memdesc:a9aabdabbb428f47730a9d08fda8aa26b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the local coordinate system of this object.  <a href="classFmIsPositionedBase.html#a9aabdabbb428f47730a9d08fda8aa26b">More...</a><br /></td></tr>
 <tr class="separator:a9aabdabbb428f47730a9d08fda8aa26b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab021fd8adb53eb58beb6cb459c869f8c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ab021fd8adb53eb58beb6cb459c869f8c">setLocalCS</a> (const <a class="el" href="classFaMat34.html">FaMat34</a> &amp;localMat)</td></tr>
+<tr class="memdesc:ab021fd8adb53eb58beb6cb459c869f8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the local coordinate system for this object.  <a href="classFmIsPositionedBase.html#ab021fd8adb53eb58beb6cb459c869f8c">More...</a><br /></td></tr>
 <tr class="separator:ab021fd8adb53eb58beb6cb459c869f8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a580704a5722a16054fb0e9677840ba90"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classFaMat34.html">FaMat34</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a580704a5722a16054fb0e9677840ba90">getGlobalCS</a> () const</td></tr>
+<tr class="memdesc:a580704a5722a16054fb0e9677840ba90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the global coordinate system of this object.  <a href="classFmIsPositionedBase.html#a580704a5722a16054fb0e9677840ba90">More...</a><br /></td></tr>
 <tr class="separator:a580704a5722a16054fb0e9677840ba90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a67eec024de8ee524531854b07dd3ef92"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a67eec024de8ee524531854b07dd3ef92">setGlobalCS</a> (const <a class="el" href="classFaMat34.html">FaMat34</a> &amp;globalMat, bool=false)</td></tr>
+<tr class="memdesc:a67eec024de8ee524531854b07dd3ef92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the global coordinate system for this object.  <a href="classFmIsPositionedBase.html#a67eec024de8ee524531854b07dd3ef92">More...</a><br /></td></tr>
 <tr class="separator:a67eec024de8ee524531854b07dd3ef92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89752cd26e34ffada35d60676e26d667"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classFaVec3.html">FaVec3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a89752cd26e34ffada35d60676e26d667">getTranslation</a> () const</td></tr>
+<tr class="memdesc:a89752cd26e34ffada35d60676e26d667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the local position of this object.  <a href="classFmIsPositionedBase.html#a89752cd26e34ffada35d60676e26d667">More...</a><br /></td></tr>
 <tr class="separator:a89752cd26e34ffada35d60676e26d667"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aedcab2e2fde7c9ba92e5f3aef213723d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#aedcab2e2fde7c9ba92e5f3aef213723d">setTranslation</a> (const <a class="el" href="classFaVec3.html">FaVec3</a> &amp;translation)</td></tr>
+<tr class="memdesc:aedcab2e2fde7c9ba92e5f3aef213723d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the local position for this object.  <a href="classFmIsPositionedBase.html#aedcab2e2fde7c9ba92e5f3aef213723d">More...</a><br /></td></tr>
 <tr class="separator:aedcab2e2fde7c9ba92e5f3aef213723d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cbe762bbc43d7e07455b15111e66138"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classFaMat33.html">FaMat33</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a6cbe762bbc43d7e07455b15111e66138">getOrientation</a> () const</td></tr>
+<tr class="memdesc:a6cbe762bbc43d7e07455b15111e66138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the local orientation of this object.  <a href="classFmIsPositionedBase.html#a6cbe762bbc43d7e07455b15111e66138">More...</a><br /></td></tr>
 <tr class="separator:a6cbe762bbc43d7e07455b15111e66138"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8c506a9e32c428530154e4f5499cbaa"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ae8c506a9e32c428530154e4f5499cbaa">setOrientation</a> (const <a class="el" href="classFaMat33.html">FaMat33</a> &amp;orient, bool notify=false)</td></tr>
+<tr class="memdesc:ae8c506a9e32c428530154e4f5499cbaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the local orientation for this object.  <a href="classFmIsPositionedBase.html#ae8c506a9e32c428530154e4f5499cbaa">More...</a><br /></td></tr>
 <tr class="separator:ae8c506a9e32c428530154e4f5499cbaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77eb1b4b9e402195069595dd4c356819"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a77eb1b4b9e402195069595dd4c356819">getStickers</a> (<a class="el" href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">Stickers</a> &amp;stck) const</td></tr>
+<tr class="memdesc:a77eb1b4b9e402195069595dd4c356819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets all stickers connected to this object or its children.  <a href="classFmIsPositionedBase.html#a77eb1b4b9e402195069595dd4c356819">More...</a><br /></td></tr>
 <tr class="separator:a77eb1b4b9e402195069595dd4c356819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a652dcfa3b7433384e355e2091de12aa3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a652dcfa3b7433384e355e2091de12aa3">addSticker</a> (const <a class="el" href="classFaVec3.html">FaVec3</a> &amp;pos)</td></tr>
+<tr class="memdesc:a652dcfa3b7433384e355e2091de12aa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a sticker at the specified location connected to this object.  <a href="classFmIsPositionedBase.html#a652dcfa3b7433384e355e2091de12aa3">More...</a><br /></td></tr>
+<tr class="separator:a652dcfa3b7433384e355e2091de12aa3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8788147cee60d2e2476fbe3d8bf7829"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ad8788147cee60d2e2476fbe3d8bf7829">hasStickers</a> () const</td></tr>
+<tr class="memdesc:ad8788147cee60d2e2476fbe3d8bf7829"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if this object has stickers associated with it.  <a href="classFmIsPositionedBase.html#ad8788147cee60d2e2476fbe3d8bf7829">More...</a><br /></td></tr>
 <tr class="separator:ad8788147cee60d2e2476fbe3d8bf7829"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05f3257316b265b38adf0d1192314f06"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a05f3257316b265b38adf0d1192314f06">addSticker</a> (<a class="el" href="classFmSticker.html">FmSticker</a> *sticker)</td></tr>
-<tr class="separator:a05f3257316b265b38adf0d1192314f06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41656b23fd4ee96e7273c98269a173d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a41656b23fd4ee96e7273c98269a173d0">addStickers</a> (const <a class="el" href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">Stickers</a> &amp;stickers)</td></tr>
-<tr class="separator:a41656b23fd4ee96e7273c98269a173d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7df10c25b27bc68abf4fbc35c3630666"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a7df10c25b27bc68abf4fbc35c3630666">removeSticker</a> (<a class="el" href="classFmSticker.html">FmSticker</a> *sticker)</td></tr>
-<tr class="separator:a7df10c25b27bc68abf4fbc35c3630666"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac58844e5bdcf242f56de379fbea5eedb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ac58844e5bdcf242f56de379fbea5eedb">removeAllStickers</a> ()</td></tr>
-<tr class="separator:ac58844e5bdcf242f56de379fbea5eedb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a72f6d34482c0d163ce32fd2aea353259"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a72f6d34482c0d163ce32fd2aea353259">getNumberOfStickers</a> () const</td></tr>
+<tr class="memdesc:a72f6d34482c0d163ce32fd2aea353259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of stickers directly connected to this object.  <a href="classFmIsPositionedBase.html#a72f6d34482c0d163ce32fd2aea353259">More...</a><br /></td></tr>
 <tr class="separator:a72f6d34482c0d163ce32fd2aea353259"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bba97dda1c1579da1a50dd7f79cb1a7"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a2bba97dda1c1579da1a50dd7f79cb1a7">updateChildrenDisplayTopology</a> ()</td></tr>
-<tr class="separator:a2bba97dda1c1579da1a50dd7f79cb1a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99f3b3a59b983e97c5e88e3075ae28b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a99f3b3a59b983e97c5e88e3075ae28b9">updateChildrenDisplayTopology</a> () override</td></tr>
+<tr class="memdesc:a99f3b3a59b983e97c5e88e3075ae28b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the visualization of other objects connected to <em>*this</em>.  <a href="classFmIsPositionedBase.html#a99f3b3a59b983e97c5e88e3075ae28b9">More...</a><br /></td></tr>
+<tr class="separator:a99f3b3a59b983e97c5e88e3075ae28b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f82d98371cbe5b08d55feaa882f61e2"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a3f82d98371cbe5b08d55feaa882f61e2">getLinkIDString</a> (bool objPrefix=false) const</td></tr>
+<tr class="memdesc:a3f82d98371cbe5b08d55feaa882f61e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a string used to identify this objects in GUI menus.  <a href="classFmIsPositionedBase.html#a3f82d98371cbe5b08d55feaa882f61e2">More...</a><br /></td></tr>
 <tr class="separator:a3f82d98371cbe5b08d55feaa882f61e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b5ea3fb6b25804342d0e6e7489e224b"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a9b5ea3fb6b25804342d0e6e7489e224b">isTranslatable</a> () const</td></tr>
+<tr class="memdesc:a9b5ea3fb6b25804342d0e6e7489e224b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if this object can be translated.  <a href="classFmIsPositionedBase.html#a9b5ea3fb6b25804342d0e6e7489e224b">More...</a><br /></td></tr>
 <tr class="separator:a9b5ea3fb6b25804342d0e6e7489e224b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed5ce1ca94d3083e260352db09afefc6"><td class="memItemLeft" align="right" valign="top">virtual char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#aed5ce1ca94d3083e260352db09afefc6">isRotatable</a> () const</td></tr>
+<tr class="memdesc:aed5ce1ca94d3083e260352db09afefc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if this object can be rotated.  <a href="classFmIsPositionedBase.html#aed5ce1ca94d3083e260352db09afefc6">More...</a><br /></td></tr>
 <tr class="separator:aed5ce1ca94d3083e260352db09afefc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adffdb6819b000c2490d0e5458d0bbb04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFmAssemblyBase.html">FmAssemblyBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#adffdb6819b000c2490d0e5458d0bbb04">getPositionedAssembly</a> () const</td></tr>
+<tr class="memdesc:adffdb6819b000c2490d0e5458d0bbb04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent assembly of this object (if positioned).  <a href="classFmIsPositionedBase.html#adffdb6819b000c2490d0e5458d0bbb04">More...</a><br /></td></tr>
 <tr class="separator:adffdb6819b000c2490d0e5458d0bbb04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8ec3db16e6d10e9af3e2c5cc2a50f803"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a8ec3db16e6d10e9af3e2c5cc2a50f803">setPosRef</a> (<a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> *ref)</td></tr>
+<tr class="memdesc:a8ec3db16e6d10e9af3e2c5cc2a50f803"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns the <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a> field and updates <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> accordingly.  <a href="classFmIsPositionedBase.html#a8ec3db16e6d10e9af3e2c5cc2a50f803">More...</a><br /></td></tr>
 <tr class="separator:a8ec3db16e6d10e9af3e2c5cc2a50f803"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a134b51cdee75a30fa5ecb2fe4962d1f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a134b51cdee75a30fa5ecb2fe4962d1f1">getPosRef</a> () const</td></tr>
+<tr class="memdesc:a134b51cdee75a30fa5ecb2fe4962d1f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a> pointer.  <a href="classFmIsPositionedBase.html#a134b51cdee75a30fa5ecb2fe4962d1f1">More...</a><br /></td></tr>
 <tr class="separator:a134b51cdee75a30fa5ecb2fe4962d1f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8327047294b254461fd1cd40110076d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ad8327047294b254461fd1cd40110076d">setRotRef</a> (<a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> *ref)</td></tr>
+<tr class="memdesc:ad8327047294b254461fd1cd40110076d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns the <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a> field and updates <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> accordingly.  <a href="classFmIsPositionedBase.html#ad8327047294b254461fd1cd40110076d">More...</a><br /></td></tr>
 <tr class="separator:ad8327047294b254461fd1cd40110076d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace17b3e38ee1590a6386c2483555ddf5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ace17b3e38ee1590a6386c2483555ddf5">getRotRef</a> () const</td></tr>
+<tr class="memdesc:ace17b3e38ee1590a6386c2483555ddf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a> pointer.  <a href="classFmIsPositionedBase.html#ace17b3e38ee1590a6386c2483555ddf5">More...</a><br /></td></tr>
 <tr class="separator:ace17b3e38ee1590a6386c2483555ddf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae1e4a6a6bdb55524254105fec52343ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#ae1e4a6a6bdb55524254105fec52343ae">setLocation</a> (const <a class="el" href="classFFa3DLocation.html">FFa3DLocation</a> &amp;loc)</td></tr>
+<tr class="memdesc:ae1e4a6a6bdb55524254105fec52343ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> field and updates the others accordingly.  <a href="classFmIsPositionedBase.html#ae1e4a6a6bdb55524254105fec52343ae">More...</a><br /></td></tr>
 <tr class="separator:ae1e4a6a6bdb55524254105fec52343ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af77e9bc37e265994b6ace0c7825e6917"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classFFa3DLocation.html">FFa3DLocation</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#af77e9bc37e265994b6ace0c7825e6917">getLocation</a> () const</td></tr>
+<tr class="memdesc:af77e9bc37e265994b6ace0c7825e6917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a const reference to the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> value.  <a href="classFmIsPositionedBase.html#af77e9bc37e265994b6ace0c7825e6917">More...</a><br /></td></tr>
 <tr class="separator:af77e9bc37e265994b6ace0c7825e6917"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6fc5adab2a1f67c53b421cbf62490ac4"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a6fc5adab2a1f67c53b421cbf62490ac4">updateLocation</a> (bool updateReferringObjs=true)</td></tr>
+<tr class="memdesc:a6fc5adab2a1f67c53b421cbf62490ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> value.  <a href="classFmIsPositionedBase.html#a6fc5adab2a1f67c53b421cbf62490ac4">More...</a><br /></td></tr>
 <tr class="separator:a6fc5adab2a1f67c53b421cbf62490ac4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classFmIsPlottedBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classFmIsPlottedBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classFmIsPlottedBase.html">FmIsPlottedBase</a></td></tr>
 <tr class="memitem:a6d8b0cacc2860056df0f334cdcab002c inherit pub_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a6d8b0cacc2860056df0f334cdcab002c">hasCurveSets</a> () const</td></tr>
+<tr class="memdesc:a6d8b0cacc2860056df0f334cdcab002c inherit pub_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if results from this object is being plotted.  <a href="classFmIsPlottedBase.html#a6d8b0cacc2860056df0f334cdcab002c">More...</a><br /></td></tr>
 <tr class="separator:a6d8b0cacc2860056df0f334cdcab002c inherit pub_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad96c9f160633cb04efed830a430eab17 inherit pub_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#ad96c9f160633cb04efed830a430eab17">getCurveSets</a> (std::vector&lt; <a class="el" href="classFmCurveSet.html">FmCurveSet</a> * &gt; &amp;curves) const</td></tr>
+<tr class="memdesc:ad96c9f160633cb04efed830a430eab17 inherit pub_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the set of curves plotting results from this object.  <a href="classFmIsPlottedBase.html#ad96c9f160633cb04efed830a430eab17">More...</a><br /></td></tr>
 <tr class="separator:ad96c9f160633cb04efed830a430eab17 inherit pub_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b66981a32f595e97683b249cfb34346 inherit pub_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a4b66981a32f595e97683b249cfb34346">writeSaveVar</a> (FILE *fp, unsigned int nVar) const</td></tr>
+<tr class="memdesc:a4b66981a32f595e97683b249cfb34346 inherit pub_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes toggles activating result output to the solver input file-.  <a href="classFmIsPlottedBase.html#a4b66981a32f595e97683b249cfb34346">More...</a><br /></td></tr>
 <tr class="separator:a4b66981a32f595e97683b249cfb34346 inherit pub_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classFmIsRenderedBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classFmIsRenderedBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classFmIsRenderedBase.html">FmIsRenderedBase</a></td></tr>
-<tr class="memitem:abd0f93c1d8da235591ac27d615281a8c inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#abd0f93c1d8da235591ac27d615281a8c">draw</a> ()</td></tr>
-<tr class="separator:abd0f93c1d8da235591ac27d615281a8c inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03846fd99e3714bdfed94aed6eda171e inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a03846fd99e3714bdfed94aed6eda171e">drawObject</a> ()</td></tr>
-<tr class="memdesc:a03846fd99e3714bdfed94aed6eda171e inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visualization interface for objects that can be rendered.  <a href="classFmIsRenderedBase.html#a03846fd99e3714bdfed94aed6eda171e">More...</a><br /></td></tr>
-<tr class="separator:a03846fd99e3714bdfed94aed6eda171e inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f5fcc75e442028a1279d3237df3b59c inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a7f5fcc75e442028a1279d3237df3b59c">draw</a> (bool updateChildren=true) final</td></tr>
+<tr class="memdesc:a7f5fcc75e442028a1279d3237df3b59c inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the rendering of this object in the 3D view.  <a href="classFmIsRenderedBase.html#a7f5fcc75e442028a1279d3237df3b59c">More...</a><br /></td></tr>
+<tr class="separator:a7f5fcc75e442028a1279d3237df3b59c inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3ee842002a0b419ae4bca16edfab826c inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a3ee842002a0b419ae4bca16edfab826c">highlight</a> (bool trueOrFalse)</td></tr>
+<tr class="memdesc:a3ee842002a0b419ae4bca16edfab826c inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Highlights this object in the 3D view.  <a href="classFmIsRenderedBase.html#a3ee842002a0b419ae4bca16edfab826c">More...</a><br /></td></tr>
 <tr class="separator:a3ee842002a0b419ae4bca16edfab826c inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab71c79c1cc148710290e67fb605cb8d3 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#ab71c79c1cc148710290e67fb605cb8d3">detach</a> ()</td></tr>
+<tr class="memdesc:ab71c79c1cc148710290e67fb605cb8d3 inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detaches this object from its connections.  <a href="classFmIsRenderedBase.html#ab71c79c1cc148710290e67fb605cb8d3">More...</a><br /></td></tr>
 <tr class="separator:ab71c79c1cc148710290e67fb605cb8d3 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2188ca7b70188c4c04c214185da80c5c inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a2188ca7b70188c4c04c214185da80c5c">isListable</a> () const</td></tr>
-<tr class="memdesc:a2188ca7b70188c4c04c214185da80c5c inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook for list view filtering.  <a href="classFmIsRenderedBase.html#a2188ca7b70188c4c04c214185da80c5c">More...</a><br /></td></tr>
-<tr class="separator:a2188ca7b70188c4c04c214185da80c5c inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5b85ce357530b8ba582eb6f13d39b39 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#aa5b85ce357530b8ba582eb6f13d39b39">updateTopologyInViewer</a> ()</td></tr>
-<tr class="separator:aa5b85ce357530b8ba582eb6f13d39b39 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcbcc741d3e9beee85c5633e4f26e10f inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#afcbcc741d3e9beee85c5633e4f26e10f">updateThisTopologyOnly</a> ()</td></tr>
-<tr class="separator:afcbcc741d3e9beee85c5633e4f26e10f inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05a511b1cbad7b40683cb38411ce810c inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a05a511b1cbad7b40683cb38411ce810c">isListable</a> () const override</td></tr>
+<tr class="memdesc:a05a511b1cbad7b40683cb38411ce810c inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook for list view filtering.  <a href="classFmIsRenderedBase.html#a05a511b1cbad7b40683cb38411ce810c">More...</a><br /></td></tr>
+<tr class="separator:a05a511b1cbad7b40683cb38411ce810c inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f731183988c0d76e34aa5f1b44d01f7 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a9f731183988c0d76e34aa5f1b44d01f7">updateTopologyInViewer</a> (bool updateChildren=true)</td></tr>
+<tr class="memdesc:a9f731183988c0d76e34aa5f1b44d01f7 inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the topology rendering for this object.  <a href="classFmIsRenderedBase.html#a9f731183988c0d76e34aa5f1b44d01f7">More...</a><br /></td></tr>
+<tr class="separator:a9f731183988c0d76e34aa5f1b44d01f7 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3aa9bee767ce69887c9ec43796b2e155 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a3aa9bee767ce69887c9ec43796b2e155">updateDisplayTopology</a> ()</td></tr>
+<tr class="memdesc:a3aa9bee767ce69887c9ec43796b2e155 inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the topology rendering for this object.  <a href="classFmIsRenderedBase.html#a3aa9bee767ce69887c9ec43796b2e155">More...</a><br /></td></tr>
 <tr class="separator:a3aa9bee767ce69887c9ec43796b2e155 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee039c6bd5e0d91cf8de018e646d06cb inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#aee039c6bd5e0d91cf8de018e646d06cb">updateDisplayDetails</a> ()</td></tr>
+<tr class="memdesc:aee039c6bd5e0d91cf8de018e646d06cb inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the detailed rendering for this object.  <a href="classFmIsRenderedBase.html#aee039c6bd5e0d91cf8de018e646d06cb">More...</a><br /></td></tr>
 <tr class="separator:aee039c6bd5e0d91cf8de018e646d06cb inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa55a26cc9f7a655d7bc1fe7657fbc940 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#aa55a26cc9f7a655d7bc1fe7657fbc940">updateDisplayApperance</a> ()</td></tr>
-<tr class="separator:aa55a26cc9f7a655d7bc1fe7657fbc940 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a659b11faf6af80b15d8a615826bf24da inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a659b11faf6af80b15d8a615826bf24da">updateDisplayCS</a> ()</td></tr>
+<tr class="memdesc:a659b11faf6af80b15d8a615826bf24da inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the coordinate system rendering for this object.  <a href="classFmIsRenderedBase.html#a659b11faf6af80b15d8a615826bf24da">More...</a><br /></td></tr>
 <tr class="separator:a659b11faf6af80b15d8a615826bf24da inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4a714af1329340749becfc382f706f6 inherit pub_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classFaDOF.html">FaDOF</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#af4a714af1329340749becfc382f706f6">getObjDegOfFreedom</a> () const</td></tr>
+<tr class="memdesc:af4a714af1329340749becfc382f706f6 inherit pub_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the movement freedom of this object.  <a href="classFmIsRenderedBase.html#af4a714af1329340749becfc382f706f6">More...</a><br /></td></tr>
 <tr class="separator:af4a714af1329340749becfc382f706f6 inherit pub_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classFmIsMeasuredBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classFmIsMeasuredBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></td></tr>
 <tr class="memitem:a74bb93004deadd717dbe689a97296974 inherit pub_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFmSensorBase.html">FmSensorBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a74bb93004deadd717dbe689a97296974">getSimpleSensor</a> () const</td></tr>
+<tr class="memdesc:a74bb93004deadd717dbe689a97296974 inherit pub_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the simple sensor measuring quantities in this object.  <a href="classFmIsMeasuredBase.html#a74bb93004deadd717dbe689a97296974">More...</a><br /></td></tr>
 <tr class="separator:a74bb93004deadd717dbe689a97296974 inherit pub_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a37ae72de6ce8ad10ab93c73aae4ab804 inherit pub_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a37ae72de6ce8ad10ab93c73aae4ab804">hasSensors</a> () const</td></tr>
+<tr class="memdesc:a37ae72de6ce8ad10ab93c73aae4ab804 inherit pub_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em> if a sensor is measuring this object.  <a href="classFmIsMeasuredBase.html#a37ae72de6ce8ad10ab93c73aae4ab804">More...</a><br /></td></tr>
 <tr class="separator:a37ae72de6ce8ad10ab93c73aae4ab804 inherit pub_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a214a9ed6605ca187811f2e879f453eeb inherit pub_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a214a9ed6605ca187811f2e879f453eeb">getEntities</a> (<a class="el" href="FmIsMeasuredBase_8H.html#ab4d34c9bc89c1f5c552c9cfba5c51bcd">FmSensorChoices</a> &amp;ents, int=-1)</td></tr>
+<tr class="memdesc:a214a9ed6605ca187811f2e879f453eeb inherit pub_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the relevant entries from <a class="el" href="classFmIsMeasuredBase.html#a0c4a2382baadb12e95b6b2fd05137c7c" title="List of all DOFs that can be measured, with associated name.">itsDofTable</a> for this object.  <a href="classFmIsMeasuredBase.html#a214a9ed6605ca187811f2e879f453eeb">More...</a><br /></td></tr>
 <tr class="separator:a214a9ed6605ca187811f2e879f453eeb inherit pub_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5aea086227ad12955f310984997226bd inherit pub_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a5aea086227ad12955f310984997226bd">getDofs</a> (<a class="el" href="FmIsMeasuredBase_8H.html#ab4d34c9bc89c1f5c552c9cfba5c51bcd">FmSensorChoices</a> &amp;dofs)</td></tr>
+<tr class="memdesc:a5aea086227ad12955f310984997226bd inherit pub_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the relevant entries from <a class="el" href="classFmIsMeasuredBase.html#aedbf747be31b8e4fb277dcc7c6159067" title="List of all response entities that can be measured, with associated name.">itsEntityTable</a> for this object.  <a href="classFmIsMeasuredBase.html#a5aea086227ad12955f310984997226bd">More...</a><br /></td></tr>
 <tr class="separator:a5aea086227ad12955f310984997226bd inherit pub_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a12bb08f43afd1e8e9158c853c7286bcf inherit pub_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a12bb08f43afd1e8e9158c853c7286bcf">isMeasured</a> () const</td></tr>
+<tr class="memdesc:a12bb08f43afd1e8e9158c853c7286bcf inherit pub_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <em>true</em>, if this object has measured response quantities.  <a href="classFmIsMeasuredBase.html#a12bb08f43afd1e8e9158c853c7286bcf">More...</a><br /></td></tr>
 <tr class="separator:a12bb08f43afd1e8e9158c853c7286bcf inherit pub_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classFmSimulationModelBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classFmSimulationModelBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classFmSimulationModelBase.html">FmSimulationModelBase</a></td></tr>
 <tr class="memitem:a085a1ec144260e6d156f12b96013e0e9 inherit pub_methods_classFmSimulationModelBase"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmSimulationModelBase.html#a085a1ec144260e6d156f12b96013e0e9">initAfterResolve</a> ()</td></tr>
@@ -537,37 +566,49 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a424e8b5d196dfd409836909d73f75437"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a424e8b5d196dfd409836909d73f75437">FmIsPositionedBase</a> (bool noFields=false)</td></tr>
+<tr class="memdesc:a424e8b5d196dfd409836909d73f75437"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classFmIsPositionedBase.html#a424e8b5d196dfd409836909d73f75437">More...</a><br /></td></tr>
 <tr class="separator:a424e8b5d196dfd409836909d73f75437"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d4bfa822f45953597b924ecaabe53e9"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a1d4bfa822f45953597b924ecaabe53e9">~FmIsPositionedBase</a> ()</td></tr>
+<tr class="memdesc:a1d4bfa822f45953597b924ecaabe53e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The destructor deletes the connected loads and stickers, if any.  <a href="classFmIsPositionedBase.html#a1d4bfa822f45953597b924ecaabe53e9">More...</a><br /></td></tr>
 <tr class="separator:a1d4bfa822f45953597b924ecaabe53e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32338c45afe97810a277e394738499d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a32338c45afe97810a277e394738499d1">getMyStickers</a> (<a class="el" href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">Stickers</a> &amp;stickers) const</td></tr>
+<tr class="memdesc:a32338c45afe97810a277e394738499d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets all stickers directly connected to this object.  <a href="classFmIsPositionedBase.html#a32338c45afe97810a277e394738499d1">More...</a><br /></td></tr>
 <tr class="separator:a32338c45afe97810a277e394738499d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0868bff1e46c475d521d0c385dc21d0d"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a0868bff1e46c475d521d0c385dc21d0d">cloneLocal</a> (<a class="el" href="classFmBase.html">FmBase</a> *obj, int depth)</td></tr>
-<tr class="memdesc:a0868bff1e46c475d521d0c385dc21d0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones the data fields of <em>*obj</em> into *this.  <a href="classFmIsPositionedBase.html#a0868bff1e46c475d521d0c385dc21d0d">More...</a><br /></td></tr>
-<tr class="separator:a0868bff1e46c475d521d0c385dc21d0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3609a51516910a1040601152552e7a44"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a3609a51516910a1040601152552e7a44">cloneLocal</a> (<a class="el" href="classFmBase.html">FmBase</a> *obj, int depth) override</td></tr>
+<tr class="memdesc:a3609a51516910a1040601152552e7a44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones the data fields of <em>*obj</em> into *this.  <a href="classFmIsPositionedBase.html#a3609a51516910a1040601152552e7a44">More...</a><br /></td></tr>
+<tr class="separator:a3609a51516910a1040601152552e7a44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classFmIsPlottedBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classFmIsPlottedBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classFmIsPlottedBase.html">FmIsPlottedBase</a></td></tr>
 <tr class="memitem:a471ec5e941f81f518d625b837eaf2d83 inherit pro_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a471ec5e941f81f518d625b837eaf2d83">FmIsPlottedBase</a> ()</td></tr>
+<tr class="memdesc:a471ec5e941f81f518d625b837eaf2d83 inherit pro_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classFmIsPlottedBase.html#a471ec5e941f81f518d625b837eaf2d83">More...</a><br /></td></tr>
 <tr class="separator:a471ec5e941f81f518d625b837eaf2d83 inherit pro_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a780a028052b704497752245598f54f87 inherit pro_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a780a028052b704497752245598f54f87">~FmIsPlottedBase</a> ()</td></tr>
-<tr class="separator:a780a028052b704497752245598f54f87 inherit pro_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae6da6e26c864993b4dab93ab7d11f51c inherit pro_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#ae6da6e26c864993b4dab93ab7d11f51c">eraseOptions</a> ()</td></tr>
-<tr class="memdesc:ae6da6e26c864993b4dab93ab7d11f51c inherit pro_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook for class-specific tasks before deleting <em>*this</em> in <a class="el" href="classFFaFieldContainer.html#aafce688a75e0e62a654f335f115eb345" title="Deletes *this assuming it is heap-allocated.">erase()</a>.  <a href="classFmIsPlottedBase.html#ae6da6e26c864993b4dab93ab7d11f51c">More...</a><br /></td></tr>
-<tr class="separator:ae6da6e26c864993b4dab93ab7d11f51c inherit pro_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d78cbf07bb93586052c64cb3f11c016 inherit pro_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a9d78cbf07bb93586052c64cb3f11c016">eraseOptions</a> () override</td></tr>
+<tr class="memdesc:a9d78cbf07bb93586052c64cb3f11c016 inherit pro_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook for class-specific tasks before deleting <em>*this</em> in <a class="el" href="classFFaFieldContainer.html#aafce688a75e0e62a654f335f115eb345" title="Deletes *this assuming it is heap-allocated.">erase()</a>.  <a href="classFmIsPlottedBase.html#a9d78cbf07bb93586052c64cb3f11c016">More...</a><br /></td></tr>
+<tr class="separator:a9d78cbf07bb93586052c64cb3f11c016 inherit pro_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b6c9817ae3f0b2826537bbffa58d6f5 inherit pro_methods_classFmIsPlottedBase"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPlottedBase.html#a5b6c9817ae3f0b2826537bbffa58d6f5">getSaveVar</a> (unsigned int &amp;nVar, <a class="el" href="classFFaFieldContainer.html#a840ead283766dbde5d277181c5598fde">IntVec</a> &amp;toggles) const</td></tr>
+<tr class="memdesc:a5b6c9817ae3f0b2826537bbffa58d6f5 inherit pro_methods_classFmIsPlottedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a set of on/off toggles for activation of result output.  <a href="classFmIsPlottedBase.html#a5b6c9817ae3f0b2826537bbffa58d6f5">More...</a><br /></td></tr>
 <tr class="separator:a5b6c9817ae3f0b2826537bbffa58d6f5 inherit pro_methods_classFmIsPlottedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classFmIsRenderedBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classFmIsRenderedBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classFmIsRenderedBase.html">FmIsRenderedBase</a></td></tr>
 <tr class="memitem:a94cfdb9bbc21f8ec616e874469756042 inherit pro_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a94cfdb9bbc21f8ec616e874469756042">FmIsRenderedBase</a> ()</td></tr>
+<tr class="memdesc:a94cfdb9bbc21f8ec616e874469756042 inherit pro_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classFmIsRenderedBase.html#a94cfdb9bbc21f8ec616e874469756042">More...</a><br /></td></tr>
 <tr class="separator:a94cfdb9bbc21f8ec616e874469756042 inherit pro_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb61e4f16286350ae45dba811e0b4ab9 inherit pro_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#afb61e4f16286350ae45dba811e0b4ab9">~FmIsRenderedBase</a> ()</td></tr>
+<tr class="memdesc:afb61e4f16286350ae45dba811e0b4ab9 inherit pro_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">The destructor deletes the visualization model.  <a href="classFmIsRenderedBase.html#afb61e4f16286350ae45dba811e0b4ab9">More...</a><br /></td></tr>
 <tr class="separator:afb61e4f16286350ae45dba811e0b4ab9 inherit pro_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84be3af2c55bceee565910b8c270414f inherit pro_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a84be3af2c55bceee565910b8c270414f">FmIsRenderedBase</a> (const <a class="el" href="classFmIsRenderedBase.html">FmIsRenderedBase</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a84be3af2c55bceee565910b8c270414f inherit pro_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted copy constructor.  <a href="classFmIsRenderedBase.html#a84be3af2c55bceee565910b8c270414f">More...</a><br /></td></tr>
 <tr class="separator:a84be3af2c55bceee565910b8c270414f inherit pro_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeb82d2586b0c15add725f6d81d42fa54 inherit pro_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFmIsRenderedBase.html">FmIsRenderedBase</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#aeb82d2586b0c15add725f6d81d42fa54">operator=</a> (const <a class="el" href="classFmIsRenderedBase.html">FmIsRenderedBase</a> &amp;)=delete</td></tr>
+<tr class="memdesc:aeb82d2586b0c15add725f6d81d42fa54 inherit pro_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted assignment operator.  <a href="classFmIsRenderedBase.html#aeb82d2586b0c15add725f6d81d42fa54">More...</a><br /></td></tr>
 <tr class="separator:aeb82d2586b0c15add725f6d81d42fa54 inherit pro_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53a2dba98e11d655497e52411cb5f6e0 inherit pro_methods_classFmIsRenderedBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsRenderedBase.html#a53a2dba98e11d655497e52411cb5f6e0">cloneLocal</a> (<a class="el" href="classFmBase.html">FmBase</a> *obj, int depth) override</td></tr>
+<tr class="memdesc:a53a2dba98e11d655497e52411cb5f6e0 inherit pro_methods_classFmIsRenderedBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones the data fields of <em>*obj</em> into *this.  <a href="classFmIsRenderedBase.html#a53a2dba98e11d655497e52411cb5f6e0">More...</a><br /></td></tr>
+<tr class="separator:a53a2dba98e11d655497e52411cb5f6e0 inherit pro_methods_classFmIsRenderedBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classFmIsMeasuredBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classFmIsMeasuredBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></td></tr>
 <tr class="memitem:ae4b92b3fc869bc5bbe467e10b90af7d9 inherit pro_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#ae4b92b3fc869bc5bbe467e10b90af7d9">FmIsMeasuredBase</a> ()</td></tr>
+<tr class="memdesc:ae4b92b3fc869bc5bbe467e10b90af7d9 inherit pro_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classFmIsMeasuredBase.html#ae4b92b3fc869bc5bbe467e10b90af7d9">More...</a><br /></td></tr>
 <tr class="separator:ae4b92b3fc869bc5bbe467e10b90af7d9 inherit pro_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41c09eb265d7acadef945bb38d1e6398 inherit pro_methods_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a41c09eb265d7acadef945bb38d1e6398">~FmIsMeasuredBase</a> ()</td></tr>
+<tr class="memdesc:a41c09eb265d7acadef945bb38d1e6398 inherit pro_methods_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">The destructor deletes all sensors referring to this object.  <a href="classFmIsMeasuredBase.html#a41c09eb265d7acadef945bb38d1e6398">More...</a><br /></td></tr>
 <tr class="separator:a41c09eb265d7acadef945bb38d1e6398 inherit pro_methods_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classFmSimulationModelBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classFmSimulationModelBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classFmSimulationModelBase.html">FmSimulationModelBase</a></td></tr>
 <tr class="memitem:a47137f8b5b9f32bbf6586d79290b4f58 inherit pro_methods_classFmSimulationModelBase"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmSimulationModelBase.html#a47137f8b5b9f32bbf6586d79290b4f58">FmSimulationModelBase</a> ()</td></tr>
@@ -603,7 +644,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a4ef5825571db523a07ec7cd8ebc8a767 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conditionally inserts this object into the model database.  <a href="classFmBase.html#a4ef5825571db523a07ec7cd8ebc8a767">More...</a><br /></td></tr>
 <tr class="separator:a4ef5825571db523a07ec7cd8ebc8a767 inherit pro_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">mainConnect</a> (bool allowNonUniqueIDs=false)</td></tr>
-<tr class="memdesc:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts this object into the model database, unless aready present.  <a href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">More...</a><br /></td></tr>
+<tr class="memdesc:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts this object into the model database unless already present.  <a href="classFmBase.html#a19105e348b3fede385d915a6ad5f8f25">More...</a><br /></td></tr>
 <tr class="separator:a19105e348b3fede385d915a6ad5f8f25 inherit pro_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac003f569597276b72166002fc77586fa inherit pro_methods_classFmBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmBase.html#ac003f569597276b72166002fc77586fa">mainDisconnect</a> ()</td></tr>
 <tr class="memdesc:ac003f569597276b72166002fc77586fa inherit pro_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this object from the model database, if present.  <a href="classFmBase.html#ac003f569597276b72166002fc77586fa">More...</a><br /></td></tr>
@@ -628,14 +669,19 @@ Protected Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a0521ca95c96e1cf48998ea61c1961c58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaReference.html">FFaReference</a>&lt; <a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58">myPosRef</a></td></tr>
+<tr class="memdesc:a0521ca95c96e1cf48998ea61c1961c58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to another positioned object used for the position reference.  <a href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58">More...</a><br /></td></tr>
 <tr class="separator:a0521ca95c96e1cf48998ea61c1961c58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a406536e7f02437a3467d1d37a0b438ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaField.html">FFaField</a>&lt; <a class="el" href="classFFaReferenceBase.html">FFaReferenceBase</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a406536e7f02437a3467d1d37a0b438ec">myPosRefField</a></td></tr>
+<tr class="memdesc:a406536e7f02437a3467d1d37a0b438ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Database field for <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a>.  <a href="classFmIsPositionedBase.html#a406536e7f02437a3467d1d37a0b438ec">More...</a><br /></td></tr>
 <tr class="separator:a406536e7f02437a3467d1d37a0b438ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9c6c48d3f382ea9c362e37bb46785445"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaReference.html">FFaReference</a>&lt; <a class="el" href="classFmIsPositionedBase.html">FmIsPositionedBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445">myRotRef</a></td></tr>
+<tr class="memdesc:a9c6c48d3f382ea9c362e37bb46785445"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to another positioned object used for the orientation reference.  <a href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445">More...</a><br /></td></tr>
 <tr class="separator:a9c6c48d3f382ea9c362e37bb46785445"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a663a556b8bebab5cf2cbaab4e55ba716"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaField.html">FFaField</a>&lt; <a class="el" href="classFFaReferenceBase.html">FFaReferenceBase</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a663a556b8bebab5cf2cbaab4e55ba716">myRotRefField</a></td></tr>
+<tr class="memdesc:a663a556b8bebab5cf2cbaab4e55ba716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Database field for <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a>.  <a href="classFmIsPositionedBase.html#a663a556b8bebab5cf2cbaab4e55ba716">More...</a><br /></td></tr>
 <tr class="separator:a663a556b8bebab5cf2cbaab4e55ba716"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a939ea213f3869223d72deb9749e29970"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaField.html">FFaField</a>&lt; <a class="el" href="classFFa3DLocation.html">FFa3DLocation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970">myLocation</a></td></tr>
+<tr class="memdesc:a939ea213f3869223d72deb9749e29970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Additional data representing the position and orientation of this object.  <a href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970">More...</a><br /></td></tr>
 <tr class="separator:a939ea213f3869223d72deb9749e29970"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6850249d74694c6ae387aaa6279b6f8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFFaField.html">FFaField</a>&lt; <a class="el" href="classFaMat34.html">FaMat34</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a6850249d74694c6ae387aaa6279b6f8b">myCS</a></td></tr>
 <tr class="separator:a6850249d74694c6ae387aaa6279b6f8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -654,16 +700,13 @@ Protected Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-types"></a>
 Private Types</h2></td></tr>
 <tr class="memitem:a31711828f8d6f790349f3063cd45ee58"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">Stickers</a> = std::vector&lt; <a class="el" href="classFmSticker.html">FmSticker</a> * &gt;</td></tr>
+<tr class="memdesc:a31711828f8d6f790349f3063cd45ee58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience type alias.  <a href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">More...</a><br /></td></tr>
 <tr class="separator:a31711828f8d6f790349f3063cd45ee58"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:a58ae7441f71c1b75616cfdc2c278f459"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a58ae7441f71c1b75616cfdc2c278f459">Fmd_DB_HEADER_INIT</a> ()</td></tr>
-<tr class="separator:a58ae7441f71c1b75616cfdc2c278f459"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a91536cf1a45f7cba522394489c909336"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsPositionedBase.html#a91536cf1a45f7cba522394489c909336">IAmSettingLocation</a></td></tr>
+<tr class="memdesc:a91536cf1a45f7cba522394489c909336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper variable for manipulating the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a>.  <a href="classFmIsPositionedBase.html#a91536cf1a45f7cba522394489c909336">More...</a><br /></td></tr>
 <tr class="separator:a91536cf1a45f7cba522394489c909336"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="inherited"></a>
@@ -703,6 +746,7 @@ Additional Inherited Members</h2></td></tr>
 &#160;&#160;<a class="el" href="classFmIsMeasuredBase.html#a2effd3978f45e7fa8d29676d8a01b7eda03c8a3fc695197c18641b55b982c9b8c">NUM_DOF</a> = 24
 <br />
  }</td></tr>
+<tr class="memdesc:a2effd3978f45e7fa8d29676d8a01b7ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerator for the DOF choices that may exist.  <a href="classFmIsMeasuredBase.html#a2effd3978f45e7fa8d29676d8a01b7ed">More...</a><br /></td></tr>
 <tr class="separator:a2effd3978f45e7fa8d29676d8a01b7ed inherit pub_types_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a084161eb836b12cf18af4679575457ff inherit pub_types_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ff">SensorEntity</a> { <br />
 &#160;&#160;<a class="el" href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ffab697f5ba377579c22b4de75a12b0db41">POS</a> = 0
@@ -741,6 +785,7 @@ Additional Inherited Members</h2></td></tr>
 , <a class="el" href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ffad0a42d39ad0af65c67043faff6016654">NUM_ENTITY</a> = 27
 <br />
  }</td></tr>
+<tr class="memdesc:a084161eb836b12cf18af4679575457ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerator for the response entity that may exist.  <a href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ff">More...</a><br /></td></tr>
 <tr class="separator:a084161eb836b12cf18af4679575457ff inherit pub_types_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_types_classFmModelMemberBase"><td colspan="2" onclick="javascript:toggleInherit('pub_types_classFmModelMemberBase')"><img src="closed.png" alt="-"/>&#160;Public Types inherited from <a class="el" href="classFmModelMemberBase.html">FmModelMemberBase</a></td></tr>
 <tr class="memitem:a116907509b49f6c410c7e43a63fc3f78 inherit pub_types_classFmModelMemberBase"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmModelMemberBase.html#a116907509b49f6c410c7e43a63fc3f78">Signal</a> { <a class="el" href="classFmModelMemberBase.html#a116907509b49f6c410c7e43a63fc3f78a3fe41e85f9bf25989d4542aecacb13b7">MODEL_MEMBER_CONNECTED</a>
@@ -826,12 +871,17 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:ae548355e90619456f1593bf6054d6fbb inherit pro_static_methods_classFmBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the <em>keyWord</em> field for <em>*obj</em>, if it is a defined field.  <a href="classFmBase.html#ae548355e90619456f1593bf6054d6fbb">More...</a><br /></td></tr>
 <tr class="separator:ae548355e90619456f1593bf6054d6fbb inherit pro_static_methods_classFmBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_static_attribs_classFmIsMeasuredBase"><td colspan="2" onclick="javascript:toggleInherit('pro_static_attribs_classFmIsMeasuredBase')"><img src="closed.png" alt="-"/>&#160;Static Protected Attributes inherited from <a class="el" href="classFmIsMeasuredBase.html">FmIsMeasuredBase</a></td></tr>
-<tr class="memitem:a484b440a23c46978e484083a133ae67c inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a484b440a23c46978e484083a133ae67c">itsDofTable</a> [<a class="el" href="classFmIsMeasuredBase.html#a2effd3978f45e7fa8d29676d8a01b7eda03c8a3fc695197c18641b55b982c9b8c">NUM_DOF</a>]</td></tr>
-<tr class="separator:a484b440a23c46978e484083a133ae67c inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a442c6c7572bfb2ce230a89188abc6f22 inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a442c6c7572bfb2ce230a89188abc6f22">itsEntityTable</a> [<a class="el" href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ffad0a42d39ad0af65c67043faff6016654">NUM_ENTITY</a>]</td></tr>
-<tr class="separator:a442c6c7572bfb2ce230a89188abc6f22 inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c4a2382baadb12e95b6b2fd05137c7c inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">static std::array&lt; <a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a>, <a class="el" href="classFmIsMeasuredBase.html#a2effd3978f45e7fa8d29676d8a01b7eda03c8a3fc695197c18641b55b982c9b8c">NUM_DOF</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#a0c4a2382baadb12e95b6b2fd05137c7c">itsDofTable</a></td></tr>
+<tr class="memdesc:a0c4a2382baadb12e95b6b2fd05137c7c inherit pro_static_attribs_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">List of all DOFs that can be measured, with associated name.  <a href="classFmIsMeasuredBase.html#a0c4a2382baadb12e95b6b2fd05137c7c">More...</a><br /></td></tr>
+<tr class="separator:a0c4a2382baadb12e95b6b2fd05137c7c inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedbf747be31b8e4fb277dcc7c6159067 inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memItemLeft" align="right" valign="top">static std::array&lt; <a class="el" href="FmIsMeasuredBase_8H.html#a1408ad58cb318f832d0fb0b0fa5d785e">FmSensorChoice</a>, <a class="el" href="classFmIsMeasuredBase.html#a084161eb836b12cf18af4679575457ffad0a42d39ad0af65c67043faff6016654">NUM_ENTITY</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFmIsMeasuredBase.html#aedbf747be31b8e4fb277dcc7c6159067">itsEntityTable</a></td></tr>
+<tr class="memdesc:aedbf747be31b8e4fb277dcc7c6159067 inherit pro_static_attribs_classFmIsMeasuredBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">List of all response entities that can be measured, with associated name.  <a href="classFmIsMeasuredBase.html#aedbf747be31b8e4fb277dcc7c6159067">More...</a><br /></td></tr>
+<tr class="separator:aedbf747be31b8e4fb277dcc7c6159067 inherit pro_static_attribs_classFmIsMeasuredBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Base class for positioned model data objects. </p>
+<p>This class as additional data fields and associated methods for the positioning of the objects in 3D space. </p><dl class="section author"><dt>Author</dt><dd>Jens Lien </dd></dl>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a31711828f8d6f790349f3063cd45ee58"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a31711828f8d6f790349f3063cd45ee58">&#9670;&nbsp;</a></span>Stickers</h2>
 
@@ -851,6 +901,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Convenience type alias. </p>
 
 </div>
 </div>
@@ -879,6 +931,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Default constructor. </p>
+
 </div>
 </div>
 <a id="a1d4bfa822f45953597b924ecaabe53e9"></a>
@@ -904,47 +958,33 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>The destructor deletes the connected loads and stickers, if any. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a05f3257316b265b38adf0d1192314f06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05f3257316b265b38adf0d1192314f06">&#9670;&nbsp;</a></span>addSticker()</h2>
+<a id="a652dcfa3b7433384e355e2091de12aa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a652dcfa3b7433384e355e2091de12aa3">&#9670;&nbsp;</a></span>addSticker()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool FmIsPositionedBase::addSticker </td>
+          <td class="memname">void FmIsPositionedBase::addSticker </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classFmSticker.html">FmSticker</a> *&#160;</td>
-          <td class="paramname"><em>sticker</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classFaVec3.html">FaVec3</a> &amp;&#160;</td>
+          <td class="paramname"><em>pos</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a41656b23fd4ee96e7273c98269a173d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41656b23fd4ee96e7273c98269a173d0">&#9670;&nbsp;</a></span>addStickers()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool FmIsPositionedBase::addStickers </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classFmIsPositionedBase.html#a31711828f8d6f790349f3063cd45ee58">Stickers</a> &amp;&#160;</td>
-          <td class="paramname"><em>stickers</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>Adds a sticker at the specified location connected to this object. </p>
 
 </div>
 </div>
-<a id="a0868bff1e46c475d521d0c385dc21d0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0868bff1e46c475d521d0c385dc21d0d">&#9670;&nbsp;</a></span>cloneLocal()</h2>
+<a id="a3609a51516910a1040601152552e7a44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3609a51516910a1040601152552e7a44">&#9670;&nbsp;</a></span>cloneLocal()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -972,7 +1012,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -980,34 +1020,9 @@ Additional Inherited Members</h2></td></tr>
 <p>Clones the data fields of <em>*obj</em> into *this. </p>
 <p>This method tries to copy all fields of the cloned object into this object. </p><dl class="section return"><dt>Returns</dt><dd>true if all of them have a matching field in this and false otherwise. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="classFmIsPlottedBase.html#a6a8115538e68e1e6dc54680f1b2942fb">FmIsPlottedBase</a>.</p>
+<p>Reimplemented from <a class="el" href="classFmIsPlottedBase.html#aa587ce64dc6cdd7c148d84e73091b6f1">FmIsPlottedBase</a>.</p>
 
-<p>Reimplemented in <a class="el" href="classFmTriad.html#a80a157f6c4f7208d80680662eaf24d14">FmTriad</a>, <a class="el" href="classFmPart.html#a60e3de5e61704e3e317b25d6e991ec97">FmPart</a>, <a class="el" href="classFmLink.html#aab4125f070ff17d72b8d65f9805ef2a3">FmLink</a>, <a class="el" href="classFmUserDefinedElement.html#a49a24a8c082de7dded20ca707aefb7eb">FmUserDefinedElement</a>, <a class="el" href="classFmSMJointBase.html#ad58c7efb3c68f5023e6fa0e148d9c306">FmSMJointBase</a>, <a class="el" href="classFmRigidJoint.html#a0518da3f990c353f4fc8a4bb8b9e3b30">FmRigidJoint</a>, <a class="el" href="classFmRevJoint.html#ab67c38e22b744567b3bb94a713e04e9f">FmRevJoint</a>, <a class="el" href="classFmRefPlane.html#a66007139e4824fee3d8eefe1efab64ef">FmRefPlane</a>, <a class="el" href="classFmPrismJoint.html#a6db0b8ca3df0815e42c642d5fd808226">FmPrismJoint</a>, <a class="el" href="classFmMMJointBase.html#af1c2f71988834c9862dc279e8fc686e0">FmMMJointBase</a>, <a class="el" href="classFmJointBase.html#a147d1c403801aa36c49412bed9ec9e96">FmJointBase</a>, <a class="el" href="classFmHasDOFsBase.html#a0754845c12d4e0d97025a0bc191d5b49">FmHasDOFsBase</a>, <a class="el" href="classFmFreeJoint.html#a6ad1c971ef9378b71ba42f49f94fe14d">FmFreeJoint</a>, <a class="el" href="classFmCylJoint.html#a37e6b298c682175f1d41b61e82cbae3d">FmCylJoint</a>, <a class="el" href="classFmCamJoint.html#a0061cd7aec88a2c80a73f0a6dfbff9f7">FmCamJoint</a>, <a class="el" href="classFmBeam.html#a3c93cf903d3c8550f75db1c8a77066c2">FmBeam</a>, and <a class="el" href="classFmBallJoint.html#aea09dac349acb5242d5e4ed881d8b085">FmBallJoint</a>.</p>
-
-</div>
-</div>
-<a id="a58ae7441f71c1b75616cfdc2c278f459"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58ae7441f71c1b75616cfdc2c278f459">&#9670;&nbsp;</a></span>Fmd_DB_HEADER_INIT()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">FmIsPositionedBase::Fmd_DB_HEADER_INIT </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
+<p>Reimplemented in <a class="el" href="classFmTriad.html#a80a157f6c4f7208d80680662eaf24d14">FmTriad</a>, <a class="el" href="classFmPart.html#a60e3de5e61704e3e317b25d6e991ec97">FmPart</a>, <a class="el" href="classFmLink.html#aab4125f070ff17d72b8d65f9805ef2a3">FmLink</a>, <a class="el" href="classFmUserDefinedElement.html#a49a24a8c082de7dded20ca707aefb7eb">FmUserDefinedElement</a>, <a class="el" href="classFmSMJointBase.html#ad58c7efb3c68f5023e6fa0e148d9c306">FmSMJointBase</a>, <a class="el" href="classFmRigidJoint.html#a0518da3f990c353f4fc8a4bb8b9e3b30">FmRigidJoint</a>, <a class="el" href="classFmRevJoint.html#ab67c38e22b744567b3bb94a713e04e9f">FmRevJoint</a>, <a class="el" href="classFmRefPlane.html#a66007139e4824fee3d8eefe1efab64ef">FmRefPlane</a>, <a class="el" href="classFmPrismJoint.html#a6db0b8ca3df0815e42c642d5fd808226">FmPrismJoint</a>, <a class="el" href="classFmMMJointBase.html#af1c2f71988834c9862dc279e8fc686e0">FmMMJointBase</a>, and <a class="el" href="classFmJointBase.html#a147d1c403801aa36c49412bed9ec9e96">FmJointBase</a>.</p>
 
 </div>
 </div>
@@ -1033,6 +1048,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the global coordinate system of this object. </p>
 
 <p>Reimplemented in <a class="el" href="classFmTriad.html#a1d98f370dda687c19c260cff176a1b4a">FmTriad</a>, <a class="el" href="classFmUserDefinedElement.html#a0f3808f418e5f335080068ab28f4c222">FmUserDefinedElement</a>, <a class="el" href="classFmSMJointBase.html#a95642fd52b35550946c9b5d1fb8d2ce7">FmSMJointBase</a>, and <a class="el" href="classFmBeam.html#a564a9d0a9d9da43a61e9205b67610910">FmBeam</a>.</p>
 
@@ -1062,6 +1079,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns a string used to identify this objects in GUI menus. </p>
+
 <p>Reimplemented in <a class="el" href="classFmRefPlane.html#a5efcd9bb725724833e582263d70404be">FmRefPlane</a>, <a class="el" href="classFmLink.html#ab39053267bca8dad5f23542d3405541e">FmLink</a>, and <a class="el" href="classFmTriad.html#a83a5f12f3a7d289980559d18c704ae6a">FmTriad</a>.</p>
 
 </div>
@@ -1088,6 +1107,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the local coordinate system of this object. </p>
 
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#a8ec1dcb1d49422460cdb4c2771fc4b7b">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#a03aae9ac5b7a73b65b330763c7725d53">FmBeam</a>.</p>
 
@@ -1116,6 +1137,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns a const reference to the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> value. </p>
+
 </div>
 </div>
 <a id="a32338c45afe97810a277e394738499d1"></a>
@@ -1142,6 +1165,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Gets all stickers directly connected to this object. </p>
+
 </div>
 </div>
 <a id="a72f6d34482c0d163ce32fd2aea353259"></a>
@@ -1158,6 +1183,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the number of stickers directly connected to this object. </p>
 
 </div>
 </div>
@@ -1184,6 +1211,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the local orientation of this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#ad589e539b3d21211e9ef311db57a5a3d">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#a083d0fa86108347cf1dd86cde65a8127">FmBeam</a>.</p>
 
 </div>
@@ -1202,6 +1231,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the parent assembly of this object (if positioned). </p>
 
 </div>
 </div>
@@ -1228,6 +1259,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a> pointer. </p>
+
 </div>
 </div>
 <a id="ace17b3e38ee1590a6386c2483555ddf5"></a>
@@ -1252,6 +1285,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a> pointer. </p>
 
 </div>
 </div>
@@ -1278,6 +1313,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Gets all stickers connected to this object or its children. </p>
 
 <p>Reimplemented in <a class="el" href="classFmPart.html#a90aa3248ed45ef765261cacbd02ba314">FmPart</a>.</p>
 
@@ -1306,6 +1343,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the local position of this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#abd1140a390faf75922f8403a55f0fbff">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#afe580561fae643f14341a27edb512a6e">FmBeam</a>.</p>
 
 </div>
@@ -1324,6 +1363,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns <em>true</em> if this object has stickers associated with it. </p>
 
 </div>
 </div>
@@ -1349,6 +1390,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns <em>true</em> if this object can be rotated. </p>
 
 <p>Reimplemented in <a class="el" href="classFmTriad.html#ab41d32d333f0597c7a0aeaa4182e2aeb">FmTriad</a>, <a class="el" href="classFmPart.html#ab4aa33f21d4604ae1f9636c00bbb7d44">FmPart</a>, <a class="el" href="classFmSMJointBase.html#aa2c5fe6e9c91660c3cca72094606df51">FmSMJointBase</a>, and <a class="el" href="classFmRefPlane.html#abe4abbcaaeb4a86481351d83cf3f515e">FmRefPlane</a>.</p>
 
@@ -1377,42 +1420,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns <em>true</em> if this object can be translated. </p>
+
 <p>Reimplemented in <a class="el" href="classFmTriad.html#aff90df304def16640a896d319e415dcb">FmTriad</a>, <a class="el" href="classFmPart.html#a5be35bd09b8210908daf4a94b1daa043">FmPart</a>, <a class="el" href="classFmSMJointBase.html#a332200599d9d255575cff309f76d5058">FmSMJointBase</a>, and <a class="el" href="classFmRefPlane.html#a4bbdea49fb4ba5d7a7aede2f99c4d209">FmRefPlane</a>.</p>
-
-</div>
-</div>
-<a id="ac58844e5bdcf242f56de379fbea5eedb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac58844e5bdcf242f56de379fbea5eedb">&#9670;&nbsp;</a></span>removeAllStickers()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FmIsPositionedBase::removeAllStickers </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a7df10c25b27bc68abf4fbc35c3630666"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7df10c25b27bc68abf4fbc35c3630666">&#9670;&nbsp;</a></span>removeSticker()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool FmIsPositionedBase::removeSticker </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classFmSticker.html">FmSticker</a> *&#160;</td>
-          <td class="paramname"><em>sticker</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
 
 </div>
 </div>
@@ -1450,6 +1460,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the global coordinate system for this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmTriad.html#ae9982d02a2bf65e8d8bde40126da5f49">FmTriad</a>, <a class="el" href="classFmSMJointBase.html#a6db73fc8da95cd069c36209627ffa1ce">FmSMJointBase</a>, <a class="el" href="classFmUserDefinedElement.html#a5c0bd0c01aeb306e8e9c7d90eac03b14">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#aa4a73a3c263e4f45ca7241f395531d7a">FmBeam</a>.</p>
 
 </div>
@@ -1478,6 +1490,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the local coordinate system for this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmTriad.html#a79b6dbccb18c1d1a7251dd96c53f1a7c">FmTriad</a>, <a class="el" href="classFmPart.html#a83161c522c109ad5b271c4c1f2c7a4ff">FmPart</a>, <a class="el" href="classFmUserDefinedElement.html#a93ed7dfb75f95df2381aea6bd7f4bd51">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#ab6ecb21782c93a46b1ebb931aca5678f">FmBeam</a>.</p>
 
 </div>
@@ -1497,6 +1511,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Assigns the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> field and updates the others accordingly. </p>
 
 </div>
 </div>
@@ -1534,6 +1550,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the local orientation for this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#acf2df8451e9bfb64c5c57ef0645cb9dc">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#aaa1c5aa893c734227e38b113e6399df0">FmBeam</a>.</p>
 
 </div>
@@ -1554,6 +1572,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Assigns the <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a> field and updates <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> accordingly. </p>
+
 </div>
 </div>
 <a id="ad8327047294b254461fd1cd40110076d"></a>
@@ -1571,6 +1591,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Assigns the <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a> field and updates <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> accordingly. </p>
 
 </div>
 </div>
@@ -1598,12 +1620,14 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the local position for this object. </p>
+
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#a2c3ac12b7a2ab3b070c7ff3e6576f22d">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#ab998c9581318dd46772a48f3a2a19459">FmBeam</a>.</p>
 
 </div>
 </div>
-<a id="a2bba97dda1c1579da1a50dd7f79cb1a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2bba97dda1c1579da1a50dd7f79cb1a7">&#9670;&nbsp;</a></span>updateChildrenDisplayTopology()</h2>
+<a id="a99f3b3a59b983e97c5e88e3075ae28b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99f3b3a59b983e97c5e88e3075ae28b9">&#9670;&nbsp;</a></span>updateChildrenDisplayTopology()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1620,14 +1644,16 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>Updates the visualization of other objects connected to <em>*this</em>. </p>
+
 <p>Reimplemented from <a class="el" href="classFmIsMeasuredBase.html#a0dcca8b23989e0ce504dac7f53e53c73">FmIsMeasuredBase</a>.</p>
 
-<p>Reimplemented in <a class="el" href="classFmTriad.html#a81ab04ebc03074306efd49b34d91c5b4">FmTriad</a>, <a class="el" href="classFmLink.html#a8b99f863ecca2c60b542d8595f6af991">FmLink</a>, <a class="el" href="classFmJointBase.html#a3462e8994748dc023c2c5dc27100be27">FmJointBase</a>, and <a class="el" href="classFmHasDOFsBase.html#a681a3b618242198055b61cdf3913633f">FmHasDOFsBase</a>.</p>
+<p>Reimplemented in <a class="el" href="classFmTriad.html#a81ab04ebc03074306efd49b34d91c5b4">FmTriad</a>, <a class="el" href="classFmLink.html#a8b99f863ecca2c60b542d8595f6af991">FmLink</a>, and <a class="el" href="classFmJointBase.html#a3462e8994748dc023c2c5dc27100be27">FmJointBase</a>.</p>
 
 </div>
 </div>
@@ -1654,7 +1680,9 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Updates the <a class="el" href="classFFa3DLocation.html" title="Class representing an object location in 3D space. This class is used to hold data describing the loc...">FFa3DLocation</a> value from the position matrix and the reference coordinate systems. If updateReferringObjs is true, the objects using this as a CS reference are also updated. </p>
+
+<p>Updates the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> value. </p>
+<p>This method updates the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a> value from the position matrix and the reference coordinate systems. If <em>updateReferringObjs</em> is <em>true</em>, the objects using this as a coordinate system reference are updated as well. </p>
 
 <p>Reimplemented in <a class="el" href="classFmUserDefinedElement.html#aa7e09496cb0c9bcf016e97be50918c78">FmUserDefinedElement</a>, and <a class="el" href="classFmBeam.html#a2f8560f1a7d6f9307be48bc02092cde7">FmBeam</a>.</p>
 
@@ -1681,6 +1709,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Helper variable for manipulating the <a class="el" href="classFmIsPositionedBase.html#a939ea213f3869223d72deb9749e29970" title="Additional data representing the position and orientation of this object.">myLocation</a>. </p>
+
 </div>
 </div>
 <a id="a6850249d74694c6ae387aaa6279b6f8b"></a>
@@ -1702,6 +1732,7 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Local coordinate system of this object. Relative to its parent assembly or the part it is connected to. </p>
 
 </div>
 </div>
@@ -1725,6 +1756,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Additional data representing the position and orientation of this object. </p>
+
 </div>
 </div>
 <a id="a0521ca95c96e1cf48998ea61c1961c58"></a>
@@ -1746,6 +1779,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Points to another positioned object used for the position reference. </p>
 
 </div>
 </div>
@@ -1769,6 +1804,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Database field for <a class="el" href="classFmIsPositionedBase.html#a0521ca95c96e1cf48998ea61c1961c58" title="Points to another positioned object used for the position reference.">myPosRef</a>. </p>
+
 </div>
 </div>
 <a id="a9c6c48d3f382ea9c362e37bb46785445"></a>
@@ -1790,6 +1827,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Points to another positioned object used for the orientation reference. </p>
 
 </div>
 </div>
@@ -1813,6 +1852,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Database field for <a class="el" href="classFmIsPositionedBase.html#a9c6c48d3f382ea9c362e37bb46785445" title="Points to another positioned object used for the orientation reference.">myRotRef</a>. </p>
+
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
@@ -1822,7 +1863,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:35 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:13 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

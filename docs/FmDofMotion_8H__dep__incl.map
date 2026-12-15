@@ -40,7 +40,7 @@
 <area shape="rect" id="node26" href="$FedemDB_8C.html" title="Exported global functions for accessing the FEDEM mechanism model." alt="" coords="4893,453,4992,480"/>
 <area shape="rect" id="node27" href="$FmCamJoint_8C.html" title=" " alt="" coords="2427,453,2594,480"/>
 <area shape="rect" id="node29" href="$FmPipeStringDataExporter_8H.html" title=" " alt="" coords="2618,453,2878,480"/>
-<area shape="rect" id="node31" href="$FmTriad_8C.html" title=" " alt="" coords="5307,453,5445,480"/>
+<area shape="rect" id="node31" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="5307,453,5445,480"/>
 <area shape="rect" id="node30" href="$FmPipeStringDataExporter_8C.html" title=" " alt="" coords="2619,528,2877,555"/>
 <area shape="rect" id="node33" href="$FmCylJoint_8C.html" title=" " alt="" coords="3003,453,3162,480"/>
 <area shape="rect" id="node38" href="$FmPrismJoint_8C.html" title=" " alt="" coords="1578,453,1753,480"/>
@@ -76,6 +76,6 @@
 <area shape="rect" id="node65" href="$FmAxialDamper_8C.html" title=" " alt="" coords="5728,453,5920,480"/>
 <area shape="rect" id="node67" href="$FmAxialSpring_8C.html" title=" " alt="" coords="5470,453,5653,480"/>
 <area shape="rect" id="node69" href="$FmBeamProperty_8C.html" title=" " alt="" coords="7367,453,7566,480"/>
-<area shape="rect" id="node72" href="$FmIsPositionedBase_8C.html" title=" " alt="" coords="6224,453,6443,480"/>
+<area shape="rect" id="node72" href="$FmIsPositionedBase_8C.html" title="Base class for positioned model data objects." alt="" coords="6224,453,6443,480"/>
 <area shape="rect" id="node73" href="$FmLoad_8C.html" title=" " alt="" coords="6467,453,6605,480"/>
 </map>

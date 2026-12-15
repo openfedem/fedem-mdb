@@ -41,7 +41,7 @@
 <area shape="rect" id="node61" href="$FmRelativeSensor_8H.html" title=" " alt="" coords="4685,311,4891,338"/>
 <area shape="rect" id="node62" href="$FmRevJoint_8H.html" title=" " alt="" coords="561,80,724,107"/>
 <area shape="rect" id="node63" href="$FmRigidJoint_8H.html" title=" " alt="" coords="748,80,919,107"/>
-<area shape="rect" id="node64" href="$FmRingStart_8H.html" title=" " alt="" coords="10170,155,10339,181"/>
+<area shape="rect" id="node64" href="$FmRingStart_8H.html" title="Class representing the start (and end) of a linked list of objects." alt="" coords="10170,155,10339,181"/>
 <area shape="rect" id="node65" href="$FmRoad_8H.html" title=" " alt="" coords="4119,155,4262,181"/>
 <area shape="rect" id="node66" href="$FmSimpleSensor_8H.html" title=" " alt="" coords="557,401,755,427"/>
 <area shape="rect" id="node67" href="$FmSticker_8H.html" title=" " alt="" coords="5059,80,5211,107"/>
@@ -70,7 +70,7 @@
 <area shape="rect" id="node90" href="$FmBeamProperty_8H.html" title=" " alt="" coords="3320,155,3520,181"/>
 <area shape="rect" id="node91" href="$FmBladeProperty_8H.html" title=" " alt="" coords="2354,229,2553,256"/>
 <area shape="rect" id="node92" href="$FmUserDefinedElement_8H.html" title=" " alt="" coords="1392,155,1635,181"/>
-<area shape="rect" id="node93" href="$FmModelExpOptions_8H.html" title=" " alt="" coords="9274,80,9497,107"/>
+<area shape="rect" id="node93" href="$FmModelExpOptions_8H.html" title="Class holding model export options." alt="" coords="9274,80,9497,107"/>
 <area shape="rect" id="node94" href="$FmIconPixmaps_8H.html" title="Icons for model database objects." alt="" coords="9521,80,9751,107"/>
 <area shape="rect" id="node95" href="$FmModelMemberConnector_8H.html" title=" " alt="" coords="9775,80,10043,107"/>
 <area shape="rect" id="node96" href="$FFaAppInfo_8H.html" title="Utilities for retrieving information about the running application." alt="" coords="8953,304,9111,345"/>

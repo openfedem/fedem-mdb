@@ -13,7 +13,7 @@
 <area shape="rect" id="node8" href="$FmCreate_8C.html" title="Global functions for creating positioned mechanism objects." alt="" coords="2664,453,2815,480"/>
 <area shape="rect" id="node9" href="$FmSimpleSensor_8C.html" title=" " alt="" coords="5,453,201,480"/>
 <area shape="rect" id="node10" href="$FmSolverParser_8C.html" title="Class managing writing the FEDEM dynamics solver input file." alt="" coords="1599,453,1787,480"/>
-<area shape="rect" id="node11" href="$FmTriad_8C.html" title=" " alt="" coords="910,453,1049,480"/>
+<area shape="rect" id="node11" href="$FmTriad_8C.html" title="Class representing a 3&#45; or 6&#45;DOF triad in a mechanism model." alt="" coords="910,453,1049,480"/>
 <area shape="rect" id="node13" href="$FmJointBase_8C.html" title=" " alt="" coords="3352,453,3521,480"/>
 <area shape="rect" id="node14" href="$FmJointBase_8H.html" title=" " alt="" coords="2722,229,2893,256"/>
 <area shape="rect" id="node25" href="$FmJointSpring_8C.html" title=" " alt="" coords="3402,304,3581,331"/>

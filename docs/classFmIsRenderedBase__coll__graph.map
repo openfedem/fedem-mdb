@@ -1,7 +1,7 @@
 <map id="FmIsRenderedBase" name="FmIsRenderedBase">
-<area shape="rect" id="node1" title=" " alt="" coords="3103,797,3251,824"/>
-<area shape="rect" id="node20" href="$classFmIsPlottedBase.html" title=" " alt="" coords="3518,521,3650,548"/>
-<area shape="rect" id="node2" href="$classFmIsMeasuredBase.html" title=" " alt="" coords="2721,797,2872,824"/>
+<area shape="rect" id="node1" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="3103,797,3251,824"/>
+<area shape="rect" id="node20" href="$classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="3518,521,3650,548"/>
+<area shape="rect" id="node2" href="$classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="2721,797,2872,824"/>
 <area shape="rect" id="node3" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="2287,797,2472,824"/>
 <area shape="rect" id="node4" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="1843,797,2013,824"/>
 <area shape="rect" id="node5" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="1449,767,1523,793"/>
@@ -11,7 +11,7 @@
 <area shape="rect" id="node7" href="$classFFaField.html" title=" " alt="" coords="912,397,1148,424"/>
 <area shape="rect" id="node17" href="$classFmTriad.html" title=" " alt="" coords="4551,320,4625,347"/>
 <area shape="rect" id="node18" href="$classFmHasDOFsBase.html" title=" " alt="" coords="4313,457,4448,484"/>
-<area shape="rect" id="node19" href="$classFmIsPositionedBase.html" title=" " alt="" coords="3883,552,4037,579"/>
+<area shape="rect" id="node19" href="$classFmIsPositionedBase.html" title="Base class for positioned model data objects." alt="" coords="3883,552,4037,579"/>
 <area shape="rect" id="node8" href="$classFFaFieldBase.html" title="Base class for all model database fields." alt="" coords="289,323,396,349"/>
 <area shape="rect" id="node9" href="$classFFaField.html" title=" " alt="" coords="945,725,1115,752"/>
 <area shape="rect" id="node14" href="$classFFaField.html" title=" " alt="" coords="574,229,697,256"/>

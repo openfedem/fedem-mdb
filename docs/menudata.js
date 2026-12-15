@@ -333,7 +333,6 @@ var menudata={children:[
 {text:"i",url:"globals_type.html#index_i"},
 {text:"l",url:"globals_type.html#index_l"},
 {text:"n",url:"globals_type.html#index_n"},
-{text:"r",url:"globals_type.html#index_r"},
 {text:"s",url:"globals_type.html#index_s"},
 {text:"v",url:"globals_type.html#index_v"}]},
 {text:"Enumerations",url:"globals_enum.html"},
@@ -373,6 +372,4 @@ var menudata={children:[
 {text:"n",url:"globals_defs.html#index_n"},
 {text:"p",url:"globals_defs.html#index_p"},
 {text:"r",url:"globals_defs.html#index_r"},
-{text:"s",url:"globals_defs.html#index_s"},
-{text:"t",url:"globals_defs.html#index_t"},
-{text:"w",url:"globals_defs.html#index_w"}]}]}]}]}
+{text:"s",url:"globals_defs.html#index_s"}]}]}]}]}

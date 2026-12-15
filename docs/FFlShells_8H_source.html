@@ -126,7 +126,7 @@ $(function() {
 <div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
 <div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> mapping(<span class="keywordtype">double</span> xi, <span class="keywordtype">double</span> eta, <span class="keywordtype">double</span>) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> invertMapping(<span class="keyword">const</span> <a class="code" href="classFaVec3.html">FaVec3</a>&amp; <a class="code" href="ChainShape_8H.html#a1cec294054d2ac9b3cb7540ce6ec80d9">X</a>, <span class="keywordtype">double</span>* Xi) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> <a class="code" href="FiRAOTable_8C.html#a9b7040075f61c39bd9d09db63ab1ca2e">interpolate</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>* Xi, <span class="keyword">const</span> std::vector&lt;FaVec3&gt;&amp; v) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> interpolate(<span class="keyword">const</span> <span class="keywordtype">double</span>* Xi, <span class="keyword">const</span> std::vector&lt;FaVec3&gt;&amp; v) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
 <div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="preprocessor">#ifdef FT_USE_MEMPOOL</span></div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;  <a class="code" href="FFaMemPool_8H.html#a1a3e9c810bcbf31924ad21e24cef7a18">FFA_MAKE_MEMPOOL</a>;</div>
@@ -181,7 +181,7 @@ $(function() {
 <div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160; </div>
 <div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> mapping(<span class="keywordtype">double</span> xi, <span class="keywordtype">double</span> eta, <span class="keywordtype">double</span> = 0.0) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> invertMapping(<span class="keyword">const</span> <a class="code" href="classFaVec3.html">FaVec3</a>&amp; <a class="code" href="ChainShape_8H.html#a1cec294054d2ac9b3cb7540ce6ec80d9">X</a>, <span class="keywordtype">double</span>* Xi) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> <a class="code" href="FiRAOTable_8C.html#a9b7040075f61c39bd9d09db63ab1ca2e">interpolate</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>* Xi, <span class="keyword">const</span> std::vector&lt;FaVec3&gt;&amp; v) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;  <span class="keyword">virtual</span> <a class="code" href="classFaVec3.html">FaVec3</a> interpolate(<span class="keyword">const</span> <span class="keywordtype">double</span>* Xi, <span class="keyword">const</span> std::vector&lt;FaVec3&gt;&amp; v) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160; </div>
 <div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;<span class="preprocessor">#ifdef FT_USE_MEMPOOL</span></div>
 <div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;  <a class="code" href="FFaMemPool_8H.html#a1a3e9c810bcbf31924ad21e24cef7a18">FFA_MAKE_MEMPOOL</a>;</div>
@@ -226,7 +226,6 @@ $(function() {
 <div class="ttc" id="aFFlFEAttributeSpec_8H_html"><div class="ttname"><a href="FFlFEAttributeSpec_8H.html">FFlFEAttributeSpec.H</a></div></div>
 <div class="ttc" id="aFFlFEElementTopSpec_8H_html"><div class="ttname"><a href="FFlFEElementTopSpec_8H.html">FFlFEElementTopSpec.H</a></div></div>
 <div class="ttc" id="aFFlTypeInfoSpec_8H_html"><div class="ttname"><a href="FFlTypeInfoSpec_8H.html">FFlTypeInfoSpec.H</a></div></div>
-<div class="ttc" id="aFiRAOTable_8C_html_a9b7040075f61c39bd9d09db63ab1ca2e"><div class="ttname"><a href="FiRAOTable_8C.html#a9b7040075f61c39bd9d09db63ab1ca2e">interpolate</a></div><div class="ttdeci">static RAOcomp interpolate(double x, double x0, double x1, const RAOcomp &amp;r0, const RAOcomp &amp;r1)</div><div class="ttdef"><b>Definition:</b> FiRAOTable.C:20</div></div>
 <div class="ttc" id="aclassFFaTensor3_html"><div class="ttname"><a href="classFFaTensor3.html">FFaTensor3</a></div><div class="ttdoc">Class to represent a 3D symmetric tensor.</div><div class="ttdef"><b>Definition:</b> FFaTensor3.H:35</div></div>
 <div class="ttc" id="aclassFFlElementBase_html"><div class="ttname"><a href="classFFlElementBase.html">FFlElementBase</a></div><div class="ttdef"><b>Definition:</b> FFlElementBase.H:43</div></div>
 <div class="ttc" id="aclassFFlElementBase_html_a8a8e0e24662fb283dca5398a61f134ad"><div class="ttname"><a href="classFFlElementBase.html#a8a8e0e24662fb283dca5398a61f134ad">FFlElementBase::Elements</a></div><div class="ttdeci">std::vector&lt; FFlElementBase * &gt; Elements</div><div class="ttdef"><b>Definition:</b> FFlElementBase.H:45</div></div>
@@ -260,11 +259,11 @@ $(function() {
 <div class="ttc" id="aclassFFlTRI6_html_ab5a2e5178bacd15ed42d625e6dc33ea9"><div class="ttname"><a href="classFFlTRI6.html#ab5a2e5178bacd15ed42d625e6dc33ea9">FFlTRI6::FFL_FE_ELEMENT_TOP_SPEC</a></div><div class="ttdeci">FFL_FE_ELEMENT_TOP_SPEC(FFlTRI6)</div></div>
 <div class="ttc" id="aclassFaMat33_html"><div class="ttname"><a href="classFaMat33.html">FaMat33</a></div><div class="ttdoc">Class for point transformations in 3D space.</div><div class="ttdef"><b>Definition:</b> FFaMat33.H:27</div></div>
 <div class="ttc" id="aclassFaVec3_html"><div class="ttname"><a href="classFaVec3.html">FaVec3</a></div><div class="ttdoc">Class for point vectors in 3D space.</div><div class="ttdef"><b>Definition:</b> FFaVec3.H:40</div></div>
-<div class="ttc" id="anamespaceFmDB_html_a81fb34cf3af67c3528e90864f770091e"><div class="ttname"><a href="namespaceFmDB.html#a81fb34cf3af67c3528e90864f770091e">FmDB::init</a></div><div class="ttdeci">void init()</div><div class="ttdef"><b>Definition:</b> FmDB.C:518</div></div>
+<div class="ttc" id="anamespaceFmDB_html_a81fb34cf3af67c3528e90864f770091e"><div class="ttname"><a href="namespaceFmDB.html#a81fb34cf3af67c3528e90864f770091e">FmDB::init</a></div><div class="ttdeci">void init()</div><div class="ttdef"><b>Definition:</b> FmDB.C:512</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Nov 12 2026 06:43:34 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Tue Dec 15 2026 20:08:10 for FEDEM Model Database by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

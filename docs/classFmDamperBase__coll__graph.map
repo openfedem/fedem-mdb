@@ -1,10 +1,10 @@
 <map id="FmDamperBase" name="FmDamperBase">
 <area shape="rect" id="node1" title=" " alt="" coords="1964,607,2091,633"/>
 <area shape="rect" id="node2" href="$classFmIsControlledBase.html" title=" " alt="" coords="1517,692,1670,719"/>
-<area shape="rect" id="node3" href="$classFmIsPlottedBase.html" title=" " alt="" coords="1032,624,1164,651"/>
-<area shape="rect" id="node22" href="$classFmIsPositionedBase.html" title=" " alt="" coords="1516,984,1671,1011"/>
-<area shape="rect" id="node4" href="$classFmIsRenderedBase.html" title=" " alt="" coords="2649,856,2797,883"/>
-<area shape="rect" id="node5" href="$classFmIsMeasuredBase.html" title=" " alt="" coords="2449,977,2600,1004"/>
+<area shape="rect" id="node3" href="$classFmIsPlottedBase.html" title="Base class for all objects which can have results that can be plotted." alt="" coords="1032,624,1164,651"/>
+<area shape="rect" id="node22" href="$classFmIsPositionedBase.html" title="Base class for positioned model data objects." alt="" coords="1516,984,1671,1011"/>
+<area shape="rect" id="node4" href="$classFmIsRenderedBase.html" title="Base class for all objects which can be visualized in the 3D view." alt="" coords="2649,856,2797,883"/>
+<area shape="rect" id="node5" href="$classFmIsMeasuredBase.html" title="Base class for all objects with measurable response quantities." alt="" coords="2449,977,2600,1004"/>
 <area shape="rect" id="node6" href="$classFmSimulationModelBase.html" title="Base class for all objects that affect the simulation model." alt="" coords="2215,1340,2400,1367"/>
 <area shape="rect" id="node7" href="$classFmModelMemberBase.html" title="Base class for all model data objects." alt="" coords="1943,1527,2112,1553"/>
 <area shape="rect" id="node8" href="$classFmBase.html" title="Base parent class for the model data structure entries." alt="" coords="1556,1475,1631,1501"/>
