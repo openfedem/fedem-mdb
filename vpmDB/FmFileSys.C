@@ -13,6 +13,7 @@
 #include "vpmDB/FmFileSys.H"
 #include "FFaLib/FFaOS/FFaFilePath.H"
 
+#include <filesystem>
 #include <iostream>
 #ifdef FT_HAS_QT
 #include <QDateTime>
@@ -153,31 +154,24 @@ bool FmFileSys::renameFile(const std::string& from, const std::string& to)
   if (isFile(to))
     FmFileSys::deleteFile(to);
 
-  return rename(from.c_str(),to.c_str()) == 0;
+  if (rename(from.c_str(),to.c_str()) == 0)
+    return true;
+
+  std::cerr <<" *** Failed to rename "<< from <<" to "<< to << std::endl;
+  return false;
 }
 
 
 bool FmFileSys::copyFile(const std::string& from, const std::string& to)
 {
-  FILE* inf = fopen(from.c_str(),"rb");
-  if (!inf) return false;
+  std::error_code error;
+  std::filesystem::copy_file(from.c_str(),to.c_str(),error);
+  if (error.value() == 0) return true;
 
-  FILE* outf = fopen(to.c_str(),"wb");
-  if (!outf)
-  {
-    fclose(inf);
-    return false;
-  }
-
-  size_t r;
-  char buf[16384];
-  while ((r = fread(buf,1,sizeof(buf),inf)) > 0 && fwrite(buf,1,r,outf) == r);
-
-  bool ierr = (ferror(inf) == 0)  & (fclose(inf) == 0);
-  bool oerr = (ferror(outf) == 0) & (fclose(outf) == 0);
-  if (!oerr) deleteFile(to); // delete incomplete output files
-
-  return ierr && oerr;
+  std::cerr <<" *** FmFileSys::copyFile: "<< error.message()
+            <<"\n                          "<< from
+            <<"\n                          "<< to << std::endl;
+  return false;
 }
 
 
@@ -186,6 +180,15 @@ bool FmFileSys::copyFile(const std::string& filename,
 {
   return FmFileSys::copyFile(FFaFilePath::appendFileNameToPath(from,filename),
                              FFaFilePath::appendFileNameToPath(to,filename));
+}
+
+
+bool FmFileSys::copyFile(const std::string& filename,
+                         const std::string& from, const std::string& to,
+                         const std::string& newName)
+{
+  return FmFileSys::copyFile(FFaFilePath::appendFileNameToPath(from,filename),
+                             FFaFilePath::appendFileNameToPath(to,newName));
 }
 
 
@@ -343,12 +346,9 @@ int FmFileSys::getNextDirIncrement(const std::string& dirName,
   for (const std::string& dirName : dirs)
   {
     std::string dir = FFaFilePath::getBaseName(dirName);
-    size_t us = dir.rfind("_");
-    if (us+1 < dir.size())
-    {
-      int ver = atoi(dir.substr(us+1).c_str());
-      if (ver+1 > retvar) retvar = ver+1;
-    }
+    if (size_t us = dir.rfind("_"); us+1 < dir.size())
+      if (int ver = atoi(dir.substr(us+1).c_str()); ver+1 > retvar)
+        retvar = ver+1;
   }
 
   return retvar;
@@ -367,12 +367,9 @@ int FmFileSys::getNextIncrement(const std::string& dirName,
   for (const std::string& fileName : files)
   {
     std::string basename = FFaFilePath::getBaseName(fileName);
-    size_t us = basename.rfind("_");
-    if (us+1 < basename.size())
-    {
-      int ver = atoi(basename.substr(us+1).c_str());
-      if (ver+1 > retvar) retvar = ver+1;
-    }
+    if (size_t us = basename.rfind("_"); us+1 < basename.size())
+      if (int ver = atoi(basename.substr(us+1).c_str()); ver+1 > retvar)
+        retvar = ver+1;
   }
 
   return retvar;
@@ -389,19 +386,25 @@ int FmFileSys::getNextIncrement(const std::vector<std::string>& dirNames,
 }
 
 
+/*!
+  If the directory \a dirName does not exist, zero is returned.
+  Otherwise, the method returns the number of files deleted (which can be zero),
+  or a negative value if some files (or sub-directories) could not be deleted.
+*/
+
 int FmFileSys::removeDir(const std::string& dirName, bool removeFiles)
 {
   std::vector<std::string> files;
 #ifdef FT_HAS_QT
   QDir dir(dirName.c_str(), "*", QDir::Name | QDir::IgnoreCase,
            QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot);
-  if (!dir.exists()) return -1;
+  if (!dir.exists()) return 0; // non-existing directory, silently ignore
   files.reserve(dir.count());
   for (unsigned int i = 0; i < dir.count(); i++)
     files.push_back(dir[i].toStdString());
 #elif defined(FT_HAS_DIRENT)
   DIR* dir = opendir(dirName.c_str());
-  if (!dir) return -1;
+  if (!dir) return 0; // non-existing directory, silently ignore
   struct dirent* ent;
   while ((ent = readdir(dir)))
     if (ent->d_name[0] != '.')
