@@ -119,8 +119,8 @@ FmPart::FmPart(const FaVec3& globalPos) : FmLink(globalPos)
   FFA_FIELD_INIT(lockLevel, FM_ALLOW_MODIFICATIONS, "LOCK_LEVEL");
   FFA_FIELD_INIT(suppressInSolver, false, "SUPPRESS_IN_SOLVER");
 
-  FFA_FIELD_INIT(minSize, 0,   "MINIMUM_MESH_SIZE");
-  FFA_FIELD_INIT(quality, 2.0, "MESH_QUALITY");
+  FFA_FIELD_INIT(minSize, 0,     "MINIMUM_MESH_SIZE");
+  FFA_FIELD_INIT(quality, 2.036, "MESH_QUALITY");
 
   FFA_FIELD_INIT(useGenericProperties,           false, "USE_GENERIC_DATA");
   FFA_FIELD_INIT(condenseOutCoG,                 false, "CONDENSE_OUT_COG");

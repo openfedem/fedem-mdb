@@ -24,15 +24,15 @@ class FmSimulationEvent;
 
 namespace Fedem
 {
+  using CS = unsigned long int; //!< Integer type for checksum values
+
   //! \brief Helper to check whether a named fmx-file is valid or not.
   //! \param[in] filename Absolute path to the fmx-file to check
   //! \param[in] wantCS Expected checksum value (ignore if zero)
   //! \param missingFile List of non-existing files (optional)
   //! \param wrongCS Counts files with checksum mismatch (optional)
-  bool validFileCheck(const std::string& filename,
-                      unsigned long int wantCS = 0,
-                      std::string* missingFile = NULL,
-                      int* wrongCS = NULL);
+  bool validFileCheck(const std::string& filename, CS wantCS = 0,
+                      std::string* missingFile = NULL, int* wrongCS = NULL);
 
   //! \brief Checks the validity of the reduced matrix files of a part.
   //! \param[in] part The FE part to check matrix files for
@@ -44,10 +44,8 @@ namespace Fedem
   //! \param[in] preparingForBatch If \e true, prepare for batch execution
   //! \param[in] wantCS Expected checksum value (ignore if zero)
   int checkReducerFiles(const FmPart* part,
-                        bool needMassMatrix = false,
-                        char checkingWhich = 'A',
-                        bool preparingForBatch = false,
-                        unsigned long int wantCS = 0);
+                        bool needMassMatrix = false, char checkingWhich = 'A',
+                        bool preparingForBatch = false, CS wantCS = 0);
 
   //! \brief Creates input files for the FE part reducer
   //! \param[in] analysis The analysis object of current model
@@ -59,8 +57,7 @@ namespace Fedem
   //! \return Path to execution folder on success, error message on failure
   std::string createReducerInput(FmAnalysis* analysis, FmMechanism* mech,
                                  FmPart* part, const std::string& solverName,
-                                 bool preparingForBatch = false,
-                                 unsigned long int wantCS = 0);
+                                 bool preparingForBatch = false, CS wantCS = 0);
 
   //! \brief Creates input files for the dynamics solver
   //! \param[in] analysis The analysis object of current model

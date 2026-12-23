@@ -30,8 +30,7 @@
 #include <fstream>
 
 
-bool Fedem::validFileCheck(const std::string& filename,
-                           unsigned long int wantCS,
+bool Fedem::validFileCheck(const std::string& filename, CS wantCS,
                            std::string* missingFiles, int* wrongCS)
 {
   FILE* fp = fopen(filename.c_str(),"rb");
@@ -39,38 +38,40 @@ bool Fedem::validFileCheck(const std::string& filename,
   {
     if (missingFiles)
     {
-#ifdef FM_DEBUG
-      std::cout <<" --> Checksum: File check FAILED: ["<< filename
-                <<"]"<< std::endl;
-#endif
       if (missingFiles->empty())
         *missingFiles = filename;
       else
         *missingFiles += ",\n     " + filename;
     }
+#ifdef FM_DEBUG
+    std::cout <<" --> File check FAILED: ["<< filename <<"]"<< std::endl;
+#endif
     return false;
   }
-
-  unsigned int cs = 0;
-  if (wantCS > 0)
+  else if (wantCS == 0)
   {
-    std::string tag;
-    FFaTag::read(fp,tag,cs);
+    fclose(fp);
+    return true; // Silently ignore the file checksum
   }
+
+  // Read file checksum from the header
+  std::string tag;
+  unsigned int fileCS = 0;
+  FFaTag::read(fp,tag,fileCS);
   fclose(fp);
 
-  if (wantCS == 0)
-    return true; // Silently ignore file checksum
-  else if (cs == wantCS)
+  if (static_cast<CS>(fileCS) == wantCS)
   {
 #if FM_DEBUG > 2
-    std::cout <<" --> Checksum PASSED "<< filename <<" cs="<< cs << std::endl;
+    std::cout <<" --> Checksum PASSED ["<< filename
+              <<"] tag="<< tag <<" fileCS="<< fileCS << std::endl;
 #endif
     return true;
   }
 
 #ifdef FM_DEBUG
-  std::cout <<" --> Checksum FAILED "<< filename <<" cs="<< cs << std::endl;
+  std::cout <<" --> Checksum FAILED ["<< filename
+            <<"] tag="<< tag <<" fileCS="<< fileCS << std::endl;
 #endif
   if (wrongCS)
     ++(*wrongCS); // accepting incorrect file checksum
@@ -93,7 +94,7 @@ int Fedem::checkReducerFiles(const FmPart* part,
                              bool needMassMatrix,
                              char checkingWhich,
                              bool preparingForBatch,
-                             unsigned long int wantCS)
+                             CS wantCS)
 {
   const FmResultStatusData& partRSD = part->myRSD.getValue();
   if (partRSD.isEmpty()) return 0;
@@ -105,7 +106,7 @@ int Fedem::checkReducerFiles(const FmPart* part,
 
   // Skip checksum control when FE-data is not loaded and no cached checksum
   // is available either. If reduced files are found, they are assumed OK.
-  unsigned long int theCS = part->overrideChecksum.getValue() ? 0 : wantCS;
+  CS theCS = part->overrideChecksum.getValue() ? 0 : wantCS;
 
   // Check that we in fact have a directory here - if not just skip tests
   std::string rdbPath = partRSD.getCurrentTaskDirName(false,true);
@@ -113,6 +114,10 @@ int Fedem::checkReducerFiles(const FmPart* part,
   bool valid = FmFileSys::verifyDirectory(rdbPath,false);
   rdbPath += FFaFilePath::getPathSeparator();
   std::set<std::string> redFiles = partRSD.getFileSet();
+#ifdef FM_DEBUG
+  for (const std::string& file : redFiles)
+    std::cout <<"\t"<< file << std::endl;
+#endif
 
   int wrongCS = -1; // Flag for accepting incorrect checksum
   if (redFiles.find("fedem_reducer.res") != redFiles.end())
@@ -202,7 +207,7 @@ std::string Fedem::createReducerInput(FmAnalysis* analysis,
                                       FmPart* part,
                                       const std::string& solverName,
                                       bool preparingForBatch,
-                                      unsigned long int wantCS)
+                                      CS wantCS)
 {
   std::string baseName = part->getBaseFTLName();
   if (baseName.empty())
@@ -212,10 +217,28 @@ std::string Fedem::createReducerInput(FmAnalysis* analysis,
   if (partPath.empty())
     return "===> Failed to create input directory for " + part->getIdString();
 
+  // Lambda function checking if a named part RSD also is used by another part.
+  auto&& otherUser = [part](const std::string& taskName, int taskVer) -> FmPart*
+  {
+    std::vector<FmPart*> allParts;
+    FmDB::getAllParts(allParts);
+    for (FmPart* other : allParts)
+      if (other != part)
+        if (FmResultStatusData& rsd = other->myRSD.getValue(); !rsd.isEmpty())
+          if (rsd.getTaskName() == taskName && rsd.getTaskVer() == taskVer)
+            return other;
+
+    return NULL;
+  };
+
   FmResultStatusData& partRSD = part->myRSD.getValue();
   partRSD.setTaskName(baseName);
   if (!analysis->overwriteFEParts.getValue() && !partRSD.isEmpty())
     // Create an empty part RSD for this part
+    partRSD.setTaskVer(FmFileSys::getNextDirIncrement(partPath,baseName));
+  else if (otherUser(partRSD.getTaskName(),partRSD.getTaskVer()))
+    // An other part is using the same result data set,
+    // create an empty part RSD for this part to avoid overwrite
     partRSD.setTaskVer(FmFileSys::getNextDirIncrement(partPath,baseName));
 
   std::string rdbPath = partRSD.getCurrentTaskDirName(false,true);
@@ -809,7 +832,8 @@ std::string Fedem::createSolverInput(FmAnalysis* analysis,
 
   if (preparingForBatch)
   {
-    // Create empty solver frs-files such that the RSD is ready for batch recovery setup
+    // Create empty solver frs-files such that
+    // the RSD is ready for batch recovery setup
     std::string f1 = rdbPath[1] + FFaNumStr("th_p_%d.frs",increment);
     std::string f2 = rdbPath[2] + FFaNumStr("th_s_%d.frs",increment+1);
     std::ofstream s1(f1.c_str(),std::ios::out);
