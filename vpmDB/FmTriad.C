@@ -92,7 +92,8 @@ void FmTriad::init()
   FFA_REFERENCE_FIELD_INIT(myMassEngineField, myMassEngine, "MASS_ENGINE");
   myMassEngine.setPrintIfZero(false);
 
-  this->completeInitDOFs();
+  for (int i = 0; i < MAX_DOF; i++)
+    this->completeInitDOF(i);
 
   itsNode = NULL;
 #ifdef USE_INVENTOR
@@ -166,6 +167,40 @@ bool FmTriad::updateConnector(ConnectorType type, FmPart* ownerPart)
     owner->delayedCheckSumUpdate();
 
   return changed;
+}
+
+
+bool FmTriad::hasConnector() const
+{
+  switch (itsConnectorType.getValue()) {
+  case RIGID:
+  case AVERAGE_MOTION:
+    return !itsConnectorItems.getValue().empty();
+  default:
+    return false;
+  }
+}
+
+
+bool FmTriad::toggleConnector()
+{
+  FmPart* owner = this->getOwnerFEPart();
+  if (!owner) return false;
+
+  FFlLinkHandler* FEdata = owner->getLinkHandler();
+  if (!FEdata) return false;
+
+  ListUI <<"===> Switching connector type for "<< this->getIdString(true) <<"\n";
+
+  int spiderType = FEdata->toggleConnector(itsConnectorItems.getValue());
+  if (spiderType <= 0) return false;
+
+  itsConnectorType.setValue(static_cast<ConnectorType>(spiderType));
+  owner->delayedCheckSumUpdate();
+  owner->updateConnectorVisualization();
+  this->draw();
+
+  return true;
 }
 #endif
 
@@ -1090,20 +1125,20 @@ bool FmTriad::showDirections()
 
 bool FmTriad::importantDirections()
 {
-  if (hasJointBinding())
-    if (isMasterTriad(true) || isSlaveTriad(true))
+  if (this->hasJointBinding())
+    if (this->isMasterTriad(true) || this->isSlaveTriad(true))
       return true;
 
-  if (getSimpleSensor()) return true;
-  if (hasConstraints())  return true;
+  if (this->getSimpleSensor()) return true;
+  if (this->hasConstraints())  return true;
 
   for (int i = 0; i < MAX_DOF; i++)
     if (this->hasLoad(i))
       return true;
 
-  if (hasAddMass()) return true;
-  if (hasInitVel()) return true;
-  if (hasInitAcc()) return true;
+  if (this->hasAddMass()) return true;
+  if (this->hasInitVel()) return true;
+  if (this->hasInitAcc()) return true;
 
   // Every second blade triad is assumed to receive forces
   // from AeroDyn. Therefore their directions are important.
@@ -1116,14 +1151,14 @@ bool FmTriad::importantDirections()
 
 bool FmTriad::hasReferences() const
 {
-  if (hasElementBinding())return true;
-  if (hasSpringBinding()) return true;
-  if (hasDamperBinding()) return true;
-  if (hasLoadBinding())   return true;
-  if (hasJointBinding())  return true;
-  if (hasSensors())       return true;
-  if (hasCurveSets())     return true;
-  if (hasAddMass())       return true;
+  if (this->hasElementBinding()) return true;
+  if (this->hasSpringBinding()) return true;
+  if (this->hasDamperBinding()) return true;
+  if (this->hasLoadBinding())  return true;
+  if (this->hasJointBinding()) return true;
+  if (this->hasSensors())   return true;
+  if (this->hasCurveSets()) return true;
+  if (this->hasAddMass())   return true;
 
   std::vector<FmLink*> links;
   myAttachedLinks.getPtrs(links);
@@ -1429,24 +1464,6 @@ void FmTriad::getLoadBinding(std::vector<FmDofLoad*>& loads) const
 }
 
 
-bool FmTriad::hasTireBinding() const
-{
-  if (FmJointBase* joint = this->getJointWhereSlave(); joint)
-    if (FmTire* tire; joint->hasReferringObjs(tire,"bearingJoint"))
-      return true;
-
-  return false;
-}
-
-
-void FmTriad::getTireBinding(std::vector<FmTire*>& tires) const
-{
-  tires.clear();
-  if (FmJointBase* joint = this->getJointWhereSlave(); joint)
-    joint->getReferringObjs(tires,"bearingJoint");
-}
-
-
 void FmTriad::getEntities(std::vector<FmSensorChoice>& choicesToFill, int)
 {
   choicesToFill = {
@@ -1701,7 +1718,8 @@ void FmTriad::updateChildrenDisplayTopology()
     damper->updateTopologyInViewer();
 
   std::vector<FmTire*> tires;
-  getTireBinding(tires);
+  if (FmJointBase* joint = this->getJointWhereSlave(); joint)
+    joint->getReferringObjs(tires,"bearingJoint");
   for (FmTire* tire : tires)
     tire->updateTopologyInViewer();
 
@@ -1709,7 +1727,7 @@ void FmTriad::updateChildrenDisplayTopology()
   for (FmLink* link : links)
     link->updateGPVisualization();
 
-  FmHasDOFsBase::updateChildrenDisplayTopology();
+  this->FmHasDOFsBase::updateChildrenDisplayTopology();
 #endif
 }
 
@@ -1831,7 +1849,7 @@ int FmTriad::checkTriads()
     {
       errCount++;
       ListUI <<"ERROR: "<< activeTriad->getIdString()
-	     <<" is dependent in more than one joint.\n";
+             <<" is dependent in more than one joint.\n";
     }
 
     // Check that dependent triads do not have explicit constraints
@@ -1839,7 +1857,7 @@ int FmTriad::checkTriads()
     {
       errCount++;
       ListUI <<"ERROR: "<< activeTriad->getIdString()
-	     <<" is dependent but has explicit constraints.\n";
+             <<" is dependent but has explicit constraints.\n";
     }
     else if (errCount == 0)
     {
@@ -1854,10 +1872,10 @@ int FmTriad::checkTriads()
     if (activeTriad->fullyConstrained())
     {
       if (activeTriad->hasAddMass())
-	ListUI <<"WARNING: Additional mass on fully constrained "
-	       << activeTriad->getIdString() <<" has no effect.\n";
+        ListUI <<"WARNING: Additional mass on fully constrained "
+               << activeTriad->getIdString() <<" has no effect.\n";
       if (activeTriad->fullyConstrained(true))
-        numTriads--; // decrement the number of triads with free dofs
+        numTriads--; // decrement the number of triads with free DOFs
       continue; // this triad is either entirely fixed or prescribed --> OK
     }
 
@@ -1866,37 +1884,37 @@ int FmTriad::checkTriads()
     if (!ownerLink)
     {
       if (activeTriad->isMasterTriad())
-	continue; // independent joint triad gets contributions from its joint
-      else if (activeTriad->hasTireBinding())
-	continue; // this is a spindel triad in a link-less Tire --> OK
-      else if (activeTriad->hasAddMass() ||
-	       activeTriad->hasElementBinding() ||
-	       activeTriad->hasSpringBinding() ||
-	       activeTriad->hasDamperBinding())
+        continue; // independent joint triad gets contributions from its joint
+
+      if (FmJointBase* joint = activeTriad->getJointWhereSlave(); joint)
+        if (FmTire* tire; joint->hasReferringObjs(tire,"bearingJoint"))
+          continue; // this is a spindel triad in a link-less Tire --> OK
+
+      if (activeTriad->hasAddMass() ||  activeTriad->hasElementBinding() ||
+          activeTriad->hasSpringBinding() || activeTriad->hasDamperBinding())
       {
-	// This is not (neccesarily) an error condition, but give warning
-	ListUI <<"WARNING: "<< activeTriad->getIdString()
-	       <<" is not attached to a part.\n";
-	continue;
+        // This is not (neccesarily) an error condition, but give warning
+        ListUI <<"WARNING: "<< activeTriad->getIdString()
+               <<" is not attached to a part.\n";
+        continue;
       }
 
       errCount++;
       ListUI <<"ERROR: "<< activeTriad->getIdString()
-	     <<" is not attached to a part or element, and has neither\n"
-	     <<"             additional mass, springs, dampers nor a tire"
-	     <<" coupled to it.\n";
+             <<" is not attached to a part or element, and has neither\n"
+             <<"             additional mass, springs, dampers nor a tire"
+             <<" coupled to it.\n";
     }
-    else if (ownerLink->isEarthLink())
-      if (activeTriad->getSimpleSensor())
-      {
-	errCount++;
-	ListUI <<"ERROR: "<< activeTriad->getIdString()
-	       <<" is attached to ground, but has a sensor coupled to it.\n";
-      }
+    else if (ownerLink->isEarthLink() && activeTriad->getSimpleSensor())
+    {
+      errCount++;
+      ListUI <<"ERROR: "<< activeTriad->getIdString()
+             <<" is attached to ground, but has a sensor coupled to it.\n";
+    }
   }
 
-  // Check for free dofs in the mechanism.
-  // Free dofs exist if #triads > 2 x #rigJnt || not all rigJnts on earth link.
+  // Check for free DOFs in the mechanism:
+  // Free DOFs exist if #triads > 2 x #rigJnt || not all rigJnts on earth link.
 
   if (numTriads > 2*FmDB::getObjectCount(FmRigidJoint::getClassTypeID()))
     return errCount;

@@ -25,7 +25,7 @@ class FmAssemblyBase;
 
 /*!
   \brief Base class for positioned model data objects.
-  \details This class as additional data fields and associated methods
+  \details This class has additional data fields and associated methods
   for the positioning of the objects in 3D space.
   \author Jens Lien
 */

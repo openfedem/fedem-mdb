@@ -5,12 +5,19 @@
 // This file is part of FEDEM - https://openfedem.org
 ////////////////////////////////////////////////////////////////////////////////
 
+/*!
+  \file FmHasDOFsBase.C
+  \brief Base class for model data objects with degrees of freedom (DOFs).
+*/
+
 #include "vpmDB/FmHasDOFsBase.H"
 #include "vpmDB/FmVesselMotion.H"
 #include "vpmDB/FmDB.H"
 
 
+//! \cond DO_NOT_DOCUMENT
 Fmd_DB_SOURCE_INIT(FcHAS_DOFS_BASE, FmHasDOFsBase, FmIsPositionedBase);
+//! \endcond
 
 
 FmHasDOFsBase::FmHasDOFsBase()
@@ -19,26 +26,6 @@ FmHasDOFsBase::FmHasDOFsBase()
 
   FFA_FIELD_DEFAULT_INIT(initVel, "INIT_VELOCITY");
   FFA_FIELD_DEFAULT_INIT(initAcc, "INIT_ACCELERATION");
-}
-
-
-void FmHasDOFsBase::completeInitDOFs()
-{
-  static std::array<std::string,MAX_DOF> dof{ "X_TRANS","Y_TRANS","Z_TRANS","X_ROT","Y_ROT","Z_ROT" };
-
-  for (int i = 0; i < MAX_DOF; i++)
-    if (this->isLegalDOF(i))
-      this->completeInitDOF(i,dof[i]);
-}
-
-
-void FmHasDOFsBase::completeInitDOF(int i, const std::string& dofName)
-{
-  FFA_REFERENCE_FIELD_INIT(myLoadFields[i],   myLoads[i],   dofName + "_LOAD"  );
-  FFA_REFERENCE_FIELD_INIT(myMotionFields[i], myMotions[i], dofName + "_MOTION");
-
-  myLoads[i].setPrintIfZero(false);
-  myMotions[i].setPrintIfZero(false);
 }
 
 
@@ -51,6 +38,22 @@ FmHasDOFsBase::~FmHasDOFsBase()
     if (myMotions[i])
       myMotions[i]->erase();
   }
+}
+
+
+const char* FmHasDOFsBase::completeInitDOF(int i)
+{
+  if (!this->isLegalDOF(i))
+    return NULL;
+
+  static std::string dofName;
+  dofName = char('X'+i%3) + std::string(i < 3 ? "_TRANS": "_ROT");
+  FFA_REFERENCE_FIELD_INIT(myLoadFields[i],   myLoads[i],   dofName+"_LOAD"  );
+  FFA_REFERENCE_FIELD_INIT(myMotionFields[i], myMotions[i], dofName+"_MOTION");
+
+  myLoads[i].setPrintIfZero(false);
+  myMotions[i].setPrintIfZero(false);
+  return dofName.c_str();
 }
 
 
@@ -201,6 +204,13 @@ bool FmHasDOFsBase::setStatusForAllDOFs(bool fixed)
 }
 
 
+/*!
+  This method returns the following codes:
+  - 0 = fixed
+  - 1 = free
+  - 2 = fixed in initial equilibrium and/or eigenvalue analysis
+*/
+
 int FmHasDOFsBase::getStatusCode(int dof) const
 {
   switch (this->getStatusOfDOF(dof)) {
@@ -239,9 +249,10 @@ int FmHasDOFsBase::atWhatDOF(const FmDofMotion* pm) const
 
 double FmHasDOFsBase::getInitVel(int dof, bool includeFixed) const
 {
-  if (dof < static_cast<int>(initVel.getValue().size()) && this->isLegalDOF(dof))
-    if (includeFixed || this->getStatusOfDOF(dof) != FIXED)
-      return initVel.getValue()[dof];
+  if (dof < static_cast<int>(initVel.getValue().size()))
+    if (this->isLegalDOF(dof))
+      if (includeFixed || this->getStatusOfDOF(dof) != FIXED)
+        return initVel.getValue()[dof];
 
   return 0.0;
 }
@@ -249,9 +260,10 @@ double FmHasDOFsBase::getInitVel(int dof, bool includeFixed) const
 
 double FmHasDOFsBase::getInitAcc(int dof, bool includeFixed) const
 {
-  if (dof < static_cast<int>(initAcc.getValue().size()) && this->isLegalDOF(dof))
-    if (includeFixed || this->getStatusOfDOF(dof) != FIXED)
-      return initAcc.getValue()[dof];
+  if (dof < static_cast<int>(initAcc.getValue().size()))
+    if (this->isLegalDOF(dof))
+      if (includeFixed || this->getStatusOfDOF(dof) != FIXED)
+        return initAcc.getValue()[dof];
 
   return 0.0;
 }
@@ -275,41 +287,49 @@ bool FmHasDOFsBase::cloneLocal(FmBase* obj, int)
 }
 
 
-std::ostream& operator<<(std::ostream& s, const std::vector<FmHasDOFsBase::DOFStatusEnum>& obj)
-{
-  if (obj.empty()) return s;
+/*!
+  This method updates the sea visualization if this object is connected to it.
+*/
 
-  s << obj.front();
-  for (size_t i = 1; i < obj.size(); i++)
-    s <<" "<< obj[i];
+void FmHasDOFsBase::updateChildrenDisplayTopology()
+{
+  if (FmVesselMotion* raom = FmDB::getActiveRAO(); raom)
+    if (raom->getVesselTriad() == this)
+      FmDB::drawSea();
+
+  this->FmIsPositionedBase::updateChildrenDisplayTopology();
+}
+
+
+// Global stream operators
+//! \cond DO_NOT_DOCUMENT
+
+std::ostream& operator<<(std::ostream& s, const FmHasDOFsBase::DOFStatusVec& ds)
+{
+  if (ds.empty()) return s;
+
+  s << ds.front();
+  for (size_t i = 1; i < ds.size(); i++)
+    s <<" "<< ds[i];
 
   return s;
 }
 
 
-std::istream& operator>>(std::istream& s, std::vector<FmHasDOFsBase::DOFStatusEnum>& obj)
+std::istream& operator>>(std::istream& s, FmHasDOFsBase::DOFStatusVec& ds)
 {
-  obj.clear();
+  ds.clear();
 
-  FmHasDOFsBase::DOFStatusEnum ds;
+  FmHasDOFsBase::DOFStatusEnum status;
   while (s)
   {
-    s >> ds;
+    s >> status;
     if (s)
-      obj.push_back(ds);
+      ds.push_back(status);
   }
 
   s.clear();
   return s;
 }
 
-
-void FmHasDOFsBase::updateChildrenDisplayTopology()
-{
-  // Update sea visualization if this object is connected to it
-  FmVesselMotion* raom = FmDB::getActiveRAO();
-  if (raom && raom->getVesselTriad() == this)
-    FmDB::drawSea();
-
-  this->FmIsPositionedBase::updateChildrenDisplayTopology();
-}
+//! \endcond

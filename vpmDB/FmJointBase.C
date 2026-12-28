@@ -30,7 +30,9 @@
 #endif
 
 
+//! \cond DO_NOT_DOCUMENT
 Fmd_DB_SOURCE_INIT(FcJOINT_BASE, FmJointBase, FmHasDOFsBase);
+//! \endcond
 
 
 const Strings& FmJointBase::getRotFormulationUINames()
@@ -108,18 +110,15 @@ FmJointBase::FmJointBase()
 }
 
 
-static std::array<std::string,6> dof{ "X_TRANS","Y_TRANS","Z_TRANS","X_ROT","Y_ROT","Z_ROT" };
-
 void FmJointBase::completeInitJVars()
 {
   for (int i = 0; i < MAX_DOF; i++)
-    if (myLegalDOFs[i])
+    if (const char* dofName = this->completeInitDOF(i); dofName)
     {
-      FFA_FIELD_INIT(myDofStatus[i], FREE, dof[i] + "_STATUS");
-
-      this->completeInitDOF(i,dof[i]);
-      FFA_REFERENCE_FIELD_INIT(mySpringFields[i], mySprings[i], dof[i] + "_SPRING");
-      FFA_REFERENCE_FIELD_INIT(myDamperFields[i], myDampers[i], dof[i] + "_DAMPER");
+      std::string dof(dofName);
+      FFA_FIELD_INIT(myDofStatus[i], FREE, dof+"_STATUS");
+      FFA_REFERENCE_FIELD_INIT(mySpringFields[i], mySprings[i], dof+"_SPRING");
+      FFA_REFERENCE_FIELD_INIT(myDamperFields[i], myDampers[i], dof+"_DAMPER");
 
       mySprings[i].setPrintIfZero(false);
       myDampers[i].setPrintIfZero(false);
@@ -175,10 +174,6 @@ void FmJointBase::updateChildrenDisplayTopology()
   this->FmHasDOFsBase::updateChildrenDisplayTopology();
 }
 
-
-/*!
-  Convenience functions used by FmSolverParser
-*/
 
 bool FmJointBase::isAxialJoint(bool useLocalDofsOnly) const
 {
@@ -800,26 +795,32 @@ FmHPBase* FmJointBase::getHPConnection() const
 bool FmJointBase::localParse(const char* keyWord, std::istream& activeStatement,
 			     FmJointBase* obj)
 {
+  // Lambda function returning the DOF name.
+  auto dof = [](int i)
+  {
+    return char('X'+i%3) + std::string(i < 3 ? "_TRANS": "_ROT");
+  };
+
   // Conversion of some pre R5.1 keywords
   int motionDof = -1;
   for (int i = 0; i < 6; i++)
-    if (dof[i]+"_MOTION_TYPE" == keyWord)
-      return parentParse((dof[i]+"_STATUS").c_str(),activeStatement,obj);
-    else if (dof[i]+"_JVAR_INIT_VEL" == keyWord)
+    if (dof(i)+"_MOTION_TYPE" == keyWord)
+      return parentParse((dof(i)+"_STATUS").c_str(),activeStatement,obj);
+    else if (dof(i)+"_JVAR_INIT_VEL" == keyWord)
     {
       double initVel;
       activeStatement >> initVel;
       obj->setInitVel(i,initVel);
       return true;
     }
-    else if (dof[i]+"_JVAR_INIT_ACC" == keyWord)
+    else if (dof(i)+"_JVAR_INIT_ACC" == keyWord)
     {
       double initAcc;
       activeStatement >> initAcc;
       obj->setInitAcc(i,initAcc);
       return true;
     }
-    else if (dof[i]+"_MOTION" == keyWord)
+    else if (dof(i)+"_MOTION" == keyWord)
     {
       motionDof = i;
       break;
