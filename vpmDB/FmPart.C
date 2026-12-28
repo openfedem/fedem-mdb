@@ -784,7 +784,7 @@ bool FmPart::attachTriad(FmTriad* attachTr, FmTriad* oldTr, bool isSilent)
 						   FmBase::DEEP_REPLACE);
 	  }
 	}
-	// The dependent triad can only have FREE dofs
+	// The dependent triad can only have free DOFs
 	oldTr->setStatusForDOF(d,FmHasDOFsBase::FREE);
 	oldTr->setMotionAtDOF(d,NULL,true);
       }
@@ -797,8 +797,10 @@ bool FmPart::attachTriad(FmTriad* attachTr, FmTriad* oldTr, bool isSilent)
 #ifdef FT_USE_CONNECTORS
   // Store the connector elements from the old triad
   FFlConnectorItems conItems = oldTr->itsConnectorItems.getValue();
+  FFaCompoundGeometry conGeo = oldTr->itsConnectorGeometry.getValue();
+  FmTriad::ConnectorType ctp = oldTr->itsConnectorType.getValue();
   // Remove them, to avoid that they are erased from the part on disconnect
-  oldTr->itsConnectorItems = FFlConnectorItems();
+  oldTr->itsConnectorItems.getValue().clear();
 #endif
 
   // Disconnect both triads so that the coordinate system is correct
@@ -830,7 +832,9 @@ bool FmPart::attachTriad(FmTriad* attachTr, FmTriad* oldTr, bool isSilent)
 
 #ifdef FT_USE_CONNECTORS
   // Set the connector elements into the new triad
-  attachTr->itsConnectorItems = conItems;
+  attachTr->itsConnectorItems.setValue(conItems);
+  attachTr->itsConnectorGeometry.setValue(conGeo);
+  attachTr->itsConnectorType.setValue(ctp);
 #endif
 
   // Remove the cloned triad
@@ -1892,7 +1896,7 @@ bool FmPart::convertOP2files(const std::string& absPartPath)
   if (!this->hasOP2files()) return true;
   if (absPartPath.empty()) return false;
 
-  // Assuming only 6-dof triads for now
+  // Assuming only 6-DOF triads for now
   int ndim = this->getNumberOfTriads()*6 + (int)myFEData->getNumberOfGenDofs();
   // Assuming all OP2-files have a common basename
   std::string partName = myFEData->getOP2files()[0];
