@@ -890,6 +890,32 @@ bool FmDB::hasObjectsOfType(int classTypeID, const FmHeadMap* root)
 }
 
 
+bool FmDB::isTriad(FmModelMemberBase* obj)
+{
+  return obj->isOfType(FmTriad::getClassTypeID());
+}
+
+bool FmDB::isBeam(FmModelMemberBase* obj)
+{
+  return obj->isOfType(FmBeam::getClassTypeID());
+}
+
+bool FmDB::isLink(FmModelMemberBase* obj)
+{
+  return obj->isOfType(FmLink::getClassTypeID());
+}
+
+bool FmDB::isResult(FmModelMemberBase* obj)
+{
+  return obj->isOfType(FmResultBase::getClassTypeID());
+}
+
+bool FmDB::isAssembly(FmModelMemberBase* obj)
+{
+  return obj->isOfType(FmSubAssembly::getClassTypeID());
+}
+
+
 void FmDB::getAllHPs(std::vector<FmHPBase*>& hps)
 {
   hps.clear();

@@ -133,6 +133,11 @@ namespace FmDB
                     const FmSubAssembly* subAss = NULL, const char* tag = NULL);
 
   bool hasObjectsOfType(int typeID, const FmHeadMap* root = NULL);
+  bool isTriad(FmModelMemberBase* obj);
+  bool isBeam(FmModelMemberBase* obj);
+  bool isLink(FmModelMemberBase* obj);
+  bool isResult(FmModelMemberBase* obj);
+  bool isAssembly(FmModelMemberBase* obj);
 
   void getFEParts(std::vector<FmPart*>& toFill, bool reverseOrder = false);
   void getUnsavedParts(std::vector<FmPart*>& toFill);
