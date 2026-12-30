@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Check out solver tests
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: openfedem/fedem-solver-tests
           sparse-checkout: |
@@ -58,8 +58,8 @@ jobs:
           echo "FEDEM_SOLVER=${{ github.workspace }}/bin/libfedem_solver_core.so" >> $GITHUB_ENV
           echo "TEST_DIR=${{ github.workspace }}/solver-tests/TimeDomain" >> $GITHUB_ENV
 
-      - name: Check out source repository
-        uses: actions/checkout@v4
+      - name: Check out source code repository
+        uses: actions/checkout@v6
         with:
           submodules: recursive
 
@@ -100,10 +100,11 @@ jobs:
 
       - name: Configure main build
         run: >
-          GTEST_ROOT=/usr/local PFUNIT=${{ github.workspace }}/pFUnit3
-          cmake -B ./build -DCMAKE_BUILD_TYPE=Release -DUSE_FORTRAN=ON -DUSE_CHSHAPE=ON
+          PFUNIT=${{ github.workspace }}/pFUnit3
+          cmake -B ./build -DCMAKE_BUILD_TYPE=Release
+          -DUSE_FORTRAN=ON -DUSE_CHSHAPE=ON
 
-      - name: Build binaries and execute tests
+      - name: Build and execute tests
         run: cmake --build ./build --target check
 
       - name: Upload artifacts
