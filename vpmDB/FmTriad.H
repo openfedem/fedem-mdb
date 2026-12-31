@@ -5,6 +5,11 @@
 // This file is part of FEDEM - https://openfedem.org
 ////////////////////////////////////////////////////////////////////////////////
 
+/*!
+  \file FmTriad.H
+  \brief Class representing spatial hard-point (triad) with 3 or 6 DOFs.
+*/
+
 #ifndef FM_TRIAD_H
 #define FM_TRIAD_H
 
@@ -35,7 +40,6 @@ class FmJointBase;
 class FmAxialSpring;
 class FmAxialDamper;
 class FmLoad;
-class FmTire;
 #ifdef FF_NAMESPACE
 namespace FF_NAMESPACE { class FFlNode; }
 using FFlNode = FF_NAMESPACE::FFlNode;
@@ -43,6 +47,13 @@ using FFlNode = FF_NAMESPACE::FFlNode;
 class FFlNode;
 #endif
 
+
+/*!
+  \brief Class representing spatial hard-point (triad) with 3 or 6 DOFs.
+  \details Objects of this class are created for each supernode in FE parts,
+  and for other nodal points with translational and rotational DOFs, connected
+  to generic parts, beam elements, user-defined elements, axial springs, etc.
+*/
 
 class FmTriad : public FmHasDOFsBase
 {
@@ -60,7 +71,7 @@ public:
   FmTriad(const FaVec3& globalPos);
 
 protected:
-  //! \brief The destructor diconnects the triad from the model database
+  //! \brief The destructor disconnects the triad from the model database.
   virtual ~FmTriad();
 
   // From FmBase
@@ -101,17 +112,17 @@ public:
 
   //! \brief Checks if this triad is attached to the specified link.
   bool isAttached(const FmLink* link, bool exceptForThis = false) const;
-  //! \brief Checks if this triad is attached to the specified link.
+  //! \brief Checks if this triad is attached to one or many (any) links.
   bool isAttached(bool ignoreGPandEarth = false,
                   bool allowMultipleLinks = true) const;
 
   //! \brief Returns \e true if this triad is the slave in a joint.
   bool isSlaveTriad(bool realSlavesOnly = false) const;
-  //! \brief Returns \e true if this triad is a master in a joint.
+  //! \brief Returns \e true if this triad is a master in a joint of any type.
   bool isMasterTriad(bool realMastersOnly = false) const;
   //! \brief Returns \e true if this triad is a master in a multi-master joint.
   bool isMultiMaster(bool includingCam = true) const;
-  //! \brief Returns \e true if this triad connected to a multi-master joint.
+  //! \brief Returns \e true if this triad has multi-master joint connections.
   bool isInLinJoint() const;
 
   // From FmIsPositionedBase
@@ -135,7 +146,8 @@ public:
   // From FmHasDOFsBase
   bool isSuppressed() const override;
   bool hasConstraints(bool fixedOnly = false) const override;
-  //! \brief Returns \e true if all DOFs in this triad is fixed or prescribed.
+
+  //! \brief Returns \e true if all DOFs in this triad are fixed or prescribed.
   bool fullyConstrained(bool fixedOnly = false) const;
 
   //! \brief Returns the global position matrix of this triad.
@@ -156,6 +168,7 @@ public:
   // From FmIsPositionedBase
   bool isTranslatable() const override { return this->isTranslatable(NULL); }
   char isRotatable() const override { return this->isRotatable(NULL); }
+
   //! \brief Checks if this triad is free to be translated.
   bool isTranslatable(const FmJointBase* jointToIgnore) const;
   //! \brief Checks if this triad is free to be rotated.
@@ -174,40 +187,63 @@ public:
   //! \brief Returns \e true if only free joints are connected to this triad.
   bool hasOnlyFreeJoints() const;
 
+  //! \brief Gets all beam elements connected to this triad.
   void getBeamBinding(std::vector<FmBeam*>& toFill) const;
+  //! \brief Gets all user-defined elements connected to this triad.
   void getElementBinding(std::vector<FmLink*>& toFill) const;
+  //! \brief Gets all joints connected to this triad.
   void getJointBinding(std::vector<FmJointBase*>& toFill) const;
+  //! \brief Gets all axial springs connected to this triad.
   void getSpringBinding(std::vector<FmAxialSpring*>& toFill) const;
+  //! \brief Gets all axial dampers connected to this triad.
   void getDamperBinding(std::vector<FmAxialDamper*>& toFill) const;
+  //! \brief Gets all prescribed motion objects defined for this triad.
   void getMotionBinding(std::vector<FmDofMotion*>& toFill) const;
+  //! \brief Gets all DOF loads defined for this triad.
   void getLoadBinding(std::vector<FmDofLoad*>& toFill) const;
+  //! \brief Gets all point loads connected to this triad.
   void getLoadBinding(std::vector<FmLoad*>& toFill) const;
-  void getTireBinding(std::vector<FmTire*>& toFill) const;
 
+  //! \brief Returns \e true if triad is connected to beam elements.
   bool hasBeamBinding() const;
+  //! \brief Returns \e true if triad is connected to user-defined elements.
   bool hasElementBinding() const;
+  //! \brief Returns \e true if triad is connected to joints.
   bool hasJointBinding() const;
+  //! \brief Returns \e true if triad is connected to axial springs.
   bool hasSpringBinding() const;
+  //! \brief Returns \e true if triad is connected to axial dampers.
   bool hasDamperBinding() const;
+  //! \brief Returns \e true if triad is connected to point loads
   bool hasLoadBinding() const;
-  bool hasTireBinding() const;
 
+  //! \brief Returns \e true if triad has a load in specified \a DOF.
   bool hasLoad(int DOF) const;
+  //! \brief Returns \e true if triad has a point mass.
   bool hasAddMass() const;
+  //! \brief Returns \e true if triad has initial velocity conditions.
   bool hasInitVel() const;
+  //! \brief Returns \e true if triad has initial acceleration conditions.
   bool hasInitAcc() const;
 
   //! \brief Returns the added mass on this triad, if any.
   //! \details \a DOF &lt; 0 means the average of the diagonal mass terms.
   double getAddMass(int DOF = -1) const;
 
+  //! \brief Sets the status for the specified \a DOF in this triad.
   bool setDOFStatus(int DOF, DOFStatus status);
+  //! \brief Assigns the \a mass for this triad and specified \a DOF.
   void setAddMass(int DOF, double mass);
+  //! \brief Assigns a DOF-independent \a mass for this triad.
   void setAddedMass(double mass);
+  //! \brief Assigns initial velocity for this triad and specified \a DOF.
   void setInitVel(int DOF, double vel);
+  //! \brief Assigns initial acceleration for this triad and specified \a DOF.
   void setInitAcc(int DOF, double acc);
 
+  //! \brief Assigns #myMassEngine for this triad.
   void setMassEngine(FmEngine* engine) { myMassEngine.setRef(engine); }
+  //! \brief Returns #myMassEngine for this triad.
   FmEngine* getMassEngine() const { return myMassEngine.getPointer(); }
 
   //! \brief Creates a new triad object by reading data from a stream.
@@ -217,11 +253,13 @@ public:
   std::ostream& writeFMF(std::ostream& os = std::cout) override;
   bool clone(FmBase* obj, int depth) override;
   const char* getUITypeName() const override { return "Triad"; }
+
   //! \brief Returns the list view icon to be used in the Objects browser.
   const char** getListViewPixmap() const override;
 
   // From FmModelMemberBase
   int printSolverEntry(FILE* fp) override;
+
   //! \brief Prints the link-relative position of the triad for the solver.
   void printLocalPos(FILE* fp, const FmLink* link, int triadID = 0,
                      bool endOfRecord = true) const;
@@ -231,6 +269,7 @@ public:
   // From FmIsRenderedBase
   void updateChildrenDisplayTopology() override;
   bool detach() override { return this->detach(NULL,true); }
+
   //! \brief Detaches this triad from the part it is connected to.
   bool detach(FmLink* fromThisonly, bool notFromDisabledPart = false);
 
@@ -253,13 +292,14 @@ private:
   bool removeJointBinding();
 
 public:
-
+  //! \brief Enumerator defining the coordinate reference for the triad DOFs.
   enum LocalDirection {
     GLOBAL = 0,
     LOCAL_INITIAL = 1,
     LOCAL_WITHROTATED = 2
   };
 
+  //! \brief Enumerator defining the surface connector types.
   enum ConnectorType {
     NONE = 0,
     RIGID = 2,
@@ -283,24 +323,35 @@ public:
 #ifdef FT_USE_CONNECTORS
   //! \brief Updates a connector using the triad's stored info.
   bool updateConnector(ConnectorType type, FmPart* ownerPart = NULL);
+  //! \brief Switches the connector type between flixible/rigid.
+  bool toggleConnector();
+  //! \brief Returns \e true if the triad has connector elements.
+  bool hasConnector() const;
+#else
+  //! \brief Returns \e false when built without connector support.
+  bool hasConnector() const { return false; }
 #endif
 
-  FFaFieldUnsignedInt           FENodeNo;
-  FFaField<LocalDirectionEnum>  itsLocalDir;
+  FFaFieldUnsignedInt           FENodeNo;    //!< ID of the connected FE node
+  FFaField<LocalDirectionEnum>  itsLocalDir; //!< Coordinate system reference
 #ifdef FT_USE_CONNECTORS
-  FFaField<FFaCompoundGeometry> itsConnectorGeometry;
-  FFaField<FFlConnectorItems>   itsConnectorItems;
+  //! Type of surface connector, if any
   FFaField<ConnectorTypeEnum>   itsConnectorType;
+  //! Data defining the geometry of the surface connector
+  FFaField<FFaCompoundGeometry> itsConnectorGeometry;
+  //! Additional FE nodes and elements representing the connector
+  FFaField<FFlConnectorItems>   itsConnectorItems;
 #endif
-
-  //! Convenience type alias
-  using DOFStatusVec = std::vector<FmHasDOFsBase::DOFStatusEnum>;
 
 private:
+  //! List of references to links connected to this triad
   FFaReferenceList<FmLink>        myAttachedLinks;
+  //! Data field for the #myAttachedLinks member
   FFaField<FFaReferenceListBase*> myAttachedLinksField;
 
+  //! Reference to a general function defining time-dependent additional mass
   FFaReference<FmEngine>      myMassEngine;
+  //! Data field for the #myMassEngine member
   FFaField<FFaReferenceBase*> myMassEngineField;
 
   FFaField<DOFStatusVec> itsBndC;  //!< Boundary conditions codes for this triad
@@ -318,12 +369,5 @@ bool FFaField<FmTriad::ConnectorTypeEnum>::isPrintable() const
   return myData > FmTriad::NONE;
 }
 #endif
-
-
-template<> inline
-bool FFaField<FmTriad::DOFStatusVec>::isPrintable() const
-{
-  return !myData.empty();
-}
 
 #endif
