@@ -249,7 +249,8 @@ DLLexport(void) FmClose (bool removeSingletons = false)
 }
 
 
-DLLexport(void) FmNew (const char* newFile, const char* description = NULL)
+DLLexport(void) FmNew (const char* newFile, const char* description = NULL,
+                       bool writeLog = true)
 {
   if (FmDB::getFreeBaseID() > 1)
     FmClose();
@@ -277,7 +278,7 @@ DLLexport(void) FmNew (const char* newFile, const char* description = NULL)
   if (description)
     mech->setUserDescription(description);
 
-  if (newFile)
+  if (newFile && writeLog)
     openAssociatedLogFile(newFile);
   FmDB::getActiveAnalysis();
 
@@ -289,7 +290,7 @@ DLLexport(void) FmNew (const char* newFile, const char* description = NULL)
 }
 
 
-DLLexport(bool) FmOpen (const char* fmmFile)
+DLLexport(bool) FmOpen (const char* fmmFile, bool writeLog = true)
 {
   if (FmDB::getFreeBaseID() > 1)
     FmClose();
@@ -298,7 +299,8 @@ DLLexport(bool) FmOpen (const char* fmmFile)
   std::cout <<"\nFmOpen("<< fmmFile <<")"<< std::endl;
 #endif
 
-  openAssociatedLogFile(fmmFile);
+  if (writeLog)
+    openAssociatedLogFile(fmmFile);
   if (Fedem::loadModel(fmmFile,"",'W') > 0)
   {
     if (initFuncMap())
@@ -620,7 +622,7 @@ DLLexport(bool) FmSolve (char* rdbDir, bool keepRes,
 }
 
 
-DLLexport(bool) FmSave (const char* fmmFile = NULL)
+DLLexport(bool) FmSave (const char* fmmFile = NULL, bool writeLog = true)
 {
 #ifdef FM_DEBUG
   std::cout <<"\nFmSave(";
@@ -653,8 +655,8 @@ DLLexport(bool) FmSave (const char* fmmFile = NULL)
     // Translate all relative pathnames according to the new model file location
     const std::string& newModelP = mech->getAbsModelFilePath();
     FmDB::translateRelativePaths(oldModelP,newModelP);
-    // Open new log-file
-    openAssociatedLogFile(fmmFile);
+    if (writeLog) // Open new log-file
+      openAssociatedLogFile(fmmFile);
     modelFile = mech->getModelFileName();
   }
   bool isModelSaved = false;

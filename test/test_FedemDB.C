@@ -15,8 +15,8 @@
 extern "C" {
   void FmInit(const char* = NULL, const char* = NULL);
   void FmNew (const char* = NULL, const char* = NULL);
-  bool FmOpen(const char* = NULL);
-  bool FmSave(const char* = NULL);
+  bool FmOpen(const char* = NULL, bool = true);
+  bool FmSave(const char* = NULL, bool = true);
   void FmClose(bool = true);
   int  FmCreateTriad(const char*, double, double, double,
                      double = 0.0, double = 0.0, double = 0.0, int = 0);
@@ -44,6 +44,7 @@ int loadTest (const char* fmmFile)
   char newRDB[512];
   return FmSolve(newRDB) ? (FmSave() ? 0 : 4) : 3;
 }
+
 
 /*!
   \brief Main program for the unit test executable.
@@ -126,7 +127,8 @@ TEST(TestFedemDB,Prismatic)
 
 
 //! \brief Class describing a parameterized unit test instance.
-class TestCase : public testing::Test, public testing::WithParamInterface<const char*> {};
+class TestCase : public testing::Test,
+                 public testing::WithParamInterface<const char*> {};
 
 
 /*!
@@ -143,7 +145,7 @@ TEST_P(TestCase,SolverRDB)
 
   // Open the model and save to current working directory
   std::string newFmm = fmmFile.substr(fmmFile.find_last_of("/\\")+1);
-  ASSERT_TRUE(FmOpen(fmmFile.c_str()));
+  ASSERT_TRUE(FmOpen(fmmFile.c_str(),false));
   ASSERT_TRUE(FmSave(newFmm.c_str()));
 
   // Write solver input and save updated model
